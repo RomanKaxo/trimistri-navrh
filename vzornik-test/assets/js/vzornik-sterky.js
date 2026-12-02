@@ -32,7 +32,7 @@
 #extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 uRes; uniform float uMode;
-uniform sampler2D uPlate, uMask;
+uniform sampler2D uPlate, uMask, uSample;
 uniform mat3 uH; uniform vec2 uWall;
 uniform float uTech, uTechP, uReveal, uSeed;
 uniform vec3 uCol, uColP;
@@ -90,12 +90,9 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   pore*=mix(mix(1.9,1.,br),.12,sm);gD*=br;gL*=br;
   col*=1.-pore*mix(.12,.22,uFine);col*=1.-gD*.34+gL*.16;
   h=(lay-.5)*mix(.2,.04,sm)-pore*mix(.24,.1,br)-gD*.45+gL*.25;gl=mix(.1,.35,sm);
-  if(uDir>3.5){ /* hodně strukturované: hluboké trhané rýhy a kaverny, vyvýšené plochy stažené hladítkem */
-   float a=fbm(vec2(q.x*3.2,q.y*17.)+uSeed),d=fbm(vec2(q.x*9.,q.y*48.)+5.),e=noise(q*vec2(38.,95.));
-   float rel=a*.68+d*.32+(e-.5)*.12*uFine;
-   float hole=smoothstep(.47,.34,rel),top=smoothstep(.52,.6,rel);
-   col=b*(1.+(lay-.5)*.22+(band-.5)*.08);col*=1.-hole*.36;col=mix(col,min(b*1.13+.02,vec3(1.)),top*.6);col*=1.+(e-.5)*.12*(1.-top);
-   h=min(rel,.58)*2.4;gl=.06+.22*top;}
+  if(uDir>3.5){ /* hodně strukturované: struktura z fotky skutečného vzorku firmy */
+   float v=texture2D(uSample,p/1.25+uSeed).r-.5;
+   float f=texture2D(uSample,p/1.25+uSeed,3.).r-.5;col=b*(1.+v*1.15+f*.7);h=v*1.3;gl=.07;}
  }else if(t<4.5){ /* patinování */
   float c=fbm(p*1.5+uSeed),m=fbm(p*6.+c*2.),sp=fbm(p*20.);
   float v=(c-.5)*1.1+(m-.5)*.7+(sp-.5)*.3;
@@ -205,7 +202,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
     gl.uniform1i(U.uPlate, 0); gl.uniform1i(U.uMask, 1); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uFine, mode ? 1 : 0.15);
     const tex = [gl.createTexture(), gl.createTexture()];
     tex.forEach((t, i) => {
@@ -214,6 +211,18 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     });
+    /* vzorek struktury (dlaždice 1024 px, opakuje se) */
+    const sample = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sample);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128]));
+    gl.uniform1i(U.uSample, 2);
+    loadImg(IMG + 'travertino-vzorek.webp').then(img => {
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sample);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (current) render();
+    }).catch(() => {});
     return {
       gl, U,
       setImages(plate, mask) {
