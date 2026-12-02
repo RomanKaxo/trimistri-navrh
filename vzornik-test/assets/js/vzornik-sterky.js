@@ -75,7 +75,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=b*(1.+v*.5)*(1.+(gr-.5)*.05*uFine);col=mix(col,min(b*1.12,vec3(1.)),vn*.25);
   h=v*.2+gr*.018;gl=.22+.25*s;
  }else if(t<3.5){ /* travertino */
-  vec2 pp=abs(uDir-1.)<.5?p.yx:p;float br=uDir<1.5?1.:0.,sm=uDir>2.5?1.:0.;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.12;
+  vec2 pp=abs(uDir-1.)<.5?p.yx:p;float br=uDir<1.5?1.:0.,sm=uDir>2.5&&uDir<3.5?1.:0.;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.12;
   float band=sin(q.y*19.+fbm(pp*vec2(.8,5.))*3.)*.5+.5;
   float lay=fbm(vec2(q.x*.9,q.y*13.)+uSeed);
   col=b*(1.+(band-.5)*.1+(lay-.5)*.3)*(1.+(fbm(pp*3.)-.5)*.2);
@@ -90,6 +90,12 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   pore*=mix(mix(1.9,1.,br),.12,sm);gD*=br;gL*=br;
   col*=1.-pore*mix(.12,.22,uFine);col*=1.-gD*.34+gL*.16;
   h=(lay-.5)*mix(.2,.04,sm)-pore*mix(.24,.1,br)-gD*.45+gL*.25;gl=mix(.1,.35,sm);
+  if(uDir>3.5){ /* hodně strukturované: hluboké trhané rýhy a kaverny, vyvýšené plochy stažené hladítkem */
+   float a=fbm(vec2(q.x*3.2,q.y*17.)+uSeed),d=fbm(vec2(q.x*9.,q.y*48.)+5.),e=noise(q*vec2(38.,95.));
+   float rel=a*.68+d*.32+(e-.5)*.12*uFine;
+   float hole=smoothstep(.47,.34,rel),top=smoothstep(.52,.6,rel);
+   col=b*(1.+(lay-.5)*.22+(band-.5)*.08);col*=1.-hole*.36;col=mix(col,min(b*1.13+.02,vec3(1.)),top*.6);col*=1.+(e-.5)*.12*(1.-top);
+   h=min(rel,.58)*2.4;gl=.06+.22*top;}
  }else if(t<4.5){ /* patinování */
   float c=fbm(p*1.5+uSeed),m=fbm(p*6.+c*2.),sp=fbm(p*20.);
   float v=(c-.5)*1.1+(m-.5)*.7+(sp-.5)*.3;
@@ -317,7 +323,7 @@ void main(){
       stage.classList.remove('is-loading');
     }
     state.techP = state.tech; state.colP = state.col;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
