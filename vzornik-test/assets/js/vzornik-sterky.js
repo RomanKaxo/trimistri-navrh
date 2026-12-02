@@ -75,7 +75,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=b*(1.+v*.5)*(1.+(gr-.5)*.05*uFine);col=mix(col,min(b*1.12,vec3(1.)),vn*.25);
   h=v*.2+gr*.018;gl=.22+.25*s;
  }else if(t<3.5){ /* travertino */
-  vec2 pp=uDir>.5?p.yx:p;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.12;
+  vec2 pp=abs(uDir-1.)<.5?p.yx:p;float br=uDir<1.5?1.:0.,sm=uDir>2.5?1.:0.;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.12;
   float band=sin(q.y*19.+fbm(pp*vec2(.8,5.))*3.)*.5+.5;
   float lay=fbm(vec2(q.x*.9,q.y*13.)+uSeed);
   col=b*(1.+(band-.5)*.1+(lay-.5)*.3)*(1.+(fbm(pp*3.)-.5)*.2);
@@ -87,8 +87,9 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float gN=noise(vec2(pp.x*1.6+fbm(pp*vec2(.6,2.))*2.,q.y*lf+fbm(pp*vec2(.4,9.))*3.));
   float gD=smoothstep(.52,.82,gN)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.)));
   float gL=smoothstep(.42,.22,gN)*.5;
+  pore*=mix(mix(1.9,1.,br),.12,sm);gD*=br;gL*=br;
   col*=1.-pore*mix(.12,.22,uFine);col*=1.-gD*.34+gL*.16;
-  h=(lay-.5)*.2-pore*.1-gD*.45+gL*.25;gl=.1;
+  h=(lay-.5)*mix(.2,.04,sm)-pore*mix(.24,.1,br)-gD*.45+gL*.25;gl=mix(.1,.35,sm);
  }else if(t<4.5){ /* patinování */
   float c=fbm(p*1.5+uSeed),m=fbm(p*6.+c*2.),sp=fbm(p*20.);
   float v=(c-.5)*1.1+(m-.5)*.7+(sp-.5)*.3;
@@ -252,7 +253,7 @@ void main(){
       room: fd.get('mistnost') || 'obyvak', tech: fd.get('technika') || 'beton', shade: fd.get('odstin'),
       color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
       techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
-      variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'svisle' : '',
+      variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'klasicke' : '',
       variantName: tech && tech.value === 'travertino' ? ((form.querySelector('input[name="provedeni"]:checked') || {}).dataset || {}).name || '' : ''
     };
   };
@@ -316,7 +317,7 @@ void main(){
       stage.classList.remove('is-loading');
     }
     state.techP = state.tech; state.colP = state.col;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : (sel.variant === 'vodorovne' ? 0 : 1);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
