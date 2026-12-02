@@ -1,0 +1,375 @@
+/* Vzorník stěrek: návštěvník vybere místnost, techniku a odstín a stěrka se "natáhne" na stěnu.
+   Místnosti jsou vlastní 3D rendery (Blender), stěna je maska + světlo z renderu, textura stěrky se kreslí
+   ve WebGL přímo v prohlížeči. Bez WebGL zůstane statický obrázek. Inicializace až při přiblížení sekce. */
+(() => {
+  'use strict';
+  const root = document.querySelector('[data-vzornik]');
+  if (!root) return;
+
+  const IMG = 'assets/img/vzornik/';
+  /* Rohy stěny v obrázku (0–1, y dolů: levý horní, pravý horní, pravý dolní, levý dolní) a rozměr stěny v metrech.
+     Hodnoty vrací render (rooms.py) pro kameru dané místnosti. */
+  const ROOMS = {
+    obyvak: { name: 'Obývák', corners: [[0.14565, 0.19807], [0.88211, 0.16624], [0.87395, 0.72779], [0.15243, 0.70039]], size: [5.4, 2.75] },
+    loznice: { name: 'Ložnice', corners: [[0.19604, 0.20546], [0.80432, 0.18205], [0.79647, 0.70945], [0.20324, 0.68878]], size: [4.6, 2.7] },
+    kuchyn: { name: 'Kuchyň', corners: [[0.10157, 0.13669], [0.93416, 0.09545], [0.91433, 0.79316], [0.11768, 0.7525]], size: [4.8, 2.7] },
+    koupelna: { name: 'Koupelna', corners: [[0.21516, 0.15222], [0.80915, 0.12664], [0.79379, 0.78496], [0.22825, 0.75991]], size: [3.4, 2.6] }
+  };
+  const TECH = { beton: 0, stuk: 1, marmorino: 2, travertino: 3, patina: 4, seta: 5, limewash: 6, encanto: 7 };
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const form = root.querySelector('[data-vzornik-form]');
+  const canvas = root.querySelector('[data-vzornik-canvas]');
+  const detail = root.querySelector('[data-vzornik-detail]');
+  const stage = root.querySelector('[data-vzornik-stage]');
+  const summary = root.querySelector('[data-vzornik-summary]');
+  const techDesc = root.querySelector('[data-vzornik-tech-desc]');
+  const cta = root.querySelector('[data-vzornik-cta]');
+  if (!form || !canvas || !stage) return;
+
+  const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const FRAG = `
+#extension GL_OES_standard_derivatives : enable
+precision highp float;
+uniform vec2 uRes; uniform float uMode;
+uniform sampler2D uPlate, uMask;
+uniform mat3 uH; uniform vec2 uWall;
+uniform float uTech, uTechP, uReveal, uSeed;
+uniform vec3 uCol, uColP;
+uniform float uFine,uDir;
+float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return v;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+/* tahy hladítkem: v každé buňce jiný směr, buňky se měkce prolínají */
+float strokes(vec2 p,float sc,float len){
+ vec2 g=floor(p*sc);float acc=0.,ws=0.;
+ for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+  vec2 c=g+vec2(float(i),float(j));vec2 cp=(c+vec2(hash(c),hash(c+7.1)))/sc;
+  float d=length(p-cp)*sc;float w=exp(-d*d*1.7);
+  vec2 q=rot(hash(c+3.3)*3.1416)*(p-cp)*sc;
+  float bow=q.x*q.x*.35;
+  acc+=noise(vec2(q.x*1.3,(q.y+bow)*len)+c*13.)*w;ws+=w;}
+ return acc/ws;}
+vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
+ vec3 col;
+ if(t<.5){ /* betonová stěrka */
+  float c1=fbm(p*1.2+uSeed),c2=fbm(p*4.5+3.),st=strokes(p,2.4,9.),gr=noise(p*420.);
+  float v=(c1-.5)*.85+(c2-.5)*.45+(st-.5)*.55;
+  float burn=smoothstep(.62,.8,strokes(p+5.,1.6,12.));v-=burn*.18;
+  vec2 pc=p*170.;vec2 pf=fract(pc)-.5;
+  float pr=step(.985,hash(floor(pc)))*smoothstep(.3,.1,length(pf))*step(.45,c2)*uFine;
+  col=b*(1.+v*.7)*(1.+(gr-.5)*.07*uFine);col*=1.-pr*.35;
+  h=v*.6+gr*.06-pr*.5;gl=.04;
+ }else if(t<1.5){ /* benátský štuk */
+  float s1=strokes(p,3.2,5.),s2=strokes(p+11.,7.,4.),c=fbm(p*1.1+uSeed);
+  float v=(s1-.5)*1.15+(s2-.5)*.65+(c-.5)*.7;
+  float vn=pow(1.-abs(sin((fbm(p*2.3)+s1*.5)*10.)),26.);
+  col=b*(1.+v*.5);col=mix(col,b*.8,smoothstep(.56,.74,s1)*.5);col=mix(col,min(b*1.22+.02,vec3(1.)),vn*.3);
+  h=v*.12;gl=.45+.5*s2;
+ }else if(t<2.5){ /* marmorino */
+  float c=fbm(p*2.4+uSeed),s=strokes(p,4.2,3.5),gr=noise(p*360.);
+  float v=(c-.5)*.75+(s-.5)*.6;
+  float vn=pow(1.-abs(sin((c+s*.3)*7.)),22.);
+  col=b*(1.+v*.5)*(1.+(gr-.5)*.05*uFine);col=mix(col,min(b*1.12,vec3(1.)),vn*.25);
+  h=v*.2+gr*.018;gl=.22+.25*s;
+ }else if(t<3.5){ /* travertino */
+  vec2 pp=uDir>.5?p.yx:p;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.12;
+  float band=sin(q.y*19.+fbm(pp*vec2(.8,5.))*3.)*.5+.5;
+  float lay=fbm(vec2(q.x*.9,q.y*13.)+uSeed);
+  col=b*(1.+(band-.5)*.1+(lay-.5)*.3)*(1.+(fbm(pp*3.)-.5)*.2);
+  float pn=noise(vec2(pp.x*mix(22.,34.,uFine),q.y*mix(110.,190.,uFine)));
+  float pore=smoothstep(.8,.9,pn)*smoothstep(.45,.6,noise(pp*vec2(3.,26.)));
+  float lip=smoothstep(.7,.8,pn)*(1.-pore);
+  /* kartáčování: husté jemné rýhy ve směru tahu, různě dlouhé, světlé hřbety a tmavá dna */
+  float lf=mix(70.,210.,uFine);
+  float gN=noise(vec2(pp.x*1.6+fbm(pp*vec2(.6,2.))*2.,q.y*lf+fbm(pp*vec2(.4,9.))*3.));
+  float gD=smoothstep(.52,.82,gN)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.)));
+  float gL=smoothstep(.42,.22,gN)*.5;
+  col*=1.-pore*mix(.12,.22,uFine);col*=1.-gD*.34+gL*.16;
+  h=(lay-.5)*.2-pore*.1-gD*.45+gL*.25;gl=.1;
+ }else if(t<4.5){ /* patinování */
+  float c=fbm(p*1.5+uSeed),m=fbm(p*6.+c*2.),sp=fbm(p*20.);
+  float v=(c-.5)*1.1+(m-.5)*.7+(sp-.5)*.3;
+  vec3 dk=b*vec3(.66,.62,.57),lt=min(b*1.16+.03,vec3(1.));
+  col=mix(dk,lt,clamp(.55+v-(sp-.5)*.3*(1.-uFine),0.,1.));
+  h=v*.3+sp*.08;gl=.1;
+ }else if(t<5.5){ /* Ottocento a Seta */
+  float s=strokes(p,5.5,2.4),c=fbm(p*1.8+uSeed);
+  vec2 q=rot(.5+s*1.4)*p;float fib=noise(q*vec2(60.,700.));
+  col=b*(1.+(s-.5)*.36+(c-.5)*.16)*(1.+(fib-.5)*.05*uFine);
+  h=s*.08+fib*.03;gl=.35+.6*s;
+ }else if(t<6.5){ /* limewash: jemně mráčkovitý matný vápenný nátěr, široké měkké tahy bez ostrých hran, teplejší a chladnější místa */
+  float cl=fbm(p*.65+uSeed),md=fbm(p*2.1+cl*1.5+3.),st=strokes(p,2.1,1.7),st2=strokes(p+4.,4.3,1.4);
+  float v=(cl-.5)*1.15+(md-.5)*.5+(st-.5)*.45+(st2-.5)*.22;
+  vec3 dk=b*vec3(.80,.785,.75),lt=min(b*vec3(1.17,1.15,1.10)+.025,vec3(1.));
+  col=mix(dk,lt,clamp(.5+v*1.9,0.,1.));
+  col=mix(col,col*vec3(1.04,1.0,.93),smoothstep(.45,.75,fbm(p*1.3+7.))*.5);
+  col*=1.+(noise(p*320.)-.5)*.045*uFine;
+  h=v*.07;gl=0.;
+ }else{ /* Encanto (Oikos): barva z kartáče, mraky světlejších a tmavších míst, perleťový kovový závoj (zlatý nebo stříbrný) v měkkých tazích hladítka */
+  float c=fbm(p*1.1+uSeed),st=strokes(p,4.6,3.),st2=strokes(p+6.,10.,2.6),m=fbm(p*4.+c*2.);
+  float au=smoothstep(.25,.95,c*.45+st*.5+st2*.45+(m-.5)*.4);
+  vec3 sh=uDir>.5?pow(vec3(.86,.87,.92),vec3(2.2)):pow(vec3(.90,.76,.52),vec3(2.2));
+  vec3 dk=b*vec3(.80,.78,.82),lt=min(b*1.14+.02,vec3(1.));
+  col=mix(dk,lt,au);col=mix(col,sh,smoothstep(.55,.88,st2)*.30*au+au*.10);
+  col*=1.+(noise(p*400.)-.5)*.1*uFine;
+  h=(st-.5)*.18+(st2-.5)*.08;gl=.3+.4*au;
+ }
+ return col;}
+vec3 lin(vec3 c){return pow(c,vec3(2.2));}
+vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
+vec3 shoulder(vec3 x){return mix(x,.82+(x-.82)/(1.+(x-.82)*4.),step(.82,x));}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;uv.y=1.-uv.y;
+ vec2 wuv;vec2 p;float m=1.;vec3 E=vec3(1.);vec3 plate=vec3(0.);
+ if(uMode<.5){
+  vec3 w=uH*vec3(uv,1.);wuv=w.xy/w.z;
+  plate=texture2D(uPlate,uv).rgb;m=texture2D(uMask,uv).r;
+  E=lin(plate)/.5;
+  p=vec2(wuv.x*uWall.x,(1.-wuv.y)*uWall.y);
+ }else{
+  wuv=uv;p=vec2(uv.x,1.-uv.y)*vec2(uRes.x/uRes.y,1.)*.34+vec2(1.7,.9);
+  E=vec3(1.04-uv.y*.16-uv.x*.08);
+ }
+ float g1,h1,g0,h0,gx,hx,gy,hy;
+ vec3 cur=lin(uCol),prv=lin(uColP);
+ vec3 c1=surf(p,uTech,cur,g1,h1);
+ vec3 n=vec3(0.,0.,1.);
+ if(uMode>.5){ /* reliéf v detailu přes posunuté vzorky */
+  float e=.0015;
+  surf(p+vec2(e,0.),uTech,cur,gx,hx);surf(p+vec2(0.,e),uTech,cur,gy,hy);
+  n=normalize(vec3((h1-hx)*9.,(h1-hy)*9.,1.));
+ }else{ /* v místnosti reliéf z derivací obrazovky: bez dalších výpočtů povrchu */
+  n=normalize(vec3(-dFdx(h1)*.5,-dFdy(h1)*.5,1.));
+ }
+ vec3 L=normalize(vec3(-.55,.35,.75));
+ float rel=clamp(dot(n,L)/L.z,.62,1.3);
+ vec3 col=c1*rel;float gl=g1;
+ if(uReveal<.999){
+  vec3 c0=surf(p,uTechP,prv,g0,h0);
+  float front=wuv.x+(noise(wuv*vec2(3.,11.)+uSeed)-.5)*.14+sin(wuv.y*34.)*.012;
+  float r=uReveal*1.3-.12;
+  float cov=smoothstep(r,r-.035,front);
+  float wet=smoothstep(r-.16,r-.01,front)*cov;
+  col=mix(c0,col,cov)*(1.-wet*.22);gl=mix(g0,g1,cov);
+ }
+ float lum=dot(E,vec3(.3,.55,.15));
+ vec3 H=normalize(L+vec3(0.,0.,1.));
+ float spec=pow(max(dot(n,H),0.),uMode<.5?60.:90.)*gl;
+ float sheen=gl*smoothstep(.3,1.8,lum)*(uMode<.5?.32:.14);
+ vec3 o=col*E+(spec*.35+sheen)*E*mix(vec3(1.),col*1.6,.25);
+ o=srgb(shoulder(o));
+ if(uMode<.5)o=mix(plate,o,m);
+ o+=(hash(gl_FragCoord.xy)-.5)*.012;
+ gl_FragColor=vec4(o,1.);
+}`;
+
+  /* homografie: jednotkový čtverec -> čtyřúhelník (Heckbert), pak inverze = obraz -> stěna */
+  function squareToQuad(q) {
+    const [x0, y0] = q[0], [x1, y1] = q[1], [x2, y2] = q[2], [x3, y3] = q[3];
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+    const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+  }
+  function inv3(m) {
+    const [a, b, c, d, e, f, g, h, i] = m;
+    const A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g;
+    const det = a * A + b * B + c * C;
+    return [A, -(b * i - c * h), b * f - c * e, B, a * i - c * g, -(a * f - c * d), C, -(a * h - b * g), a * e - b * d].map(v => v / det);
+  }
+  const colMajor = m => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+
+  function makeGL(cv, mode) {
+    const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+    if (!gl) return null;
+    gl.getExtension('OES_standard_derivatives');
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return null;
+    const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = {};
+    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform1i(U.uPlate, 0); gl.uniform1i(U.uMask, 1); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uFine, mode ? 1 : 0.15);
+    const tex = [gl.createTexture(), gl.createTexture()];
+    tex.forEach((t, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    });
+    return {
+      gl, U,
+      setImages(plate, mask) {
+        [plate, mask].forEach((img, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); });
+      },
+      draw(s) {
+        gl.viewport(0, 0, cv.width, cv.height);
+        gl.uniform2f(U.uRes, cv.width, cv.height);
+        gl.uniformMatrix3fv(U.uH, false, s.H || [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+        gl.uniform2f(U.uWall, s.wall[0], s.wall[1]);
+        gl.uniform1f(U.uTech, s.tech); gl.uniform1f(U.uTechP, s.techP); gl.uniform1f(U.uDir, s.dir || 0);
+        gl.uniform1f(U.uReveal, s.reveal); gl.uniform1f(U.uSeed, s.seed);
+        gl.uniform3fv(U.uCol, s.col); gl.uniform3fv(U.uColP, s.colP);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    };
+  }
+
+  const cache = {};
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const loadRoom = id => (cache[id] = cache[id] || Promise.all([loadImg(IMG + id + '.webp'), loadImg(IMG + id + '-maska.webp')]));
+
+  /* Travertino má vlastní odstíny (patina) a provedení kartáčování; ostatní techniky běžné odstíny */
+  const variantBox = root.querySelector('[data-vzornik-variant]');
+  const syncTech = () => {
+    const tk = (form.querySelector('input[name="technika"]:checked') || {}).value;
+    const tr = tk === 'travertino';
+    if (variantBox) variantBox.hidden = !tr;
+    form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (tk === 'travertino' || tk === 'encanto' || tk === 'seta' ? tk : ''); });
+    const cur = form.querySelector('input[name="odstin"]:checked');
+    if (!cur || cur.closest('.tm-vz-swatch').hidden) {
+      const first = form.querySelector('.tm-vz-swatch:not([hidden]) input');
+      if (first) first.checked = true;
+    }
+  };
+
+  const read = () => {
+    syncTech();
+    const fd = new FormData(form);
+    const shade = form.querySelector('input[name="odstin"]:checked');
+    const tech = form.querySelector('input[name="technika"]:checked');
+    return {
+      room: fd.get('mistnost') || 'obyvak', tech: fd.get('technika') || 'beton', shade: fd.get('odstin'),
+      color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
+      techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
+      variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'svisle' : '',
+      variantName: tech && tech.value === 'travertino' ? ((form.querySelector('input[name="provedeni"]:checked') || {}).dataset || {}).name || '' : ''
+    };
+  };
+
+  let room = null, det = null, state = null, current = null, raf = 0;
+
+  function updateText(sel) {
+    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''} · ${sel.shadeName} · ${ROOMS[sel.room].name}`;
+    if (summary) summary.textContent = txt;
+    if (techDesc) techDesc.textContent = sel.techDesc;
+    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}, odstín ${sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
+  }
+
+  function size() {
+    const hdr = document.querySelector('.tm-header');
+    if (hdr) root.style.setProperty('--tm-vz-sticky', Math.round(hdr.getBoundingClientRect().height) + 'px');
+    const r = canvas.getBoundingClientRect();
+    const w = Math.round(Math.min(1280, r.width * Math.min(window.devicePixelRatio || 1, 2)));
+    const h = Math.round(w * 900 / 1280);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (detail) {
+      const d = detail.getBoundingClientRect();
+      const dw = Math.round(Math.min(360, Math.max(d.width || 180, 120) * Math.min(window.devicePixelRatio || 1, 2)));
+      if (detail.width !== dw) { detail.width = dw; detail.height = dw; }
+    }
+  }
+
+  function render() {
+    room.draw(state);
+    if (det) det.draw(state);
+  }
+
+  function animate() {
+    cancelAnimationFrame(raf);
+    if (reduce.matches) { state.reveal = 1; render(); return; }
+    const t0 = performance.now(), dur = 1150;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      state.reveal = k < 1 ? k * k * (3 - 2 * k) : 1;
+      render();
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  async function apply(first) {
+    const sel = read();
+    updateText(sel);
+    if (!room) return;
+    const prev = current;
+    current = sel;
+    const roomChanged = !prev || prev.room !== sel.room;
+    if (roomChanged) {
+      stage.classList.add('is-loading');
+      const [plate, mask] = await loadRoom(sel.room);
+      if (read().room !== sel.room) return;
+      room.setImages(plate, mask);
+      const r = ROOMS[sel.room];
+      state.H = colMajor(inv3(squareToQuad(r.corners)));
+      state.wall = r.size;
+      stage.classList.remove('is-loading');
+    }
+    state.techP = state.tech; state.colP = state.col;
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : (sel.variant === 'vodorovne' ? 0 : 1);
+    if (first || (roomChanged && prev)) {
+      state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
+      if (first) { stage.classList.add('is-live'); size(); render(); }
+      return;
+    }
+    animate();
+  }
+
+  function init() {
+    room = makeGL(canvas, 0);
+    if (!room) { root.classList.add('vzornik--static'); updateText(read()); return; }
+    if (detail) det = makeGL(detail, 1);
+    if (!det && detail) detail.hidden = true;
+    state = { H: null, wall: [5, 2.7], tech: 0, techP: 0, reveal: 1, seed: 0.37, col: [0.7, 0.68, 0.64], colP: [0.7, 0.68, 0.64] };
+    size();
+    apply(true).catch(() => root.classList.add('vzornik--static'));
+    let t = 0;
+    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); if (current) render(); }, 150); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.add('vzornik--static'); });
+  }
+
+  form.addEventListener('change', () => { apply(false).catch(() => {}); });
+  form.addEventListener('submit', e => e.preventDefault());
+  /* předem načíst místnost při najetí nebo fokusu, přepnutí je pak okamžité */
+  form.querySelectorAll('input[name="mistnost"]').forEach(i => {
+    const pre = () => { if (room) loadRoom(i.value); };
+    i.addEventListener('focus', pre); i.closest('label')?.addEventListener('pointerenter', pre);
+  });
+  updateText(read());
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); init(); } }, { rootMargin: '400px 0px' });
+    io.observe(root);
+  } else init();
+
+  /* CTA: předvyplní poptávku (služba, technika, odstín, místnost) a přesune k formuláři */
+  if (cta) cta.addEventListener('click', e => {
+    const sel = read();
+    const service = document.getElementById('service');
+    const msg = document.getElementById('message');
+    if (!service || !msg) return;
+    e.preventDefault();
+    if ([...service.options].some(o => o.value === 'Dekorativní stěrky')) {
+      service.value = 'Dekorativní stěrky';
+      service.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const line = `Ze vzorníku na webu: ${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}, odstín ${sel.shadeName} (orientačně), místnost: ${ROOMS[sel.room].name.toLowerCase()}.`;
+    const rest = msg.value.split('\n').filter(l => !l.startsWith('Ze vzorníku na webu:')).join('\n').replace(/^\n+/, '');
+    msg.value = line + (rest ? '\n' + rest : '\n');
+    msg.dispatchEvent(new Event('input', { bubbles: true }));
+    const target = document.getElementById('poptavka') || msg;
+    target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    const name = document.getElementById('name');
+    setTimeout(() => (name && !name.value ? name : msg).focus({ preventScroll: true }), reduce.matches ? 0 : 450);
+  });
+})();
