@@ -39,6 +39,7 @@ uniform mat3 uH; uniform vec2 uWall;
 uniform float uTech, uTechP, uReveal, uSeed;
 uniform vec3 uCol, uColP;
 uniform float uFine,uDir;
+uniform vec3 uM0,uM1,uM2;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -147,10 +148,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   vec2 w=p+(vec2(fbm(p*1.7),fbm(p*1.7+19.))-.5)*.55;
   float u=w.x*.89-w.y*.45,a=w.x*.45+w.y*.89;
   float cl=fbm(vec2(u*3.2,a*1.1)+uSeed),wi=fbm(vec2(u*9.,a*2.2)+4.);
-  vec3 c0,c1,c2;
-  if(uDir<1.5){c0=vec3(.34,.66,.78);c1=vec3(.82,.91,.93);c2=vec3(.66,.52,.39);}
-  else if(uDir<2.5){c0=vec3(.88,.87,.84);c1=vec3(.60,.60,.60);c2=vec3(.76,.62,.38);}
-  else{c0=vec3(.17,.18,.19);c1=vec3(.42,.43,.44);c2=vec3(.78,.62,.33);}
+  vec3 c0=uM0,c1=uM1,c2=uM2;
   vec3 mc=mix(pow(c0,vec3(2.2)),pow(c1,vec3(2.2)),smoothstep(.45,.75,cl*.6+wi*.4));
   mc*=1.+(fbm(p*6.)-.5)*.3;
   float band=abs(fract(u*.62+.13+(fbm(vec2(u*2.,a*.9))-.5)*.22)-.5);
@@ -240,7 +238,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample', 'uM0', 'uM1', 'uM2'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
     gl.uniform1i(U.uPlate, 0); gl.uniform1i(U.uMask, 1); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uFine, mode ? 1 : 0.15);
     const tex = [gl.createTexture(), gl.createTexture()];
     tex.forEach((t, i) => {
@@ -281,6 +279,7 @@ void main(){
         gl.uniform1f(U.uTech, s.tech); gl.uniform1f(U.uTechP, s.techP); gl.uniform1f(U.uDir, s.dir || 0);
         gl.uniform1f(U.uReveal, s.reveal); gl.uniform1f(U.uSeed, s.seed);
         gl.uniform3fv(U.uCol, s.col); gl.uniform3fv(U.uColP, s.colP);
+        (s.mixCol || []).forEach((c, i) => gl.uniform3fv(U['uM' + i], c));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     };
@@ -317,6 +316,7 @@ void main(){
       techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
       variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'klasicke' : '',
       mix: tech && tech.value === 'marmorino' ? fd.get('kombinace') || '' : '',
+      mixCol: ['barva1', 'barva2', 'barva3'].map(n => fd.get(n) || '#808080'),
       variantName: tech && tech.value === 'marmorino' ? ((form.querySelector('input[name="kombinace"]:checked') || {}).dataset || {}).name || '' : tech && tech.value === 'travertino' ? ((form.querySelector('input[name="provedeni"]:checked') || {}).dataset || {}).name || '' : ''
     };
   };
@@ -381,7 +381,8 @@ void main(){
       stage.classList.remove('is-loading');
     }
     state.techP = state.tech; state.colP = state.col;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'marmorino' ? ({ tyrkys: 1, bily: 2, tmavy: 3 }[sel.mix] || 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
+    state.mixCol = sel.mixCol.map(hex);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
@@ -403,7 +404,22 @@ void main(){
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.add('vzornik--static'); });
   }
 
-  form.addEventListener('change', () => { apply(false).catch(() => {}); });
+  /* kombinace marmorina: hotová volba předvyplní tři barvy, vlastní úprava přepne na „Vlastní“ */
+  const MIXES = { tyrkys: ['#57a8c7', '#d1e8ed', '#a88564'], bily: ['#e0ded6', '#999999', '#c29e61'], tmavy: ['#2b2e30', '#6b6e70', '#c79e54'] };
+  const own = form.querySelector('input[name="kombinace"][value="vlastni"]');
+  const pickers = [1, 2, 3].map(i => form.querySelector(`input[name="barva${i}"]`));
+  form.addEventListener('change', e => {
+    const m = e.target.name === 'kombinace' && MIXES[e.target.value];
+    if (m) pickers.forEach((p, i) => { p.value = m[i]; });
+    apply(false).catch(() => {});
+  });
+  pickers.forEach(p => p.addEventListener('input', () => {
+    own.checked = true;
+    const sel = read(); updateText(sel);
+    if (!room || !current || current.tech !== 'marmorino') return;
+    cancelAnimationFrame(raf); current = sel;
+    Object.assign(state, { mixCol: sel.mixCol.map(hex), dir: 1, reveal: 1, techP: state.tech, colP: state.col }); render();
+  }));
   form.addEventListener('submit', e => e.preventDefault());
   /* přiblížení: tlačítko zapne 2,4x, myší nebo prstem se posouvá výřez */
   const zoomBtn = root.querySelector('[data-vzornik-zoom]');
