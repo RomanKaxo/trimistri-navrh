@@ -1,8 +1,24 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Vzorník stěrek – test</title><link rel="stylesheet" href="assets/css/site-hosting.112c6d2dfafe.css"><link rel="stylesheet" href="assets/css/service-plus.css?v=a1bcdaf8f958"><link rel="stylesheet" href="assets/css/header-v2.css?v=20261118"><link rel="stylesheet" href="assets/css/navrh-improvements.css?v=1795785218"><link rel="stylesheet" href="assets/css/redesign.css?v=1794991963"><link rel="stylesheet" href="assets/css/vzornik-sterky.css?v=1796243592"></head><body class="night-gallery tm-service-plus"><p style="margin:0;padding:12px 16px;text-align:center;background:#111;color:#fff;font:14px sans-serif">Testovací verze vzorníku, není to živý web.</p><main id="obsah" class="tm-paper tm-service-page tm-detail-page"><section class="tm-detail-section tm-container tm-vzornik" id="vzornik" aria-labelledby="vzornik-title" data-vzornik>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Vzorník stěrek – test</title><link rel="stylesheet" href="assets/css/site-hosting.112c6d2dfafe.css"><link rel="stylesheet" href="assets/css/service-plus.css?v=a1bcdaf8f958"><link rel="stylesheet" href="assets/css/header-v2.css?v=20261118"><link rel="stylesheet" href="assets/css/navrh-improvements.css?v=1795785218"><link rel="stylesheet" href="assets/css/redesign.css?v=1794991963"><link rel="stylesheet" href="assets/css/vzornik-sterky.css?v=1796330000"></head><body class="night-gallery tm-service-plus"><p style="margin:0;padding:12px 16px;text-align:center;background:#111;color:#fff;font:14px sans-serif">Testovací verze vzorníku, není to živý web.</p><main id="obsah" class="tm-paper tm-service-page tm-detail-page"><section class="tm-detail-section tm-container tm-vzornik" id="vzornik" aria-labelledby="vzornik-title" data-vzornik>
     <div class="tm-detail-section-heading"><div><p class="tm-eyebrow">02 / Vzorník</p><h2 id="vzornik-title">Vyzkoušejte si stěrku na stěně.</h2></div><p>Na obrazovce je to ilustrace. Skutečný vzorek přineseme.</p></div>
     <div class="tm-vz-grid">
       <div class="tm-vz-main">
       <form class="tm-vz-controls" data-vzornik-form aria-label="Vzorník dekorativních stěrek">
+        <fieldset class="tm-vz-group">
+          <legend>Pohled</legend>
+          <div class="tm-vz-chips">
+            <label class="tm-vz-chip"><input type="radio" name="pohled" value="zleva"><span>Zleva</span></label>
+            <label class="tm-vz-chip"><input type="radio" name="pohled" value="" checked><span>Zepředu</span></label>
+            <label class="tm-vz-chip"><input type="radio" name="pohled" value="zprava"><span>Zprava</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="tm-vz-group">
+          <legend>Světlo</legend>
+          <div class="tm-vz-chips">
+            <label class="tm-vz-chip"><input type="radio" name="svetlo" value="" checked><span>Den</span></label>
+            <label class="tm-vz-chip"><input type="radio" name="svetlo" value="vecer"><span>Večer se světly</span></label>
+            <label class="tm-vz-chip"><input type="radio" name="svetlo" value="noc"><span>Noc, zhasnuto</span></label>
+          </div>
+        </fieldset>
         <fieldset class="tm-vz-group">
           <legend>Místnost</legend>
           <div class="tm-vz-chips">
@@ -386,13 +402,19 @@
           <p class="tm-vz-note">Odstíny na obrazovce jsou orientační. Na schůzku přineseme skutečný vzorek a vybereme ho ve světle Vašeho prostoru.</p>
         </div>
       </form>
-        <figure class="tm-vz-stage" data-vzornik-stage role="img" aria-label="Ilustrace: Betonová stěrka, odstín Greige, obývák">
+        <figure class="tm-vz-stage" data-vzornik-stage role="group" aria-label="Ilustrace: Betonová stěrka, odstín Greige, obývák">
           <img class="tm-vz-poster" src="assets/img/vzornik/vychozi.webp" alt="" width="1280" height="900" loading="lazy" decoding="async">
           <canvas data-vzornik-canvas width="1280" height="900" aria-hidden="true"></canvas>
           <div class="tm-vz-loupe" aria-hidden="true"><canvas data-vzornik-detail width="300" height="300"></canvas><span>Detail<span> zblízka</span></span></div>
           <figcaption>Ilustrační vizualizace<span>, ne fotografie realizace</span></figcaption>
+          <button type="button" class="tm-vz-zoom" data-vzornik-zoom aria-pressed="false">Přiblížit</button>
         </figure>
       </div>
+        <div class="tm-vz-guide">
+          <p>Jakou stěrku vybrat</p>
+          <ul><li><button type="button" data-vzornik-pick="beton"><span>Chci syrový beton</span><strong>Betonová stěrka ↗</strong></button></li><li><button type="button" data-vzornik-pick="travertino"><span>Chci vzhled kamene a výraznou strukturu</span><strong>Travertino ↗</strong></button></li><li><button type="button" data-vzornik-pick="marmorino"><span>Chci hladkou stěnu jako mramor</span><strong>Marmorino ↗</strong></button></li><li><button type="button" data-vzornik-pick="seta"><span>Chci sametový, měňavý lesk</span><strong>Ottocento a Seta ↗</strong></button></li><li><button type="button" data-vzornik-pick="encanto"><span>Chci kovové odlesky</span><strong>Encanto ↗</strong></button></li><li><button type="button" data-vzornik-pick="limewash"><span>Chci matnou, oblačnou stěnu</span><strong>Limewash ↗</strong></button></li></ul>
+          <small>Do koupelny, kuchyně a chodby: Magictouch (ZERO) nebo Arteviva (Oikos). Vhodný systém potvrdíme na schůzce.</small>
+        </div>
         <div class="tm-vz-real">
           <p>Takhle vypadají stěrky z naší práce</p>
           <ul>
@@ -402,4 +424,4 @@
           </ul>
         </div>
     </div>
-  </section></main><script src="assets/js/vzornik-sterky.js?v=1796243765" defer></script></body></html>
+  </section></main><script src="assets/js/vzornik-sterky.js?v=1796330000" defer></script></body></html>

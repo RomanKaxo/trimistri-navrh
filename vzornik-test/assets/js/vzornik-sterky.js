@@ -15,6 +15,8 @@
     kuchyn: { name: 'Kuchyň', corners: [[0.10157, 0.13669], [0.93416, 0.09545], [0.91433, 0.79316], [0.11768, 0.7525]], size: [4.8, 2.7] },
     koupelna: { name: 'Koupelna', corners: [[0.21516, 0.15222], [0.80915, 0.12664], [0.79379, 0.78496], [0.22825, 0.75991]], size: [3.4, 2.6] }
   };
+  /* rohy stěny pro boční pohledy (rooms-views.py, YAW -20 a +20) */
+  const VIEW_CORNERS = {"zleva": {"obyvak": [[0.07635, 0.13743], [0.81052, 0.21597], [0.80497, 0.68493], [0.08625, 0.75248]], "loznice": [[0.14635, 0.15529], [0.75371, 0.22136], [0.74807, 0.67468], [0.15633, 0.73298]], "kuchyn": [[0.00991, 0.05732], [0.84516, 0.15896], [0.83219, 0.73035], [0.03465, 0.83038]], "koupelna": [[0.16558, 0.08768], [0.75047, 0.1791], [0.73995, 0.73338], [0.18408, 0.82273]]}, "zprava": {"obyvak": [[0.22789, 0.23854], [0.92802, 0.09499], [0.91675, 0.78865], [0.23232, 0.66539]], "loznice": [[0.26203, 0.24041], [0.82892, 0.12928], [0.81886, 0.75573], [0.2669, 0.65775]], "kuchyn": [[0.19968, 0.18723], [1.00231, -0.00061], [0.97333, 0.88619], [0.20987, 0.70204]], "koupelna": [[0.27809, 0.19629], [0.84741, 0.05173], [0.82641, 0.85719], [0.28685, 0.71629]]}};
   const TECH = { beton: 0, stuk: 1, marmorino: 2, travertino: 3, patina: 4, seta: 5, limewash: 6, encanto: 7 };
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -243,7 +245,7 @@ void main(){
 
   const cache = {};
   const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  const loadRoom = id => (cache[id] = cache[id] || Promise.all([loadImg(IMG + id + '.webp'), loadImg(IMG + id + '-maska.webp')]));
+  const loadRoom = (id, light, view) => { const b = id + (view ? '-' + view : ''), k = b + (light ? '-' + light : ''); return (cache[k] = cache[k] || Promise.all([loadImg(IMG + k + '.webp'), loadImg(IMG + b + '-maska.webp')])); };
 
   /* Travertino má vlastní odstíny (patina) a provedení kartáčování; ostatní techniky běžné odstíny */
   const variantBox = root.querySelector('[data-vzornik-variant]');
@@ -265,7 +267,7 @@ void main(){
     const shade = form.querySelector('input[name="odstin"]:checked');
     const tech = form.querySelector('input[name="technika"]:checked');
     return {
-      room: fd.get('mistnost') || 'obyvak', tech: fd.get('technika') || 'beton', shade: fd.get('odstin'),
+      room: fd.get('mistnost') || 'obyvak', light: fd.get('svetlo') || '', view: fd.get('pohled') || '', tech: fd.get('technika') || 'beton', shade: fd.get('odstin'),
       color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
       techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
       variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'klasicke' : '',
@@ -286,7 +288,7 @@ void main(){
     const hdr = document.querySelector('.tm-header');
     if (hdr) root.style.setProperty('--tm-vz-sticky', Math.round(hdr.getBoundingClientRect().height) + 'px');
     const r = canvas.getBoundingClientRect();
-    const w = Math.round(Math.min(1280, r.width * Math.min(window.devicePixelRatio || 1, 2)));
+    const w = Math.round(Math.min(stage.classList.contains('is-zoom') ? 2048 : 1280, (stage.classList.contains('is-zoom') ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
     const h = Math.round(w * 900 / 1280);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     if (detail) {
@@ -320,14 +322,14 @@ void main(){
     if (!room) return;
     const prev = current;
     current = sel;
-    const roomChanged = !prev || prev.room !== sel.room;
+    const roomChanged = !prev || prev.room !== sel.room || prev.light !== sel.light || prev.view !== sel.view;
     if (roomChanged) {
       stage.classList.add('is-loading');
-      const [plate, mask] = await loadRoom(sel.room);
-      if (read().room !== sel.room) return;
+      const [plate, mask] = await loadRoom(sel.room, sel.light, sel.view);
+      const now = read(); if (now.room !== sel.room || now.light !== sel.light || now.view !== sel.view) return;
       room.setImages(plate, mask);
       const r = ROOMS[sel.room];
-      state.H = colMajor(inv3(squareToQuad(r.corners)));
+      state.H = colMajor(inv3(squareToQuad(sel.view ? VIEW_CORNERS[sel.view][sel.room] : r.corners)));
       state.wall = r.size;
       stage.classList.remove('is-loading');
     }
@@ -356,9 +358,31 @@ void main(){
 
   form.addEventListener('change', () => { apply(false).catch(() => {}); });
   form.addEventListener('submit', e => e.preventDefault());
+  /* přiblížení: tlačítko zapne 2,4x, myší nebo prstem se posouvá výřez */
+  const zoomBtn = root.querySelector('[data-vzornik-zoom]');
+  const pan = e => {
+    if (!stage.classList.contains('is-zoom')) return;
+    const r = stage.getBoundingClientRect(), c = v => Math.max(0, Math.min(100, v));
+    let x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    if (e.pointerType === 'touch') { x = 100 - x; y = 100 - y; }
+    canvas.style.transformOrigin = `${c(x)}% ${c(y)}%`;
+  };
+  if (zoomBtn) zoomBtn.addEventListener('click', () => {
+    const on = stage.classList.toggle('is-zoom');
+    zoomBtn.textContent = on ? 'Oddálit' : 'Přiblížit'; zoomBtn.setAttribute('aria-pressed', on);
+    canvas.style.transformOrigin = '50% 45%'; canvas.style.transform = on ? 'scale(2.4)' : '';
+    if (room && current) { size(); render(); }
+  });
+  stage.addEventListener('pointermove', pan);
+  root.querySelectorAll('[data-vzornik-pick]').forEach(b => b.addEventListener('click', () => {
+    const i = form.querySelector(`input[name="technika"][value="${b.dataset.vzornikPick}"]`);
+    if (!i) return;
+    i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true }));
+    stage.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+  }));
   /* předem načíst místnost při najetí nebo fokusu, přepnutí je pak okamžité */
   form.querySelectorAll('input[name="mistnost"]').forEach(i => {
-    const pre = () => { if (room) loadRoom(i.value); };
+    const pre = () => { if (room) loadRoom(i.value, read().light, read().view); };
     i.addEventListener('focus', pre); i.closest('label')?.addEventListener('pointerenter', pre);
   });
   updateText(read());
