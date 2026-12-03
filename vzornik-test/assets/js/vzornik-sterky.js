@@ -65,6 +65,18 @@ float foto(sampler2D s,vec2 uv){
   vec2 off=.32+.36*vec2(hash(c+uSeed),hash(c+5.7));
   v+=(texture2D(s,off+d*.31).r-.5)*w;ww+=w*w;}
  return v/sqrt(max(ww,.0001));}
+/* překrývající se tahy široké štětky do kříže: každý tah má vlastní tón a štětiny */
+float kriz(vec2 p,float sc,float seed){
+ vec2 g=floor(p*sc);float acc=0.;
+ for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+  vec2 c=g+vec2(float(i),float(j));vec2 cp=(c+vec2(hash(c+seed),hash(c+seed+7.1)))/sc;
+  float an=(hash(c+seed+2.2)>.5?.78:-.78)+(hash(c+seed+4.4)-.5)*.45;
+  vec2 q=rot(an)*(p-cp)*sc;q.y+=q.x*q.x*.18;
+  float e=q.x*q.x*.75+q.y*q.y*7.+(noise(q*vec2(3.,14.)+c)-.5)*.8;
+  float m=smoothstep(1.15,.25,e);
+  float br=noise(vec2(q.x*2.2,q.y*38.)+c*5.)-.5;
+  acc=mix(acc,(hash(c+seed+9.9)-.5)*1.3+br*.9,m*.85);}
+ return acc;}
 vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
  vec3 col;
  if(t<.5){ /* betonová stěrka */
@@ -144,6 +156,24 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
  else if(t>4.5&&t<5.5){v=foto(uPh3,p/1.1);k=.45;}
  else if(t>6.5){v=foto(uPh4,p/1.1);k=.6;}
  if(k>0.){float soft=fbm(p*1.3+uSeed)-.5;float en=step(6.5,t),be=step(t,.5);col=mix(col,b*(1.+soft*.35),mix(.7,.25,en))*(1.+v*k);h=v*k*mix(mix(.35,.18,be),.8,step(2.5,t)*step(t,3.5));}
+ /* zvýraznění kresby, aby stěrky na stěně vynikly */
+ if(t>5.5&&t<6.5){ /* limewash */
+  float a1=kriz(p,2.3,1.+uSeed),a2=kriz(p+.19,3.6,31.),cl=fbm(p*.9+uSeed)-.5;
+  float w=a1*.75+a2*.45+cl*.7;
+  col=mix(b*vec3(.70,.685,.65),min(b*vec3(1.26,1.24,1.19)+.04,vec3(1.)),clamp(.5+w*.8,0.,1.));
+  col*=1.+(noise(p*300.)-.5)*.06*uFine;h=w*.13;gl=0.;}
+ if(t>2.5&&t<3.5&&uDir>1.5&&uDir<2.5){ /* Travertino Romano: velké mraky, světlé tahy hladítkem a hluboké póry */
+  vec2 q=rot(.55)*p+(fbm(p*2.2)-.5)*.35;
+  float cl=smoothstep(.32,.7,fbm(p*1.35+uSeed*3.))-.5,sm=smoothstep(.5,.72,fbm(vec2(q.x*1.3,q.y*4.6)+8.));
+  float po=smoothstep(.66,.8,noise(vec2(q.x*26.,q.y*75.)))*smoothstep(.42,.62,fbm(q*vec2(2.,7.)+3.));
+  col*=1.+cl*.55;col=mix(col,min(b*1.28+.06,vec3(1.)),sm*.55);col*=1.-po*.42*(1.-sm*.5);
+  h=h*1.25*(1.-sm*.75)-po*.35+sm*.12;gl=.1+sm*.5;}
+ if(t>.5&&t<1.5){ /* benátský štuk: hloubka a lesk */
+  float k1=strokes(p+21.,2.1,3.)-.5;col*=1.+k1*.55;gl=min(1.,gl+.2+max(k1,0.));}
+ if(t<.5){float cl=fbm(p*1.15+uSeed*2.)-.5,st=strokes(p+8.,2.,7.)-.5;col*=1.+cl*.6+st*.35;h*=1.4;}
+ if(t>3.5&&t<4.5){col=b*max(vec3(0.),1.+(col/max(b,vec3(.02))-1.)*1.55);}
+ if(t>4.5&&t<5.5){float k2=strokes(p+14.,3.4,2.2)-.5;col*=1.+k2*.75;gl=clamp(gl+k2*1.2,0.,1.);}
+ if(t>6.5){float k3=smoothstep(.5,.78,strokes(p+17.,3.8,3.));col*=1.+(fbm(p*1.6)-.5)*.35;col=mix(col,col*1.45+.03,k3*.6);gl=min(1.,gl+k3*.4);}
  if(t>1.5&&t<2.5&&uDir>.5){ /* marmorino v kombinaci barev: mramorování se šikmými žilami */
   vec2 w=p+(vec2(fbm(p*1.7),fbm(p*1.7+19.))-.5)*.55;
   float u=w.x*.89-w.y*.45,a=w.x*.45+w.y*.89;
