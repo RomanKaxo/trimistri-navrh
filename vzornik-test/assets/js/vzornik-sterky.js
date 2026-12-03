@@ -143,6 +143,22 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
  else if(t>4.5&&t<5.5){v=foto(uPh3,p/1.1);k=.45;}
  else if(t>6.5){v=foto(uPh4,p/1.1);k=.6;}
  if(k>0.){float soft=fbm(p*1.3+uSeed)-.5;float en=step(6.5,t),be=step(t,.5);col=mix(col,b*(1.+soft*.35),mix(.7,.25,en))*(1.+v*k);h=v*k*mix(mix(.35,.18,be),.8,step(2.5,t)*step(t,3.5));}
+ if(t>1.5&&t<2.5&&uDir>.5){ /* marmorino v kombinaci barev: mramorování se šikmými žilami */
+  vec2 w=p+(vec2(fbm(p*1.7),fbm(p*1.7+19.))-.5)*.55;
+  float u=w.x*.89-w.y*.45,a=w.x*.45+w.y*.89;
+  float cl=fbm(vec2(u*3.2,a*1.1)+uSeed),wi=fbm(vec2(u*9.,a*2.2)+4.);
+  vec3 c0,c1,c2;
+  if(uDir<1.5){c0=vec3(.34,.66,.78);c1=vec3(.82,.91,.93);c2=vec3(.66,.52,.39);}
+  else if(uDir<2.5){c0=vec3(.88,.87,.84);c1=vec3(.60,.60,.60);c2=vec3(.76,.62,.38);}
+  else{c0=vec3(.17,.18,.19);c1=vec3(.42,.43,.44);c2=vec3(.78,.62,.33);}
+  vec3 mc=mix(pow(c0,vec3(2.2)),pow(c1,vec3(2.2)),smoothstep(.45,.75,cl*.6+wi*.4));
+  mc*=1.+(fbm(p*6.)-.5)*.3;
+  float band=abs(fract(u*.62+.13+(fbm(vec2(u*2.,a*.9))-.5)*.22)-.5);
+  float vein=smoothstep(.11,.015,band+(fbm(p*14.)-.5)*.13);
+  float thin=smoothstep(.035,.0,abs(fract(u*1.45+(fbm(p*2.6+8.)-.5)*.5)-.5))*smoothstep(.4,.65,fbm(p*3.+2.));
+  mc=mix(mc,pow(c2,vec3(2.2))*(1.+(fbm(p*30.)-.5)*.7),max(vein,thin*.7));
+  col=mc*(1.+v*.3);gl=max(gl,vein*.55);
+ }
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -280,6 +296,8 @@ void main(){
     const tk = (form.querySelector('input[name="technika"]:checked') || {}).value;
     const tr = tk === 'travertino';
     if (variantBox) variantBox.hidden = !tr;
+    const mixBox = root.querySelector('[data-vzornik-mix]');
+    if (mixBox) mixBox.hidden = tk !== 'marmorino';
     form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (tk === 'travertino' || tk === 'encanto' || tk === 'seta' ? tk : ''); });
     const cur = form.querySelector('input[name="odstin"]:checked');
     if (!cur || cur.closest('.tm-vz-swatch').hidden) {
@@ -298,7 +316,8 @@ void main(){
       color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
       techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
       variant: tech && tech.value === 'travertino' ? (form.querySelector('input[name="provedeni"]:checked') || {}).value || 'klasicke' : '',
-      variantName: tech && tech.value === 'travertino' ? ((form.querySelector('input[name="provedeni"]:checked') || {}).dataset || {}).name || '' : ''
+      mix: tech && tech.value === 'marmorino' ? fd.get('kombinace') || '' : '',
+      variantName: tech && tech.value === 'marmorino' ? ((form.querySelector('input[name="kombinace"]:checked') || {}).dataset || {}).name || '' : tech && tech.value === 'travertino' ? ((form.querySelector('input[name="provedeni"]:checked') || {}).dataset || {}).name || '' : ''
     };
   };
 
@@ -344,7 +363,7 @@ void main(){
   }
 
   async function apply(first) {
-    const sel = read();
+    let sel = read();
     updateText(sel);
     if (!room) return;
     const prev = current;
@@ -354,6 +373,7 @@ void main(){
       stage.classList.add('is-loading');
       const [plate, mask] = await loadRoom(sel.room, sel.light, sel.view);
       const now = read(); if (now.room !== sel.room || now.light !== sel.light || now.view !== sel.view) return;
+      sel = current = now; /* volby změněné během načítání */
       room.setImages(plate, mask);
       const r = ROOMS[sel.room];
       state.H = colMajor(inv3(squareToQuad(sel.view ? VIEW_CORNERS[sel.view][sel.room] : r.corners)));
@@ -361,7 +381,7 @@ void main(){
       stage.classList.remove('is-loading');
     }
     state.techP = state.tech; state.colP = state.col;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'marmorino' ? ({ tyrkys: 1, bily: 2, tmavy: 3 }[sel.mix] || 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
