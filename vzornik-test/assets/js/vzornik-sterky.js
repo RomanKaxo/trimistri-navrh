@@ -54,6 +54,16 @@ float strokes(vec2 p,float sc,float len){
   float bow=q.x*q.x*.35;
   acc+=noise(vec2(q.x*1.3,(q.y+bow)*len)+c*13.)*w;ws+=w;}
  return acc/ws;}
+uniform sampler2D uPh0,uPh1,uPh2,uPh3,uPh4;
+/* struktura z fotek vlastních realizací: náhodné výřezy se měkce prolínají, aby se neopakoval vzor */
+float foto(sampler2D s,vec2 uv){
+ vec2 g=floor(uv*2.),f=fract(uv*2.);float v=0.,ww=0.;
+ for(int j=0;j<2;j++)for(int i=0;i<2;i++){
+  vec2 o=vec2(float(i),float(j)),c=g+o,d=f-o;
+  vec2 k=smoothstep(.15,.85,1.-abs(d));float w=k.x*k.y;
+  vec2 off=.32+.36*vec2(hash(c+uSeed),hash(c+5.7));
+  v+=(texture2D(s,off+d*.31).r-.5)*w;ww+=w*w;}
+ return v/sqrt(max(ww,.0001));}
 vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
  vec3 col;
  if(t<.5){ /* betonová stěrka */
@@ -68,7 +78,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float s1=strokes(p,3.2,5.),s2=strokes(p+11.,7.,4.),c=fbm(p*1.1+uSeed);
   float v=(s1-.5)*1.15+(s2-.5)*.65+(c-.5)*.7;
   float vn=pow(1.-abs(sin((fbm(p*2.3)+s1*.5)*10.)),26.);
-  col=b*(1.+v*.5);col=mix(col,b*.8,smoothstep(.56,.74,s1)*.5);col=mix(col,min(b*1.22+.02,vec3(1.)),vn*.3);
+  col=b*(1.+v*.62);col=mix(col,b*.74,smoothstep(.54,.72,s1)*.55);col=mix(col,min(b*1.28+.03,vec3(1.)),vn*.45);
   h=v*.12;gl=.45+.5*s2;
  }else if(t<2.5){ /* marmorino */
   float c=fbm(p*2.4+uSeed),s=strokes(p,4.2,3.5),gr=noise(p*360.);
@@ -113,7 +123,10 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=mix(dk,lt,clamp(.5+v*1.9,0.,1.));
   col=mix(col,col*vec3(1.04,1.0,.93),smoothstep(.45,.75,fbm(p*1.3+7.))*.5);
   col*=1.+(noise(p*320.)-.5)*.045*uFine;
-  h=v*.07;gl=0.;
+  /* tahy štětkou do kříže: dva směry štětin, v místech se překrývají */
+  vec2 wp=p+(vec2(noise(p*3.),noise(p*3.+31.))-.5)*.09;vec2 a=rot(.78)*wp,bq=rot(-.78)*wp;
+  float br=mix(noise(a*vec2(7.,90.))-.5,noise(bq*vec2(7.,90.)+9.)-.5,smoothstep(.35,.65,noise(p*3.5+2.)));
+  col*=1.+br*.13;h=v*.07+br*.05;gl=0.;
  }else{ /* Encanto (Oikos): barva z kartáče, mraky světlejších a tmavších míst, perleťový kovový závoj (zlatý nebo stříbrný) v měkkých tazích hladítka */
   float c=fbm(p*1.1+uSeed),st=strokes(p,4.6,3.),st2=strokes(p+6.,10.,2.6),m=fbm(p*4.+c*2.);
   float au=smoothstep(.25,.95,c*.45+st*.5+st2*.45+(m-.5)*.4);
@@ -123,6 +136,13 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col*=1.+(noise(p*400.)-.5)*.1*uFine;
   h=(st-.5)*.18+(st2-.5)*.08;gl=.3+.4*au;
  }
+ float v=0.,k=0.;
+ if(t<.5){v=foto(uPh0,p/.9);k=.5;}
+ else if(t>1.5&&t<2.5){v=foto(uPh1,p/.9);k=.55;}
+ else if(t>2.5&&t<3.5&&uDir>1.5&&uDir<2.5){v=foto(uPh2,p/.9);k=.85;}
+ else if(t>4.5&&t<5.5){v=foto(uPh3,p/1.1);k=.45;}
+ else if(t>6.5){v=foto(uPh4,p/1.1);k=.6;}
+ if(k>0.){float soft=fbm(p*1.3+uSeed)-.5;float en=step(6.5,t),be=step(t,.5);col=mix(col,b*(1.+soft*.35),mix(.7,.25,en))*(1.+v*k);h=v*k*mix(mix(.35,.18,be),.8,step(2.5,t)*step(t,3.5));}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -225,6 +245,13 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       if (current) render();
     }).catch(() => {});
+    ['beton', 'marmorino', 'travertino', 'ottocento', 'encanto'].forEach((n, i) => {
+      const t = gl.createTexture(), unit = 3 + i;
+      const set = src => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); };
+      const px = document.createElement('canvas'); px.width = px.height = 1; const c = px.getContext('2d'); c.fillStyle = '#808080'; c.fillRect(0, 0, 1, 1); set(px);
+      gl.uniform1i(gl.getUniformLocation(pr, 'uPh' + i), unit);
+      loadImg(IMG + n + '-foto.webp').then(img => { set(img); if (current) render(); }).catch(() => {});
+    });
     return {
       gl, U,
       setImages(plate, mask) {
