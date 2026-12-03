@@ -297,6 +297,8 @@ void main(){
     if (variantBox) variantBox.hidden = !tr;
     const mixBox = root.querySelector('[data-vzornik-mix]');
     if (mixBox) mixBox.hidden = tk !== 'marmorino';
+    const shades = form.querySelector('.tm-vz-swatch')?.closest('fieldset');
+    if (shades) shades.hidden = tk === 'marmorino' && !!(form.querySelector('input[name="kombinace"]:checked') || {}).value;
     form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (tk === 'travertino' || tk === 'encanto' || tk === 'seta' ? tk : ''); });
     const cur = form.querySelector('input[name="odstin"]:checked');
     if (!cur || cur.closest('.tm-vz-swatch').hidden) {
@@ -324,10 +326,10 @@ void main(){
   let room = null, det = null, state = null, current = null, raf = 0;
 
   function updateText(sel) {
-    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''} · ${sel.shadeName} · ${ROOMS[sel.room].name}`;
+    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''} ${sel.mix ? '' : '· ' + sel.shadeName + ' '}· ${ROOMS[sel.room].name}`;
     if (summary) summary.textContent = txt;
     if (techDesc) techDesc.textContent = sel.techDesc;
-    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}, odstín ${sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
+    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
   }
 
   function size() {
@@ -466,7 +468,7 @@ void main(){
       service.value = 'Dekorativní stěrky';
       service.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    const line = `Ze vzorníku na webu: ${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}, odstín ${sel.shadeName} (orientačně), místnost: ${ROOMS[sel.room].name.toLowerCase()}.`;
+    const line = `Ze vzorníku na webu: ${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}, ${sel.mix ? 'barvy ' + (sel.mix === 'vlastni' ? sel.mixCol.join(', ') : sel.variantName) : 'odstín ' + sel.shadeName} (orientačně), místnost: ${ROOMS[sel.room].name.toLowerCase()}.`;
     const rest = msg.value.split('\n').filter(l => !l.startsWith('Ze vzorníku na webu:')).join('\n').replace(/^\n+/, '');
     msg.value = line + (rest ? '\n' + rest : '\n');
     msg.dispatchEvent(new Event('input', { bubbles: true }));
