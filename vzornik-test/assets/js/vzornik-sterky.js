@@ -17,7 +17,7 @@
   };
   /* rohy stěny pro boční pohledy (rooms-views.py, YAW -20 a +20) */
   const VIEW_CORNERS = {"zleva": {"obyvak": [[0.07635, 0.13743], [0.81052, 0.21597], [0.80497, 0.68493], [0.08625, 0.75248]], "loznice": [[0.14635, 0.15529], [0.75371, 0.22136], [0.74807, 0.67468], [0.15633, 0.73298]], "kuchyn": [[0.00991, 0.05732], [0.84516, 0.15896], [0.83219, 0.73035], [0.03465, 0.83038]], "koupelna": [[0.16558, 0.08768], [0.75047, 0.1791], [0.73995, 0.73338], [0.18408, 0.82273]]}, "zprava": {"obyvak": [[0.22789, 0.23854], [0.92802, 0.09499], [0.91675, 0.78865], [0.23232, 0.66539]], "loznice": [[0.26203, 0.24041], [0.82892, 0.12928], [0.81886, 0.75573], [0.2669, 0.65775]], "kuchyn": [[0.19968, 0.18723], [1.00231, -0.00061], [0.97333, 0.88619], [0.20987, 0.70204]], "koupelna": [[0.27809, 0.19629], [0.84741, 0.05173], [0.82641, 0.85719], [0.28685, 0.71629]]}};
-  const TECH = { beton: 0, stuk: 1, marmorino: 2, travertino: 3, patina: 4, seta: 5, limewash: 6, encanto: 7, imperium: 8 };
+  const TECH = { beton: 0, stuk: 1, marmorino: 2, travertino: 3, patina: 4, seta: 5, limewash: 6, encanto: 7, imperium: 8, veldecor: 9, magictouch: 10 };
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const form = root.querySelector('[data-vzornik-form]');
@@ -187,7 +187,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float tex=noise(p*230.)-.5,cl=fbm(p*1.4+uSeed)-.5;
   col=b*(1.+cl*.28+tex*.07*uFine)*(1.-pit*.34);col=mix(col,min(b*1.14+.02,vec3(1.)),smoothstep(.55,.75,strokes(p+3.,2.6,3.))*.4);
   h=cl*.04+tex*.025-pit*.3;gl=.22;}
- if(t>7.5){float acc=0.;
+ if(t>7.5&&t<8.5){float acc=0.;
   for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.4+fi*1.15)*p*(2.1+fi*.55)+fi*7.3+uSeed;q+=(noise(q*.8)-.5)*.55;
    vec2 c=floor(q),f=fract(q);float edge=smoothstep(0.,.05,f.x)*smoothstep(0.,.4,f.y);acc+=(hash(c+fi*3.1)-.5)*mix(.45,1.,edge);}
   float gr=noise(p*430.)-.5,gr2=hash(floor(p*260.))-.5;
@@ -258,6 +258,28 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=mix(dk,mdc,smoothstep(-.45,.0,w));col=mix(col,mix(min(b*1.45+.04,vec3(1.)),met,.72),au*.92);
   col*=1.+(noise(rot(.8)*wp*vec2(30.,190.))-.5)*.12*uFine+(noise(p*400.)-.5)*.09*uFine+sp*.1;
   h=(d1*.5+mid)*.045;gl=clamp(.2+au*.62,0.,1.);}
+ if(t>8.5&&t<9.5){ /* Veldecor (Oikos): polotransparentní lazura, jemné mráčky po houbě nebo rukavici, matný povrch */
+  vec2 wp=p+(vec2(fbm(p*4.),fbm(p*4.+21.))-.5)*.3;
+  float cl=fbm(wp*1.4+uSeed)-.5,md=fbm(wp*5.2+9.)-.5,fn=fbm(wp*13.+3.)-.5,sw=fbm(rot(.7)*wp*vec2(3.,7.)+31.)-.5;
+  float w=cl*.7+md*1.05+sw*.55+fn*.45;
+  col=mix(b*vec3(.84,.80,.74),min(b*vec3(1.14,1.14,1.13)+.035,vec3(1.)),smoothstep(-.4,.42,w));
+  col*=1.+(noise(p*300.)-.5)*.06*uFine;h=fn*.02;gl=.04;}
+ if(t>9.5){ /* MagicTouch (ZERO): nepravidelné terče hladítkem 5–15 cm, světlejší setřené okraje, sametový kov / perleť / zlato / mat */
+  float ty=uDir,tone=0.,rim=0.;
+  vec2 wp=p+(vec2(noise(p*9.),noise(p*9.+7.))-.5)*.035;
+  for(int k=0;k<3;k++){float fk=float(k),sc=9.5+fk*2.3;vec2 g=floor(wp*sc+fk*13.1);
+   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 c=g+vec2(float(i),float(j));
+    vec2 cp=(c-fk*13.1+vec2(hash(c+fk),hash(c+fk+4.7)))/sc;
+    vec2 q=rot(hash(c+2.9)*6.28)*(wp-cp)*sc*vec2(.9,1.5);
+    float d=length(q)+(noise(q*3.5+c)-.5)*.45,m=smoothstep(1.,.82,d)*step(.3,hash(c+fk*5.3));
+    float sh=(hash(c+8.8+fk)-.5)+q.x*.35;
+    tone=mix(tone,sh,m*.85);rim=mix(rim,smoothstep(.55,.9,d)*smoothstep(-.2,.7,q.y),m*.9);}}
+  float cl=fbm(p*.9+uSeed)-.5,gr=noise(p*430.)-.5;
+  float amp=ty>1.5&&ty<2.5?.38:ty>2.5?.3:.62;
+  col=b*(1.+tone*amp+cl*.34+gr*(ty>1.5&&ty<2.5?.08:.17)*mix(.4,1.,uFine));
+  vec3 hi=ty>.5&&ty<1.5?pow(vec3(.97,.82,.48),vec3(2.2)):min(b*1.5+.08,vec3(1.));
+  col=mix(col,hi,rim*(ty>1.5&&ty<2.5?.18:.5));
+  h=tone*.025+rim*.045+gr*.012;gl=ty>1.5&&ty<2.5?.08:clamp(.3+tone*.55+rim*.4,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -405,7 +427,7 @@ void main(){
     if (mixBox) mixBox.hidden = tk !== 'marmorino';
     const shades = form.querySelector('.tm-vz-swatch')?.closest('fieldset');
     if (shades) shades.hidden = tk === 'marmorino' && !!(form.querySelector('input[name="kombinace"]:checked') || {}).value;
-    form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (tk === 'travertino' || tk === 'encanto' || tk === 'seta' || tk === 'imperium' ? tk : ''); });
+    form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (tk === 'travertino' || tk === 'encanto' || tk === 'seta' || tk === 'imperium' || tk === 'veldecor' || tk === 'magictouch' ? tk : ''); });
     const cur = form.querySelector('input[name="odstin"]:checked');
     if (!cur || cur.closest('.tm-vz-swatch').hidden) {
       const first = form.querySelector('.tm-vz-swatch:not([hidden]) input');
@@ -506,7 +528,7 @@ void main(){
     }
     state.techP = state.tech; state.colP = state.col;
     state.mixCol = sel.mixCol.map(hex); state.fin = sel.fin; state.prov = sel.prov; state.met = sel.met;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'magictouch' ? ({ gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0) : sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
