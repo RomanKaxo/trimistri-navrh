@@ -87,3 +87,14 @@
 
 
 .tm-inspirace{padding-top:32px;padding-bottom:48px}.tm-in-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}.tm-in-card{padding:0;border:1px solid #d8d3c8;background:#fff;cursor:pointer;text-align:left}.tm-in-card img{display:block;width:100%;height:auto}.tm-in-card span{display:block;padding:10px 12px;font-size:.85rem;font-weight:600;color:#171819}
+
+.tm-vz-akce{grid-column:1/-1;margin-top:18px;min-width:0}
+.tm-vz-akce-row{display:flex;flex-wrap:wrap;gap:8px}
+.tm-vz-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid #151719;background:#fff;color:#151719;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.tm-vz-btn.is-main{background:#151719;color:#fff}
+.tm-vz-cmp[hidden]{display:none}
+.tm-vz-cmp>p{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font-weight:700}
+.tm-vz-cmp>p button{color:#151719;border:0;background:none;text-decoration:underline;font:inherit;cursor:pointer}
+.tm-vz-cmp>div{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tm-vz-cmp figure{margin:0}.tm-vz-cmp img{width:100%;height:auto;display:block}.tm-vz-cmp figcaption{font-size:.82rem;padding-top:4px}
+@media (max-width:600px){.tm-vz-btn{flex:1 1 100%}}

@@ -414,6 +414,21 @@ void main(){
     };
   }
 
+  /* porovnání: až tři snímky aktuální stěny vedle sebe */
+  const cmpBox = root.querySelector('[data-vzornik-cmp]'), cmpList = root.querySelector('[data-vzornik-cmp-list]'), cmpBtn = root.querySelector('[data-vzornik-porovnat]');
+  if (cmpBtn) {
+    cmpBtn.addEventListener('click', () => {
+      if (!room || !state) return;
+      cancelAnimationFrame(raf); state.reveal = 1; render();
+      const fig = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption');
+      img.src = canvas.toDataURL('image/jpeg', 0.86); cap.textContent = summary ? summary.textContent : ''; img.alt = cap.textContent;
+      fig.append(img, cap); cmpList.append(fig);
+      while (cmpList.children.length > 3) cmpList.firstElementChild.remove();
+      cmpBox.hidden = false;
+    });
+    root.querySelector('[data-vzornik-cmp-clear]').addEventListener('click', () => { cmpList.textContent = ''; cmpBox.hidden = true; });
+  }
+
   const cache = {};
   const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
   const loadRoom = (id, light, view) => { const b = id + (view ? '-' + view : ''), k = b + (light ? '-' + light : ''); return (cache[k] = cache[k] || Promise.all([loadImg(IMG + k + '.webp'), loadImg(IMG + b + '-maska.webp')])); };
@@ -467,6 +482,11 @@ void main(){
   function updateText(sel) {
     const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}${sel.finName ? ' + ' + sel.finName : ''}${sel.provName ? ' · ' + sel.provName : ''} ${sel.mix ? '' : '· ' + sel.shadeName + ' '}· ${ROOMS[sel.room].name}`;
     if (summary) summary.textContent = txt;
+    const choice = `${sel.techName} · ${txt.slice(sel.techName.length).replace(/^\s*·?\s*/, '')}`.replace(/ · \(/, ' (');
+    [['poptat', 'Poptávka stěrky', 'Dobrý den, mám zájem o tuto stěrku:', 'Plocha v m²:\nMísto realizace:\nTelefon:'], ['vzorek', 'Fyzický vzorek stěrky', 'Dobrý den, chtěl(a) bych vidět fyzický vzorek:', 'Místo:\nTelefon:']].forEach(([k, subj, hello, tail]) => {
+      const a = root.querySelector(`[data-vzornik-${k}]`);
+      if (a) a.href = `mailto:info@trimistri.cz?subject=${encodeURIComponent(subj + ': ' + sel.techName)}&body=${encodeURIComponent(`${hello}\n${txt}\n\n${tail}\n`)}`;
+    });
     if (techDesc) techDesc.textContent = sel.techDesc;
     stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
   }
