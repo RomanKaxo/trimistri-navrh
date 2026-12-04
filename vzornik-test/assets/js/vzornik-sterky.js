@@ -208,26 +208,6 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   mc=mix(mc,pow(c2,vec3(2.2))*(1.+(fbm(p*30.)-.5)*.7),max(vein,thin*.7));
   col=mc*(1.+v*.3);gl=max(gl,vein*.55);
  }
- if(t>2.5&&t<3.5&&uFin.x>.5){ /* travertino s povrchovou úpravou a kovovým / lesklým efektem */
-  vec3 mt=pow(uMet,vec3(2.2));float mk=0.;
-  if(uFin.x<1.5){ /* patina: kov usazený v pórech a prohlubních, mraky */
-   float c=fbm(p*1.6+uSeed*2.),m=fbm(p*6.5+c*2.);mk=clamp(smoothstep(.42,.72,c*.65+m*.45)+smoothstep(.02,.16,-h),0.,1.);
-   col*=1.+(c-.5)*.35;}
-  else if(uFin.x<2.5){ /* Impérium: ploché překrývající se tahy hladítka */
-   float acc=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.4+fi*1.15)*p*(2.1+fi*.55)+fi*7.3+uSeed;q+=(noise(q*.8)-.5)*.55;
-    vec2 c=floor(q),f=fract(q);acc+=(hash(c+fi*3.1)-.5)*mix(.45,1.,smoothstep(0.,.05,f.x)*smoothstep(0.,.4,f.y));}
-   mk=clamp(.55+acc*.9,0.,1.);h+=acc*.012;}
-  else{ /* Ottocento: utržené světlé skvrny po hladítku */
-   vec2 w=p+(vec2(fbm(p*4.),fbm(p*4.+13.))-.5)*.35;float a=fbm(w*2.1+uSeed),bb=fbm(rot(.9)*w*vec2(3.2,5.5)+7.);
-   mk=clamp(smoothstep(.5,.62,a*.6+bb*.4)+.12,0.,1.);}
-  float sweep=pow(max(0.,sin((p.x*.9+p.y*.55)*1.7-uTime*.9+fbm(p*1.4)*2.2)),6.);
-  float refl=clamp(smoothstep(.34,.68,fbm(p*vec2(.9,1.3)+3.+vec2(uTime*.05,0.)))+sweep*.55,0.,1.2),grain=noise(p*420.)-.5;
-  float glint=step(.975,hash(floor(p*120.)))*pow(max(0.,sin(uTime*2.3+hash(floor(p*120.)+3.)*6.28)),8.)*uFine;
-  col=(col-b)*1.18+b;col=max(col,vec3(0.));
-  float lm=dot(mt,vec3(.3,.55,.15));vec3 sat=max(vec3(0.),lm+(mt-lm)*1.25);
-  vec3 metal=sat*(.38+refl*1.65+grain*.4*uFine)+pow(refl,4.)*.24*uFin.y+glint*(sat+.25);
-  col=mix(col,metal,mk*uFin.y);gl=clamp(mix(gl,.35+mk*.65,uFin.y)+uFin.z,0.,1.);
-  col=mix(col,col*1.12+.015,uFin.z*smoothstep(.45,.75,strokes(p+9.,2.4,2.5)));}
  if(t>.5&&t<1.5){ /* benátský štuk jako Oikos Raffaello: leštěné vápno, měkké průsvitné vrstvy po hladítku, mramorová hloubka, lesk */
   vec2 wp=p+(vec2(fbm(p*2.3),fbm(p*2.3+11.))-.5)*.28;float acc=0.;
   for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.5+fi*1.25)*wp*vec2(2.6+fi*.9,4.2+fi*1.3)+fi*5.7+uSeed;
@@ -299,7 +279,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float cl=fbm(p*1.1+uSeed*5.)-.5,md=fbm(p*3.8+7.)-.5,st=strokes(p+3.,2.6,3.)-.5,gr=noise(p*330.)-.5;
   float pit=smoothstep(.76,.86,noise(p*95.))*smoothstep(.55,.72,fbm(p*2.7+2.));
   col=b*(1.+cl*.13+md*.07+st*.07+gr*.075*uFine)*(1.-pit*.14*uFine);h=gr*.015-pit*.08;gl=.12+.08*smoothstep(-.2,.25,st);}
- if(t>2.5&&t<3.5&&uDir>1.5&&uDir<2.5&&uFin.x<.5){ /* Travertino Romano: přerušované vodorovné pásy dírek a drobků na hladkém podkladu */
+ if(t>2.5&&t<3.5&&uDir>1.5&&uDir<2.5){ /* Travertino Romano: přerušované vodorovné pásy dírek a drobků na hladkém podkladu */
   vec2 q=p;q.y+=(fbm(p*vec2(1.1,2.2))-.5)*.16+(noise(p*14.)-.5)*.012;
   float band=smoothstep(.48,.66,fbm(vec2(q.x*1.15,q.y*7.5)+uSeed*3.));
   float n1=noise(vec2(q.x*48.,q.y*105.))*.65+noise(q*165.+9.)*.35;
@@ -347,6 +327,26 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=mix(fial,gold,au*.82);col=mix(col,min(gold*1.3+.03,vec3(1.)),smoothstep(.35,.8,w)*.4);
   col*=1.+(noise(rot(.8)*wp*vec2(60.,150.))-.5)*.07*uFine+(noise(p*400.)-.5)*.12*uFine+sp*.1;
   h=(d1*.4+mid)*.04;gl=clamp(.15+au*.6,0.,1.);}
+ if(t>1.5&&t<3.5&&uFin.x>.5){ /* travertino a marmorino s metalickou povrchovou úpravou */
+  vec3 mt=pow(uMet,vec3(2.2));float mk=0.;
+  if(uFin.x<1.5){ /* patina: kov usazený v pórech a prohlubních, mraky */
+   float c=fbm(p*1.6+uSeed*2.),m=fbm(p*6.5+c*2.);mk=clamp(smoothstep(.42,.72,c*.65+m*.45)+smoothstep(.02,.16,-h),0.,1.);
+   col*=1.+(c-.5)*.35;}
+  else if(uFin.x<2.5){ /* Impérium: ploché překrývající se tahy hladítka */
+   float acc=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.4+fi*1.15)*p*(2.1+fi*.55)+fi*7.3+uSeed;q+=(noise(q*.8)-.5)*.55;
+    vec2 c=floor(q),f=fract(q);acc+=(hash(c+fi*3.1)-.5)*mix(.45,1.,smoothstep(0.,.05,f.x)*smoothstep(0.,.4,f.y));}
+   mk=clamp(.55+acc*.9,0.,1.);h+=acc*.012;}
+  else{ /* Ottocento: utržené světlé skvrny po hladítku */
+   vec2 w=p+(vec2(fbm(p*4.),fbm(p*4.+13.))-.5)*.35;float a=fbm(w*2.1+uSeed),bb=fbm(rot(.9)*w*vec2(3.2,5.5)+7.);
+   mk=clamp(smoothstep(.5,.62,a*.6+bb*.4)+.12,0.,1.);}
+  float sweep=pow(max(0.,sin((p.x*.9+p.y*.55)*1.7-uTime*.9+fbm(p*1.4)*2.2)),6.);
+  float refl=clamp(smoothstep(.34,.68,fbm(p*vec2(.9,1.3)+3.+vec2(uTime*.05,0.)))+sweep*.55,0.,1.2),grain=noise(p*420.)-.5;
+  float glint=step(.975,hash(floor(p*120.)))*pow(max(0.,sin(uTime*2.3+hash(floor(p*120.)+3.)*6.28)),8.)*uFine;
+  col=(col-b)*1.18+b;col=max(col,vec3(0.));
+  float lm=dot(mt,vec3(.3,.55,.15));vec3 sat=max(vec3(0.),lm+(mt-lm)*1.25);
+  vec3 metal=sat*(.38+refl*1.65+grain*.4*uFine)+pow(refl,4.)*.24*uFin.y+glint*(sat+.25);
+  col=mix(col,metal,mk*uFin.y);gl=clamp(mix(gl,.35+mk*.65,uFin.y)+uFin.z,0.,1.);
+  col=mix(col,col*1.12+.015,uFin.z*smoothstep(.45,.75,strokes(p+9.,2.4,2.5)));}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -525,7 +525,7 @@ void main(){
     const marmBox = root.querySelector('[data-vzornik-marm]');
     if (marmBox) marmBox.hidden = tk !== 'marmorino';
     const finBox = root.querySelector('[data-vzornik-finish]');
-    if (finBox) { finBox.hidden = !tr; finBox.querySelector('[data-vzornik-metal]').hidden = !(form.querySelector('input[name="uprava"]:checked') || {}).value; }
+    if (finBox) { finBox.hidden = !(tr || tk === 'marmorino'); finBox.querySelector('[data-vzornik-metal]').hidden = !(form.querySelector('input[name="uprava"]:checked') || {}).value; }
     const mixBox = root.querySelector('[data-vzornik-mix]');
     if (mixBox) mixBox.hidden = tk !== 'marmorino';
     const shades = form.querySelector('.tm-vz-swatch')?.closest('fieldset');
@@ -544,7 +544,7 @@ void main(){
     const shade = form.querySelector('input[name="odstin"]:checked');
     const tech = form.querySelector('input[name="technika"]:checked');
     const picked = n => form.querySelector(`input[name="${n}"]:checked`);
-    const fin = tech && tech.value === 'travertino' && picked('uprava') && picked('uprava').value ? [picked('uprava'), picked('kov'), picked('efekt')] : null;
+    const fin = tech && (tech.value === 'travertino' || tech.value === 'marmorino') && picked('uprava') && picked('uprava').value ? [picked('uprava'), picked('kov'), picked('efekt')] : null;
     return {
       fin: fin ? [+fin[0].value, +fin[2].dataset.sila, +fin[2].dataset.lesk] : [0, 0, 0], met: fin ? hex(fin[1].value) : [0.78, 0.6, 0.23],
       finName: fin ? fin.map(i => i.dataset.name).join(', ') : '',
