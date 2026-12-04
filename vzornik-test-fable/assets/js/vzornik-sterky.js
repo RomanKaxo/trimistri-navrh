@@ -1,4 +1,4 @@
-/* Vzorník stěrek: návštěvník vybere místnost, techniku a odstín a stěrka se "natáhne" na stěnu.
+/* Vzorník stěrek: návštěvník vybere místnost, techniku a odstín a stěrka se "natáhne" na stěnu a může ji poslat jako poptávku.
    Místnosti jsou vlastní 3D rendery (Blender): stěna je maska + ozáření z renderu. Stěrka se kreslí ve WebGL:
    1) materiál techniky se upeče do map v metrech stěny (vzornik-materialy.js), jen při změně volby,
    2) světelný průchod spočítá odraz (GGX, Smith, Fresnel) pro kameru daného pohledu, okno, slunce a lampy scény,
@@ -14,7 +14,7 @@
   /* Rohy stěny v obrázku (0–1, y dolů: levý horní, pravý horní, pravý dolní, levý dolní) a rozměr stěny v metrech.
      Hodnoty vrací render (rooms.py) pro kameru dané místnosti. */
   const ROOMS = {
-    obyvak: { name: 'Obývák', corners: [[0.14565, 0.19807], [0.88211, 0.16624], [0.87395, 0.72779], [0.15243, 0.70039]], size: [5.4, 2.75] },
+    obyvak: { name: 'Obývací pokoj', corners: [[0.14565, 0.19807], [0.88211, 0.16624], [0.87395, 0.72779], [0.15243, 0.70039]], size: [5.4, 2.75] },
     loznice: { name: 'Ložnice', corners: [[0.19604, 0.20546], [0.80432, 0.18205], [0.79647, 0.70945], [0.20324, 0.68878]], size: [4.6, 2.7] },
     kuchyn: { name: 'Kuchyň', corners: [[0.10157, 0.13669], [0.93416, 0.09545], [0.91433, 0.79316], [0.11768, 0.7525]], size: [4.8, 2.7] },
     koupelna: { name: 'Koupelna', corners: [[0.21516, 0.15222], [0.80915, 0.12664], [0.79379, 0.78496], [0.22825, 0.75991]], size: [3.4, 2.6] }
@@ -141,7 +141,7 @@ void main(){
 precision highp float;
 uniform vec2 uRes;
 uniform sampler2D uT0,uT1,uT2;
-uniform float uHR,uNS,uCoatR,uMetOn,uF0,uStep;
+uniform float uHR,uNS,uCoatR,uMetOn,uF0,uStep,uRefl;
 uniform vec3 uMetA,uMetB,uEnvG;
 ${TONE}
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
@@ -238,7 +238,7 @@ void main(){
   /* lak nebo vosk: zrcadlový obraz okna (průsečík odraženého paprsku s rovinou okna), odlesky slunce a lamp */
   float tw=P.x/max(-Rc.x,1e-3);vec2 hw=vec2(P.y+tw*Rc.y,tw*Rc.z);
   float sg=tw*(ca*1.6+.012)+.01;
-  vec3 cK=ch*(cs*ks+cl*ko)+uWinM*box(hw.x,uWin.z,uWin.w,sg)*box(hw.y,uWin.x,uWin.y,sg)*step(0.,-Rc.x)*fresc(nv);
+  vec3 cK=ch*(cs*ks+cl*ko)+uWinM*uRefl*box(hw.x,uWin.z,uWin.w,sg)*box(hw.y,uWin.x,uWin.y,sg)*step(0.,-Rc.x)*fresc(nv);
   float fcn=fresc(nv)*coat;
   col=col*(1.-fcn)+coat*cK+Lenv*fcn*(1.-uCoatR*.5);
   o=mix(plate,srgb(shoulder(col)),m);
@@ -246,7 +246,7 @@ void main(){
  o+=(hash(gl_FragCoord.xy)-.5)*.012;
  gl_FragColor=vec4(o,1.);
 }`;
-  /* Detail: vzorek 34 cm zblízka, plošné světlo (softbox) ve směru uLdir, který sleduje kurzor nebo prst. */
+  /* Detail: výřez zblízka (34 cm, u štuku a Ottocenta větší, viz m.span), plošné světlo (softbox) ve směru uLdir, který sleduje kurzor nebo prst. */
   const LIGHT_DET = LIGHT + `
 uniform vec2 uSpan;uniform vec3 uLdir;
 void main(){
@@ -284,7 +284,7 @@ void main(){
  vec3 Lenv=Ea*(1.+dot(uEnvG,Rc));
  vec3 col=kd*(Ea*(1.-cav*.45)+dif*occK)+sp*occK+Lenv*envBRDF(F0,rough,nv)*(1.-cav*.5);
  float fcn=fresc(nv)*coat;
- col=col*(1.-fcn)+coat*csp+Lenv*fcn*(1.-uCoatR*.5);
+ col=col*(1.-fcn)+coat*csp*(1.+(uRefl-1.)*.7)+Lenv*fcn*(1.-uCoatR*.5);
  vec3 o=srgb(shoulder(col));
  o+=(hash(gl_FragCoord.xy)-.5)*.012;
  gl_FragColor=vec4(o,1.);
@@ -438,7 +438,7 @@ void main(){
       gl.uniform2f(P.U('uRes'), cv.width, cv.height);
       gl.uniform1i(P.U('uT0'), 3); gl.uniform1i(P.U('uT1'), 4); gl.uniform1i(P.U('uT2'), 5);
       gl.uniform1f(P.U('uHR'), m.hr); gl.uniform1f(P.U('uNS'), m.ns); gl.uniform1f(P.U('uCoatR'), m.coatR);
-      gl.uniform1f(P.U('uMetOn'), m.metOn); gl.uniform1f(P.U('uF0'), m.f0);
+      gl.uniform1f(P.U('uMetOn'), m.metOn); gl.uniform1f(P.U('uF0'), m.f0); gl.uniform1f(P.U('uRefl'), m.refl);
       gl.uniform3fv(P.U('uMetA'), m.metA); gl.uniform3fv(P.U('uMetB'), m.metB);
     };
 
@@ -448,10 +448,12 @@ void main(){
         if (!isReady(m)) return;
         lastMat = m; target(null); gl.viewport(0, 0, cv.width, cv.height);
         if (m.legacy) { legacy(m, null, [L[0], L[1], 0.75]); if (perfSync) sync(); return; }
-        bake(m, [1.7, 0.9], [0.34 * cv.width / cv.height, 0.34], 512, 512);
+        const span = m.span || 0.34;
+        bake(m, [1.7, 0.9], [span * cv.width / cv.height, span], 512, 512);
         const P = ready.light; gl.useProgram(P.pr); gl.viewport(0, 0, cv.width, cv.height);
         matUniforms(P, m);
-        gl.uniform2f(P.U('uSpan'), 0.34 * cv.width / cv.height, 0.34); gl.uniform1f(P.U('uStep'), 0.34 / 512);
+        gl.uniform2f(P.U('uSpan'), span * cv.width / cv.height, span); gl.uniform1f(P.U('uStep'), span / 512);
+        gl.uniform1f(P.U('uRefl'), 0.45); /* detail: odraz bodového světla držet pod přepalem */
         /* čím dál je kurzor od středu, tím je světlo bočnější (u kraje asi 13° nad plochou): reliéf pak vrhá delší stíny */
         const lz = 0.55 * (1 - 0.5 * Math.min(1, (L[0] * L[0] + L[1] * L[1]) / 1.37)), n = Math.hypot(L[0], L[1], lz);
         gl.uniform3f(P.U('uLdir'), L[0] / n, L[1] / n, lz / n); gl.uniform3f(P.U('uEnvG'), -0.2, 0.25, 0);
@@ -512,57 +514,189 @@ void main(){
       fig.append(img, cap); cmpList.append(fig);
       while (cmpList.children.length > 3) cmpList.firstElementChild.remove();
       cmpBox.hidden = false;
+      cmpBox.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
     });
     root.querySelector('[data-vzornik-cmp-clear]').addEventListener('click', () => { cmpList.textContent = ''; cmpBox.hidden = true; });
   }
 
-  /* poptávka: samotné mailto bez poštovní aplikace nic neudělá, proto nabídka způsobů odeslání */
+  /* Poptávka: text se z výběru vyplní sám. Obrázek vybrané dekorace se složí z vizualizace na obrazovce;
+     kde prohlížeč umí sdílet soubor (Web Share), odejde i s textem, jinak se stáhne a člověk ho přiloží sám
+     (mailto, Gmail ani SMS přílohu přidat neumí). */
   const sendBox = root.querySelector('[data-vzornik-send]');
+  const q1 = s => sendBox && sendBox.querySelector(s);
+  const area = q1('[data-vzornik-text]'), note = q1('[data-vzornik-note]'), fill = q1('[data-vz-fill]');
+  const cardImg = q1('[data-vz-card]'), cardState = q1('[data-vz-card-state]'), shareBox = q1('[data-vz-share]');
+  const askBtn = root.querySelector('[data-vzornik-poptat]');
+  const canShareFile = (() => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })] })); } catch (e) { return false; } })();
+  let card = null, cardSeq = 0, detReady = Promise.resolve();
+
+  function describe(sel) {
+    const own = sel.mix ? (sel.mix === 'vlastni' ? 'vlastní barvy ' + sel.mixCol.join(', ') : 'kombinace ' + sel.variantName) : '';
+    const prov = [sel.tech === 'travertino' ? sel.variantName : '', ...sel.extra, sel.provName, sel.finName ? 'povrchová úprava: ' + sel.finName.toLowerCase().replace(/^metalická úprava/, 'metalická') : ''].filter(Boolean).join(', ');
+    const shade = own ? own + ' (mimo vzorník výrobce)' : sel.shadeName + (sel.tech === 'beton' ? ' (vzorník Oikos Cemento Materico)' : '');
+    return {
+      short: own || sel.shadeName, prov,
+      subject: `Poptávka stěrky: ${sel.techName}, ${own || sel.shadeName}`,
+      rows: [['Technika', sel.techName], ['Výrobek', sel.product], ['Odstín', shade], ['Provedení', prov], ['Místnost', ROOMS[sel.room].name]].filter(r => r[1])
+    };
+  }
+  const message = sel => {
+    const d = describe(sel), extra = area.value.trim();
+    return `Dobrý den,\nmám zájem o tuto stěrku z online vzorníku:\n${d.rows.map(r => r.join(': ')).join('\n')}\n(Barvy na obrazovce jsou orientační.)\n\n${extra || 'Plocha v m²:\nMísto realizace:\nTelefon:'}\n`;
+  };
+  const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const cardButtons = on => sendBox.querySelectorAll('[data-send="share"],[data-send="download"]').forEach(b => { b.disabled = !on; });
+  function dropCard() {
+    cardSeq++;
+    if (!sendBox) return;
+    cardImg.hidden = true; cardImg.removeAttribute('src');
+    if (card) URL.revokeObjectURL(card.url);
+    card = null; cardButtons(false); cardState.textContent = 'Připravuji obrázek…';
+  }
+  function wrapText(c, text, x, y, max, lh, lines) {
+    let row = '', n = 0;
+    for (const w of text.split(' ')) {
+      const t = row ? row + ' ' + w : w;
+      if (row && c.measureText(t).width > max) { c.fillText(row, x, y); y += lh; row = w; if (++n === lines - 1) { /* poslední řádek se zkrátí */ } } else row = t;
+      if (n >= lines) return y;
+    }
+    if (row) { c.fillText(row, x, y); y += lh; }
+    return y;
+  }
+  function drawCard(sel, rendered) {
+    const d = describe(sel), W = 1200, H = rendered ? Math.round(W * 900 / 1280) : 560, B = 250;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H + B;
+    const c = cv.getContext('2d'), F = 'Inter, Arial, sans-serif';
+    c.fillStyle = '#f8f5ef'; c.fillRect(0, 0, W, H + B);
+    if (rendered) {
+      c.drawImage(canvas, 0, 0, W, H);
+      if (det && detail && !detail.hidden) {
+        const z = 300, x = W - z - 24, y = H - z - 24;
+        c.fillStyle = '#fff'; c.fillRect(x - 8, y - 8, z + 16, z + 16); c.drawImage(detail, x, y, z, z);
+        c.fillStyle = 'rgba(21,23,25,.82)'; c.fillRect(x, y + z - 36, 170, 36); c.fillStyle = '#fff'; c.font = '600 18px ' + F; c.fillText('Detail zblízka', x + 14, y + z - 12);
+      }
+    } else {
+      const cols = sel.mix ? sel.mixCol : [sel.color];
+      cols.forEach((col, i) => { c.fillStyle = col; c.fillRect(i * W / cols.length, 0, W / cols.length + 1, H); });
+      c.fillStyle = 'rgba(21,23,25,.82)'; c.fillRect(0, H - 52, 560, 52); c.fillStyle = '#fff'; c.font = '600 22px ' + F; c.fillText('Barva odstínu na obrazovce, bez vizualizace', 20, H - 19);
+    }
+    c.fillStyle = '#b98b38'; c.fillRect(0, H, W, 6);
+    c.fillStyle = '#151719'; c.font = '700 40px ' + F;
+    let y = wrapText(c, `${sel.techName} · ${d.short}`, 34, H + 62, W - 68, 46, 2);
+    c.font = '500 24px ' + F; c.fillStyle = '#303337';
+    wrapText(c, [d.prov, ROOMS[sel.room].name].filter(Boolean).join(' · '), 34, y, W - 68, 32, 2);
+    c.font = '500 21px ' + F; c.fillStyle = '#5a5d61';
+    c.fillText(rendered ? 'Ilustrace z online vzorníku Tři Mistři, ne fotografie. Barvy jsou orientační.' : 'Online vzorník Tři Mistři. Barvy jsou orientační.', 34, H + B - 52);
+    c.fillText('info@trimistri.cz · +420 774 927 182', 34, H + B - 20);
+    return cv;
+  }
+  function buildCard() {
+    if (!sendBox || sendBox.hidden) return;
+    const still = root.classList.contains('vzornik--static') || lost;
+    if (!still && (!current || reveal < 1)) return; /* po dokreslení se zavolá znovu */
+    const now = read(), key = JSON.stringify(now) + still;
+    if (!still && JSON.stringify(current) !== JSON.stringify(now)) return;
+    if (card && card.key === key) return;
+    const my = ++cardSeq;
+    drawCard(now, !still).toBlob(blob => {
+      if (my !== cardSeq) return;
+      if (!blob) { cardState.textContent = 'Obrázek se nepovedlo připravit. Pošlete prosím jen text.'; return; }
+      if (card) URL.revokeObjectURL(card.url);
+      card = { key, sel: JSON.stringify(now), blob, url: URL.createObjectURL(blob), name: `vzornik-trimistri-${slug(now.techName)}-${slug(describe(now).short).slice(0, 40)}.jpg` };
+      cardImg.src = card.url; cardImg.hidden = false; cardButtons(true);
+      cardState.textContent = `${card.name} (${Math.round(blob.size / 1024)} kB)`;
+    }, 'image/jpeg', 0.88);
+  }
+  const settled = () => { if (sendBox && !sendBox.hidden) detReady.then(buildCard, buildCard); };
+  function fillSend(sel) {
+    if (!sendBox) return;
+    if (card && card.sel !== JSON.stringify(sel)) dropCard();
+    fill.textContent = '';
+    describe(sel).rows.forEach(([k, v]) => { const t = document.createElement('dt'), dd = document.createElement('dd'); t.textContent = k; dd.textContent = v; fill.append(t, dd); });
+  }
   if (sendBox) {
-    const area = sendBox.querySelector('[data-vzornik-text]'), note = sendBox.querySelector('[data-vzornik-note]'), noteText = note.textContent;
-    let subject = '';
-    root.querySelectorAll('[data-vzornik-poptat],[data-vzornik-vzorek]').forEach(a => a.addEventListener('click', e => {
+    shareBox.hidden = !canShareFile;
+    cardButtons(false);
+    askBtn.addEventListener('click', e => {
       e.preventDefault();
-      const q = new URLSearchParams(a.href.split('?')[1].replace(/\+/g, '%2B'));
-      subject = q.get('subject'); area.value = q.get('body'); note.textContent = noteText;
-      sendBox.hidden = false; sendBox.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
-    }));
-    const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(area.value) : Promise.reject()).catch(() => { area.select(); if (!document.execCommand('copy')) throw 0; });
+      sendBox.hidden = false; askBtn.setAttribute('aria-expanded', 'true');
+      fillSend(read()); settled(); if (root.classList.contains('vzornik--static')) buildCard();
+      sendBox.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    const say = t => { note.textContent = t; };
+    const copyText = text => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(() => {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove(); if (!ok) throw 0;
+    });
     sendBox.querySelectorAll('[data-send]').forEach(b => b.addEventListener('click', () => {
-      const s = encodeURIComponent(subject), t = encodeURIComponent(area.value), k = b.dataset.send;
-      if (k === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=info@trimistri.cz&su=${s}&body=${t}`, '_blank', 'noopener');
-      else if (k === 'mail') location.href = `mailto:info@trimistri.cz?subject=${s}&body=${t}`;
-      else if (k === 'sms') location.href = `sms:+420774927182?&body=${t}`;
-      else copy().then(() => { note.textContent = 'Zkopírováno. Vložte do zprávy na info@trimistri.cz nebo +420 774 927 182.'; }, () => { note.textContent = 'Kopírování se nepovedlo, označte text ručně.'; });
+      const sel = read(), d = describe(sel), text = message(sel), k = b.dataset.send;
+      const s = encodeURIComponent(d.subject), t = encodeURIComponent(text);
+      if (k === 'share') {
+        if (!card) return;
+        const copied = copyText(text).then(() => true, () => false);
+        navigator.share({ files: [new File([card.blob], card.name, { type: 'image/jpeg' })], title: d.subject, text })
+          .then(() => copied.then(ok => say('Předáno aplikaci. Zkontrolujte příjemce info@trimistri.cz a že je ve zprávě obrázek i text.' + (ok ? ' Text máte i ve schránce.' : ''))),
+            err => say(err && err.name === 'AbortError' ? 'Sdílení jste zavřeli, nic se neodeslalo.' : 'Sdílet se nepovedlo. Použijte prosím kroky níže: stáhnout obrázek a přiložit ho.'));
+      } else if (k === 'download') {
+        if (!card) return;
+        const a = document.createElement('a'); a.href = card.url; a.download = card.name; document.body.append(a); a.click(); a.remove();
+        say(`Obrázek ${card.name} se stahuje. Teď pošlete text a tento soubor k němu přiložte.`);
+      } else if (k === 'gmail') { window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=info@trimistri.cz&su=${s}&body=${t}`, '_blank', 'noopener'); say('Otevírá se Gmail s vyplněným textem. Obrázek přiložte sami, nepřipojí se.'); }
+      else if (k === 'mail') { say('Otevírá se e-mailová aplikace s vyplněným textem. Obrázek přiložte sami. Když se nic neotevře, zkopírujte text.'); location.href = `mailto:info@trimistri.cz?subject=${s}&body=${t}`; }
+      else if (k === 'sms') { say('Otevírá se SMS na +420 774 927 182 s textem. Obrázek se sám nepřipojí, přidejte ho jako MMS nebo ho pošlete e-mailem.'); location.href = `sms:+420774927182?&body=${t}`; }
+      else copyText(text).then(() => say('Text zkopírován. Vložte ho do zprávy na info@trimistri.cz a obrázek přiložte.'), () => say('Kopírování se nepovedlo. Použijte tlačítko Gmail nebo E-mailová aplikace.'));
     }));
   }
 
-  /* Které odstíny a volby patří ke které technice. Techniky s vlastní kartou výrobce ukazují jen ji;
-     beton a limewash (výrobce zatím neurčen) společné odstíny. Volby efektu a povrchu jen tam, kde je uvádí technický list. */
-  const OWN_CARD = ['stuk', 'marmorino', 'travertino', 'encanto', 'seta', 'imperium', 'veldecor', 'magictouch', 'arteviva'];
-  const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'], imperium: ['impefekt'], veldecor: ['velefekt'], arteviva: ['avlak'] };
+  /* Odstíny má každá technika z vlastního vzorníku výrobce. Do kuchyně a koupelny se nabízejí jen techniky,
+     u kterých vhodnost uvádí výrobce nebo web firmy (data-rooms); provedení jen tam, kde ho technika má. */
+  const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'] };
+  const WET = { kuchyn: 'kuchyň', koupelna: 'koupelnu' };
   const variantBox = root.querySelector('[data-vzornik-variant]');
   const picked = n => form.querySelector(`input[name="${n}"]:checked`);
+  const techInputs = [...form.querySelectorAll('input[name="technika"]')];
+  const $ = s => form.querySelector(s);
+  let wanted = (picked('technika') || {}).value || 'beton'; /* technika, kterou si naposledy vybral člověk */
+  const lastShade = {};
   const syncTech = () => {
-    const tk = (picked('technika') || {}).value;
+    const rm = (picked('mistnost') || {}).value || 'obyvak';
+    techInputs.forEach(i => { const l = i.closest('label'); l.hidden = !l.dataset.rooms.split(' ').includes(rm); });
+    const fits = i => i && !i.closest('label').hidden;
+    const want = techInputs.find(i => i.value === wanted);
+    if (fits(want)) want.checked = true;
+    else if (!fits(picked('technika'))) techInputs.find(fits).checked = true;
+    const tech = picked('technika'), tk = tech.value;
+    const rn = $('[data-vz-roomnote]');
+    rn.hidden = !WET[rm];
+    const rt = WET[rm] ? `Pro ${WET[rm]} ukazujeme jen stěrky, u kterých ji uvádí výrobce nebo náš web.${fits(want) ? '' : ` ${want.dataset.name} mezi nimi není, teď je vybraná ${tech.dataset.name}.`}` : '';
+    if (rn.textContent !== rt) rn.textContent = rt;
+    const wet = $('[data-vz-wet]');
+    wet.hidden = !(WET[rm] && tech.dataset.wet); wet.textContent = wet.hidden ? '' : tech.dataset.wet;
     const tr = tk === 'travertino';
     if (variantBox) variantBox.hidden = !tr;
-    const marmBox = root.querySelector('[data-vzornik-marm]');
+    const marmBox = $('[data-vzornik-marm]');
     if (marmBox) marmBox.hidden = tk !== 'marmorino';
-    const finBox = root.querySelector('[data-vzornik-finish]');
+    const finBox = $('[data-vzornik-finish]');
     if (finBox) { finBox.hidden = !(tr || tk === 'marmorino'); finBox.querySelector('[data-vzornik-metal]').hidden = !(picked('uprava') || {}).value; }
-    const mixBox = root.querySelector('[data-vzornik-mix]');
+    const mixBox = $('[data-vzornik-mix]');
     if (mixBox) mixBox.hidden = tk !== 'marmorino';
-    root.querySelectorAll('[data-vzornik-for]').forEach(b => { b.hidden = b.dataset.vzornikFor !== tk; });
-    const sh2 = root.querySelector('[data-vzornik-odstin2]');
+    form.querySelectorAll('[data-vzornik-for]').forEach(b => { b.hidden = b.dataset.vzornikFor !== tk; });
+    const sh2 = $('[data-vzornik-odstin2]');
     if (sh2) sh2.hidden = !(tk === 'marmorino' && (picked('provedenim') || {}).value === '6');
-    const shades = form.querySelector('.tm-vz-swatch')?.closest('fieldset');
-    if (shades) shades.hidden = tk === 'marmorino' && !!(picked('kombinace') || {}).value;
-    form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = (l.dataset.only || '') !== (OWN_CARD.includes(tk) ? tk : ''); });
+    $('[data-vz-options]').hidden = !(tr || tk === 'marmorino' || EXTRA[tk]);
+    let more = 0;
+    form.querySelectorAll('.tm-vz-swatch').forEach(l => { l.hidden = l.dataset.only !== tk; if (!l.hidden && l.parentElement.classList.contains('tm-vz-rest')) more++; });
+    $('[data-vz-more]').hidden = !more;
+    $('[data-vz-more-count]').textContent = `(+${more})`;
     const cur = picked('odstin');
-    if (!cur || cur.closest('.tm-vz-swatch').hidden) {
-      const first = form.querySelector('.tm-vz-swatch:not([hidden]) input');
-      if (first) first.checked = true;
+    if (!cur || cur.closest('.tm-vz-swatch').dataset.only !== tk) {
+      const next = (lastShade[tk] && $(`input[name="odstin"][value="${lastShade[tk]}"]`)) || $(`.tm-vz-swatch[data-only="${tk}"] input[data-default]`);
+      if (next) next.checked = true;
+    }
+    const src = $('[data-vz-source]');
+    if (src.dataset.for !== tk) {
+      const a = document.createElement('a'); a.href = tech.dataset.src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tech.dataset.card;
+      src.dataset.for = tk; src.replaceChildren('Zdroj odstínů: ', a, tk === 'beton' ? '. Konkrétní materiál potvrdíme.' : '.');
     }
   };
 
@@ -584,7 +718,7 @@ void main(){
       color2: prov === 6 && s2o ? s2o.dataset.color : '',
       room: fd.get('mistnost') || 'obyvak', light: fd.get('svetlo') || '', view: fd.get('pohled') || '', tech: tk, shade: fd.get('odstin'),
       color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
-      techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
+      techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '', product: tech ? tech.dataset.product || '' : '',
       variant: tk === 'travertino' ? (picked('provedeni') || {}).value || 'klasicke' : '',
       mix: tk === 'marmorino' ? fd.get('kombinace') || '' : '',
       mixCol: ['barva1', 'barva2', 'barva3'].map(n => fd.get(n) || '#808080'),
@@ -596,35 +730,31 @@ void main(){
   const GOLD = lin([0.86, 0.68, 0.43]), SILVER = lin([0.86, 0.87, 0.91]);
   function matState(sel) {
     const t = sel.tech, col = hex(sel.color), lc = lin(col);
-    const m = { id: t, col, col2: sel.color2 ? hex(sel.color2) : col, mix: sel.mixCol.map(hex), A: [0, 0, 0, 0], B: [0, 0, 0, 0], hr: 0.2, ns: 0.1, coatR: 0.2, f0: 0.04, metOn: 0, metA: [1, 1, 1], metB: [1, 1, 1] };
+    const m = { id: t, col, col2: sel.color2 ? hex(sel.color2) : col, mix: sel.mixCol.map(hex), A: [0, 0, 0, 0], B: [0, 0, 0, 0], hr: 0.2, ns: 0.1, coatR: 0.2, refl: 1, f0: 0.04, metOn: 0, metA: [1, 1, 1], metB: [1, 1, 1] };
     const metal = c => { m.metOn = 1; m.metA = m.metB = c; };
     if (t === 'beton') m.legacy = true;
     else if (t === 'stuk') {
-      m.A = [sel.o.stukefekt || 0, sel.o.stukpovrch || 0, 0, 0]; m.hr = 0.08; m.ns = 0.08; m.coatR = [0.3, 0.3, 0.17, 0.22][m.A[1]];
+      m.A = [sel.o.stukefekt || 0, sel.o.stukpovrch || 0, 0, 0]; m.hr = 0.08; m.ns = 0.08; m.coatR = [0.3, 0.24, 0.11, 0.18][m.A[1]]; m.refl = [1, 1.25, 1.55, 1.35][m.A[1]]; m.span = 0.6;
       if (m.A[1] === 3) metal(mixc(lc, [0.85, 0.85, 0.82], 0.6));
     } else if (t === 'marmorino') {
       m.A = [sel.prov, sel.mix ? 1 : 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'travertino') {
-      m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
+      m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'seta') {
-      m.A = [sel.o.setaefekt || 0, 0, 0, 0]; m.hr = 0.1; m.ns = 0.12;
-      metal(mixc(lc.map(v => Math.min(1, v * 1.25)), [0.8, 0.76, 0.62], 0.3));
-    } else if (t === 'limewash') { m.hr = 0.3; m.ns = 0.1; }
-    else if (t === 'encanto') {
+      m.A = [sel.o.setaefekt || 0, 0, 0, 0]; m.hr = 0.06; m.ns = 0.1; m.span = 0.55;
+      const hi = lc.map(v => Math.min(1, v * 1.28 + 0.015)), g = hi[0] * 0.3 + hi[1] * 0.55 + hi[2] * 0.15;
+      metal(mixc(hi, [g, g, g], 0.12)); /* perleťový lesk drží barvu odstínu: béžová zůstává zlatobéžová, šedá šedá */
+    } else if (t === 'encanto') {
       const s = sel.sheen === 'dab' ? 2 : sel.sheen === 'silver' ? 1 : 0;
       m.A = [0, 0, s, 0]; m.hr = 0.3; m.ns = 0.2; m.metOn = 1;
       if (s === 2) { m.metA = lin([0.84, 0.66, 0.38]); m.metB = lin([0.55, 0.37, 0.27]); } else m.metA = m.metB = s ? SILVER : GOLD;
-    } else if (t === 'imperium') {
-      m.A = [sel.o.impefekt || 0, 0, 0, 0]; m.hr = 0.2; m.ns = 0.15;
-      m.mix = [mixc([0.17, 0.165, 0.16], col, 0.12), col, col]; /* odhalený podklad u Oro Antico: tmavý antracit podle vzorků výrobce; přesný odstín podkladu (Ultrasaten Opaco B 715) není ověřený */
-    } else if (t === 'veldecor') { m.A = [sel.o.velefekt || 0, 0, 0, 0]; m.hr = 0.1; m.ns = 0.05; }
-    else if (t === 'magictouch') {
+    } else if (t === 'magictouch') {
       const s = { gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0;
       m.A = [0, 0, s, 0]; m.hr = 0.8; m.ns = 0.5;
       if (s === 1) metal(mixc(lc, lin([0.97, 0.82, 0.48]), 0.5)); else if (s === 3) metal(mixc(lc, [0.82, 0.82, 0.8], 0.45));
-    } else if (t === 'arteviva') { m.A = [0, sel.o.avlak || 0, 0, 0]; m.hr = 0.2; m.ns = 0.05; m.coatR = [0.1, 0.32, 0.5][m.A[1]]; }
+    }
     m.key = JSON.stringify([t, m.A, m.B, sel.color, sel.color2, m.A[1] && t === 'marmorino' ? sel.mixCol : 0]);
     return m;
   }
@@ -660,20 +790,29 @@ void main(){
 
   let room = null, det = null, current = null, mat = null, env = null, reveal = 1, raf = 0, seq = 0;
 
+  /* popisek tlačítka světla říká, co se stane po klepnutí */
+  const LIGHTS = { '': ['Rozsvítit večer', 'vecer'], vecer: ['Zhasnout', 'noc'], noc: ['Denní světlo', ''] };
+  function syncStage(sel) {
+    const i = ['zleva', '', 'zprava'].indexOf(sel.view);
+    stage.querySelectorAll('[data-vz-view]').forEach(b => { b.disabled = i + +b.dataset.vzView < 0 || i + +b.dataset.vzView > 2; });
+    const l = stage.querySelector('[data-vz-light-label]'); if (l) l.textContent = LIGHTS[sel.light][0];
+  }
+
   function updateText(sel) {
-    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}${sel.extra.length ? ' · ' + sel.extra.join(', ') : ''}${sel.finName ? ' + ' + sel.finName : ''}${sel.provName ? ' · ' + sel.provName : ''} ${sel.mix ? '' : '· ' + sel.shadeName + ' '}· ${ROOMS[sel.room].name}`;
+    const d = describe(sel);
+    const txt = [sel.techName, d.short, d.prov, ROOMS[sel.room].name].filter(Boolean).join(' · ');
     if (summary) summary.textContent = txt;
-    [['poptat', 'Poptávka stěrky', 'Dobrý den, mám zájem o tuto stěrku:', 'Plocha v m²:\nMísto realizace:\nTelefon:'], ['vzorek', 'Fyzický vzorek stěrky', 'Dobrý den, chtěl(a) bych vidět fyzický vzorek:', 'Místo:\nTelefon:']].forEach(([k, subj, hello, tail]) => {
-      const a = root.querySelector(`[data-vzornik-${k}]`);
-      if (a) a.href = `mailto:info@trimistri.cz?subject=${encodeURIComponent(subj + ': ' + sel.techName)}&body=${encodeURIComponent(`${hello}\n${txt}\n\n${tail}\n`)}`;
-    });
+    const a = root.querySelector('[data-vzornik-poptat]');
+    if (a) a.href = `mailto:info@trimistri.cz?subject=${encodeURIComponent(d.subject)}`;
     if (techDesc) techDesc.textContent = sel.techDesc;
-    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}${sel.extra.length ? ', ' + sel.extra.join(', ') : ''}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
+    const os = $('[data-vz-options]>summary small'); if (os) os.textContent = d.prov || 'nepovinné';
+    $('.tm-vz-g-shade').classList.toggle('is-off', !!sel.mix);
+    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}${d.prov ? ', ' + d.prov : ''}, ${ROOMS[sel.room].name.toLowerCase()}`);
+    syncStage(sel);
+    fillSend(sel);
   }
 
   function size() {
-    const hdr = document.querySelector('.tm-header');
-    if (hdr) root.style.setProperty('--tm-vz-sticky', Math.round(hdr.getBoundingClientRect().height) + 'px');
     const w = Math.round(Math.min(stage.classList.contains('is-zoom') ? 2048 : 1280, (stage.classList.contains('is-zoom') ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
     const h = Math.round(w * 900 / 1280);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -707,7 +846,7 @@ void main(){
       const k = Math.min(1, (now - t0) / dur);
       reveal = k < 1 ? k * k * (3 - 2 * k) : 1;
       room.present(reveal, env);
-      if (k < 1) raf = requestAnimationFrame(step);
+      if (k < 1) raf = requestAnimationFrame(step); else settled();
     };
     raf = requestAnimationFrame(step);
   }
@@ -722,7 +861,7 @@ void main(){
   async function apply(first) {
     const sel = read();
     updateText(sel);
-    if (!room || lost) return; /* po ztrátě kontextu zůstává statická náhrada, texty a poptávka fungují dál */
+    if (!room || lost) { buildCard(); return; } /* bez WebGL zůstává statická náhrada, texty a poptávka (s obrázkem odstínu) fungují dál */
     const my = ++seq, prev = current;
     const roomChanged = !prev || prev.room !== sel.room || prev.light !== sel.light || prev.view !== sel.view;
     const m = matState(sel);
@@ -738,24 +877,24 @@ void main(){
     cancelAnimationFrame(raf);
     const instant = first || (roomChanged && prev) || reduce.matches;
     const hasPrev = room.draw(mat, env, !instant);
-    if (instant || !hasPrev) { reveal = 1; room.present(1, env); } else animate();
-    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); size(); redraw(); }
-    if (det) det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; });
+    detReady = det ? det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
+    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
+    if (instant || !hasPrev) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
   }
-  const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); };
+  const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); buildCard(); };
 
   function init() {
     perf.init = performance.now();
-    if (!MAT) { root.classList.add('vzornik--static'); updateText(read()); return; }
+    if (!MAT) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
     room = makeGL(canvas, 0);
-    if (!room) { root.classList.add('vzornik--static'); updateText(read()); return; }
+    if (!room) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
     if (detail) det = makeGL(detail, 1);
     if (!det && detail) detail.hidden = true;
     size();
     apply(true).catch(fail);
     let t = 0;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); redraw(); }, 150); });
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); dropCard(); buildCard(); });
     if (detail) detail.addEventListener('webglcontextlost', e => { e.preventDefault(); detail.hidden = true; det = null; });
     /* překlad shaderu techniky předem při najetí nebo fokusu, přepnutí je pak okamžité */
     form.querySelectorAll('input[name="technika"]').forEach(i => {
@@ -768,19 +907,27 @@ void main(){
   const MIXES = { tyrkys: ['#57a8c7', '#d1e8ed', '#a88564'], bily: ['#e0ded6', '#999999', '#c29e61'], tmavy: ['#2b2e30', '#6b6e70', '#c79e54'] };
   const own = form.querySelector('input[name="kombinace"][value="vlastni"]');
   const pickers = [1, 2, 3].map(i => form.querySelector(`input[name="barva${i}"]`));
+  const plain = form.querySelector('input[name="kombinace"][value=""]');
+  const mixOn = () => plain && !plain.checked && (picked('technika') || {}).value === 'marmorino';
   form.addEventListener('change', e => {
-    const m = e.target.name === 'kombinace' && MIXES[e.target.value];
+    const t = e.target;
+    if (t.closest('[data-vzornik-send]')) return; /* psaní do poptávky vizualizaci nepřekresluje */
+    if (t.name === 'technika') wanted = t.value;
+    if (t.name === 'odstin') { lastShade[t.closest('.tm-vz-swatch').dataset.only] = t.value; if (mixOn()) plain.checked = true; }
+    const m = t.name === 'kombinace' && MIXES[t.value];
     if (m) pickers.forEach((p, i) => { p.value = m[i]; });
-    if (pickers.includes(e.target)) return; /* barvy se překreslují už při tažení (input) */
+    if (pickers.includes(t)) return; /* barvy se překreslují už při tažení (input) */
     apply(false).catch(fail);
   });
+  /* klepnutí na už vybraný odstín vrátí jednobarevné marmorino */
+  form.addEventListener('click', e => { if (e.target.matches('.tm-vz-swatch input') && mixOn()) { plain.checked = true; apply(false).catch(fail); } });
   let pickT = 0;
   pickers.forEach(p => p && p.addEventListener('input', () => {
     own.checked = true;
     const sel = read(); updateText(sel);
     if (!room || !current || current.tech !== 'marmorino' || !env) return;
     cancelAnimationFrame(pickT);
-    pickT = requestAnimationFrame(() => { const m = matState(sel); room.prepare(m).then(() => { current = sel; mat = m; redraw(); }).catch(() => {}); });
+    pickT = requestAnimationFrame(() => { const m = matState(sel); room.prepare(m).then(() => { current = sel; mat = m; redraw(); settled(); }).catch(() => {}); });
   }));
   form.addEventListener('submit', e => e.preventDefault());
   /* přiblížení: tlačítko zapne 2,4x, myší nebo prstem se posouvá výřez */
@@ -802,12 +949,33 @@ void main(){
   });
   stage.addEventListener('pointermove', pan);
   stage.addEventListener('pointerleave', () => aim(L0[0], L0[1]));
-  root.querySelectorAll('[data-vzornik-pick]').forEach(b => b.addEventListener('click', () => {
-    const i = form.querySelector(`input[name="technika"][value="${b.dataset.vzornikPick}"]`);
-    if (!i) return;
-    i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true }));
-    stage.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
-  }));
+  /* Ovládání přímo ve vizuálu: pohled tažením do stran (nebo šipkami), světlo malým tlačítkem. */
+  const VIEWS = ['zleva', '', 'zprava'];
+  const hidView = form.querySelector('input[name="pohled"]'), hidLight = form.querySelector('input[name="svetlo"]');
+  const setHidden = (i, v) => { if (i.value === v) return; i.value = v; i.dispatchEvent(new Event('change', { bubbles: true })); };
+  const stepView = d => { const v = VIEWS[VIEWS.indexOf(hidView.value) + d]; if (v !== undefined) setHidden(hidView, v); };
+  stage.querySelectorAll('[data-vz-view]').forEach(b => b.addEventListener('click', () => stepView(+b.dataset.vzView)));
+  stage.querySelector('[data-vz-light]').addEventListener('click', () => setHidden(hidLight, LIGHTS[hidLight.value][1]));
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); stepView(e.key === 'ArrowLeft' ? -1 : 1); } });
+  let drag = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('button') || stage.classList.contains('is-zoom')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; stage.classList.add('is-dragging');
+    try { stage.setPointerCapture(e.pointerId); } catch (err) { /* bez zachycení ukazatele tažení funguje uvnitř obrázku */ }
+    if (room) { const s = read(); VIEWS.forEach(v => loadRoom(s.room, s.light, v).catch(() => {})); }
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) < Math.max(36, stage.clientWidth * 0.09) || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    stepView(dx > 0 ? -1 : 1); drag.x = e.clientX; drag.y = e.clientY; /* táhnu doprava = dívám se víc zleva */
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => stage.addEventListener(n, () => { drag = null; stage.classList.remove('is-dragging'); }));
+  /* Na úzké obrazovce stojí náhled mezi výběrem stěrky a odstíny a nelepí se, takže nic nezakrývá. */
+  const main = root.querySelector('.tm-vz-main'), shadeSet = form.querySelector('.tm-vz-g-shade'), narrow = window.matchMedia('(max-width:991px)');
+  const place = () => { if (narrow.matches) form.insertBefore(stage, shadeSet); else main.append(stage); };
+  place();
+  narrow.addEventListener('change', () => { place(); if (room && current) { size(); redraw(); } });
   /* předem načíst místnost při najetí nebo fokusu, přepnutí je pak okamžité */
   form.querySelectorAll('input[name="mistnost"]').forEach(i => {
     const pre = () => { if (room) loadRoom(i.value, read().light, read().view); };
@@ -831,7 +999,7 @@ void main(){
       service.value = 'Dekorativní stěrky';
       service.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    const line = `Ze vzorníku na webu: ${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}${sel.extra.length ? ', ' + sel.extra.join(', ') : ''}${sel.finName ? ' + ' + sel.finName : ''}${sel.provName ? ', ' + sel.provName : ''}, ${sel.mix ? 'barvy ' + (sel.mix === 'vlastni' ? sel.mixCol.join(', ') : sel.variantName) : 'odstín ' + sel.shadeName} (orientačně), místnost: ${ROOMS[sel.room].name.toLowerCase()}.`;
+    const line = `Ze vzorníku na webu: ${describe(sel).rows.map(r => r.join(': ')).join('; ')} (barvy orientační).`;
     const rest = msg.value.split('\n').filter(l => !l.startsWith('Ze vzorníku na webu:')).join('\n').replace(/^\n+/, '');
     msg.value = line + (rest ? '\n' + rest : '\n');
     msg.dispatchEvent(new Event('input', { bubbles: true }));
