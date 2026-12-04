@@ -42,6 +42,7 @@ uniform float uFine,uDir;
 uniform vec3 uM0,uM1,uM2;
 uniform vec3 uFin,uMet;
 uniform float uTime;
+uniform float uProv;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -227,6 +228,40 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   vec3 metal=sat*(.38+refl*1.65+grain*.4*uFine)+pow(refl,4.)*.24*uFin.y+glint*(sat+.25);
   col=mix(col,metal,mk*uFin.y);gl=clamp(mix(gl,.35+mk*.65,uFin.y)+uFin.z,0.,1.);
   col=mix(col,col*1.12+.015,uFin.z*smoothstep(.45,.75,strokes(p+9.,2.4,2.5)));}
+ if(t>.5&&t<1.5){ /* benátský štuk jako Oikos Raffaello: leštěné vápno, měkké průsvitné vrstvy po hladítku, mramorová hloubka, lesk */
+  vec2 wp=p+(vec2(fbm(p*2.3),fbm(p*2.3+11.))-.5)*.28;float acc=0.;
+  for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.5+fi*1.25)*wp*vec2(2.6+fi*.9,4.2+fi*1.3)+fi*5.7+uSeed;
+   q+=(vec2(noise(q*.9),noise(q*.9+4.))-.5)*.8;vec2 c=floor(q),f=fract(q);
+   float e=smoothstep(0.,.22,f.x)*smoothstep(1.,.55,f.x)*smoothstep(0.,.12,f.y)*smoothstep(1.,.35,f.y);acc+=(hash(c+fi*2.7)-.45)*e;}
+  float cl=fbm(wp*1.25+uSeed)-.5,fine=fbm(wp*7.)-.5;
+  col=b*(1.+cl*.5+acc*.34+fine*.13);col=mix(col,min(b*1.22+.045,vec3(1.)),smoothstep(.18,.55,acc)*.45);
+  h=acc*.014;gl=clamp(.62+acc*.5+cl*.4,0.,1.);}
+ if(t>5.5&&t<6.5){ /* limewash naživo: bez jasných tahů, jen měkké šmouhy a mraky vápna */
+  vec2 wp=p+(vec2(fbm(p*1.9),fbm(p*1.9+23.))-.5)*.55;
+  float cl=fbm(wp*1.05+uSeed)-.5,a=fbm(rot(.75)*wp*vec2(1.3,4.2)+3.)-.5,c=fbm(rot(-.65)*wp*vec2(1.5,5.)+17.)-.5,md=fbm(wp*5.5)-.5;
+  float w=cl*1.25+mix(a,c,smoothstep(.35,.65,fbm(p*1.4+9.)))*.95+md*.28;
+  col=mix(b*vec3(.76,.745,.715),min(b*vec3(1.19,1.175,1.14)+.03,vec3(1.)),smoothstep(-.52,.52,w));
+  col*=1.+(noise(p*260.)-.5)*.05*uFine+(noise(rot(.75)*p*vec2(14.,70.))-.5)*.04;h=w*.035;gl=0.;}
+ if(t>1.5&&t<2.5&&uProv>.5){ /* marmorino: kartáč nebo struktura */
+  if(uProv<2.5){vec2 pp=uProv>1.5?p.yx:p;vec2 q=pp;q.y+=(fbm(pp*vec2(.5,1.6))-.5)*.1;
+   float lf=mix(70.,200.,uFine),g=noise(vec2(pp.x*1.7+fbm(pp*vec2(.6,2.))*2.,q.y*lf+fbm(pp*vec2(.4,9.))*3.));
+   float d=smoothstep(.52,.82,g)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.))),l=smoothstep(.42,.2,g);
+   col*=1.-d*.3+l*.14+(fbm(vec2(q.x*.8,q.y*11.))-.5)*.24;h+=l*.14-d*.4;gl*=.7;}
+  else{float v=texture2D(uSample,p/1.1+uSeed).r-.5,f=texture2D(uSample,p/1.1+uSeed,3.).r-.5;col*=1.+v*.8+f*.45;h+=v*1.1;gl=.1;}}
+ if(t>6.5&&t<7.5){ /* Encanto podle vzorku firmy: sytý podklad, velké kovové mraky a tmavé roztřepené žíly se zrnem */
+  vec2 wp=p+(vec2(fbm(p*2.),fbm(p*2.+14.))-.5)*.6;
+  vec3 met=uDir>.5?pow(vec3(.87,.88,.93),vec3(2.2)):pow(vec3(.95,.77,.47),vec3(2.2));
+  float cl=fbm(wp*1.15+uSeed),au=smoothstep(.4,.68,cl+(fbm(wp*3.4+7.)-.5)*.35);
+  col=mix(b*(.82+(fbm(wp*3.)-.5)*.4),mix(min(b*1.5+.06,vec3(1.)),met,.7),au);
+  col=mix(col,met*1.25,smoothstep(.62,.8,cl)*.6);
+  vec2 q=rot(.5)*wp;float jag=(fbm(p*9.)-.5)*.16+(noise(p*34.)-.5)*.05;
+  float r1=abs(fbm(q*vec2(1.5,2.7)+3.)-.5+jag*.5),r2=abs(fbm(rot(-1.)*wp*2.6+19.)-.5+jag*.6);
+  float zone=smoothstep(.4,.62,fbm(p*1.9+27.)),grain=smoothstep(.32,.72,noise(p*mix(110.,190.,uFine))*.65+noise(p*55.)*.35);
+  float vein=max(smoothstep(.075,.0,r1),smoothstep(.04,.0,r2)*.75)*zone;
+  float blot=smoothstep(.6,.72,fbm(wp*3.1+41.)+jag)*zone;
+  col=mix(col,b*.3,clamp(max(vein*1.05,blot)*(.2+grain),0.,.88));
+  col*=1.+(noise(rot(.9)*p*vec2(20.,160.))-.5)*.09*uFine+(noise(p*420.)-.5)*.1*uFine;
+  h=-vein*.12+(fbm(p*6.)-.5)*.05;gl=clamp(.25+au*.6-vein*.3,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -308,7 +343,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample', 'uM0', 'uM1', 'uM2', 'uFin', 'uMet', 'uTime'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample', 'uM0', 'uM1', 'uM2', 'uFin', 'uMet', 'uTime', 'uProv'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
     gl.uniform1i(U.uPlate, 0); gl.uniform1i(U.uMask, 1); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uFine, mode ? 1 : 0.15);
     const tex = [gl.createTexture(), gl.createTexture()];
     tex.forEach((t, i) => {
@@ -350,7 +385,7 @@ void main(){
         gl.uniform1f(U.uReveal, s.reveal); gl.uniform1f(U.uSeed, s.seed);
         gl.uniform3fv(U.uCol, s.col); gl.uniform3fv(U.uColP, s.colP);
         (s.mixCol || []).forEach((c, i) => gl.uniform3fv(U['uM' + i], c));
-        gl.uniform1f(U.uTime, s.time || 0); gl.uniform3fv(U.uFin, s.fin || [0, 0, 0]); gl.uniform3fv(U.uMet, s.met || [0.78, 0.6, 0.23]);
+        gl.uniform1f(U.uTime, s.time || 0); gl.uniform1f(U.uProv, s.prov || 0); gl.uniform3fv(U.uFin, s.fin || [0, 0, 0]); gl.uniform3fv(U.uMet, s.met || [0.78, 0.6, 0.23]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     };
@@ -366,6 +401,8 @@ void main(){
     const tk = (form.querySelector('input[name="technika"]:checked') || {}).value;
     const tr = tk === 'travertino';
     if (variantBox) variantBox.hidden = !tr;
+    const marmBox = root.querySelector('[data-vzornik-marm]');
+    if (marmBox) marmBox.hidden = tk !== 'marmorino';
     const finBox = root.querySelector('[data-vzornik-finish]');
     if (finBox) { finBox.hidden = !tr; finBox.querySelector('[data-vzornik-metal]').hidden = !(form.querySelector('input[name="uprava"]:checked') || {}).value; }
     const mixBox = root.querySelector('[data-vzornik-mix]');
@@ -390,6 +427,8 @@ void main(){
     return {
       fin: fin ? [+fin[0].value, +fin[2].dataset.sila, +fin[2].dataset.lesk] : [0, 0, 0], met: fin ? hex(fin[1].value) : [0.78, 0.6, 0.23],
       finName: fin ? fin.map(i => i.dataset.name).join(', ') : '',
+      prov: tech && tech.value === 'marmorino' ? +picked('provedenim').value : 0,
+      provName: tech && tech.value === 'marmorino' && +picked('provedenim').value ? picked('provedenim').dataset.name : '',
       room: fd.get('mistnost') || 'obyvak', light: fd.get('svetlo') || '', view: fd.get('pohled') || '', tech: fd.get('technika') || 'beton', shade: fd.get('odstin'),
       color: shade ? shade.dataset.color : '#b8afa3', sheen: shade ? shade.dataset.sheen || '' : '', shadeName: shade ? shade.dataset.name : '',
       techName: tech ? tech.dataset.name : '', techDesc: tech ? tech.dataset.desc : '',
@@ -403,7 +442,7 @@ void main(){
   let room = null, det = null, state = null, current = null, raf = 0;
 
   function updateText(sel) {
-    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}${sel.finName ? ' + ' + sel.finName : ''} ${sel.mix ? '' : '· ' + sel.shadeName + ' '}· ${ROOMS[sel.room].name}`;
+    const txt = `${sel.techName}${sel.variantName ? ' (' + sel.variantName + ')' : ''}${sel.finName ? ' + ' + sel.finName : ''}${sel.provName ? ' · ' + sel.provName : ''} ${sel.mix ? '' : '· ' + sel.shadeName + ' '}· ${ROOMS[sel.room].name}`;
     if (summary) summary.textContent = txt;
     if (techDesc) techDesc.textContent = sel.techDesc;
     stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}${sel.variantName ? ', ' + sel.variantName : ''}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}, ${ROOMS[sel.room].name.toLowerCase()}`);
@@ -470,7 +509,7 @@ void main(){
       stage.classList.remove('is-loading');
     }
     state.techP = state.tech; state.colP = state.col;
-    state.mixCol = sel.mixCol.map(hex); state.fin = sel.fin; state.met = sel.met;
+    state.mixCol = sel.mixCol.map(hex); state.fin = sel.fin; state.prov = sel.prov; state.met = sel.met;
     state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
