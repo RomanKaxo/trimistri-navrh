@@ -429,6 +429,27 @@ void main(){
     root.querySelector('[data-vzornik-cmp-clear]').addEventListener('click', () => { cmpList.textContent = ''; cmpBox.hidden = true; });
   }
 
+  /* poptávka: samotné mailto bez poštovní aplikace nic neudělá, proto nabídka způsobů odeslání */
+  const sendBox = root.querySelector('[data-vzornik-send]');
+  if (sendBox) {
+    const area = sendBox.querySelector('[data-vzornik-text]'), note = sendBox.querySelector('[data-vzornik-note]'), noteText = note.textContent;
+    let subject = '';
+    root.querySelectorAll('[data-vzornik-poptat],[data-vzornik-vzorek]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const q = new URLSearchParams(a.href.split('?')[1].replace(/\+/g, '%2B'));
+      subject = q.get('subject'); area.value = q.get('body'); note.textContent = noteText;
+      sendBox.hidden = false; sendBox.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }));
+    const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(area.value) : Promise.reject()).catch(() => { area.select(); if (!document.execCommand('copy')) throw 0; });
+    sendBox.querySelectorAll('[data-send]').forEach(b => b.addEventListener('click', () => {
+      const s = encodeURIComponent(subject), t = encodeURIComponent(area.value), k = b.dataset.send;
+      if (k === 'gmail') window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=info@trimistri.cz&su=${s}&body=${t}`, '_blank', 'noopener');
+      else if (k === 'mail') location.href = `mailto:info@trimistri.cz?subject=${s}&body=${t}`;
+      else if (k === 'sms') location.href = `sms:+420774927182?&body=${t}`;
+      else copy().then(() => { note.textContent = 'Zkopírováno. Vložte do zprávy na info@trimistri.cz nebo +420 774 927 182.'; }, () => { note.textContent = 'Kopírování se nepovedlo, označte text ručně.'; });
+    }));
+  }
+
   const cache = {};
   const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
   const loadRoom = (id, light, view) => { const b = id + (view ? '-' + view : ''), k = b + (light ? '-' + light : ''); return (cache[k] = cache[k] || Promise.all([loadImg(IMG + k + '.webp'), loadImg(IMG + b + '-maska.webp')])); };

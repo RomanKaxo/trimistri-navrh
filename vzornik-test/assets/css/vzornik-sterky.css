@@ -98,3 +98,8 @@
 .tm-vz-cmp>div{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .tm-vz-cmp figure{margin:0}.tm-vz-cmp img{width:100%;height:auto;display:block}.tm-vz-cmp figcaption{font-size:.82rem;padding-top:4px}
 @media (max-width:600px){.tm-vz-btn{flex:1 1 100%}}
+.tm-vz-send[hidden]{display:none}
+.tm-vz-send{margin-top:12px;padding:14px;background:#fff;border:1px solid #d9d4cc;color:#151719}
+.tm-vz-send>p{margin:0 0 8px;font-weight:700}
+.tm-vz-send textarea{width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border:1px solid #d9d4cc;font:inherit;font-size:16px;color:#151719;background:#fff}
+.tm-vz-send>.tm-vz-note{margin:10px 0 0;font-weight:400;font-size:.85rem}
