@@ -250,7 +250,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   else{float v=texture2D(uSample,p/1.1+uSeed).r-.5,f=texture2D(uSample,p/1.1+uSeed,3.).r-.5;col*=1.+v*.8+f*.45;h+=v*1.1;gl=.1;}}
  if(t>6.5&&t<7.5){ /* Encanto na stěně: drobné překrývající se tahy kartáčem do všech stran, měkké zlatohnědé skvrny v sytém podkladu, perleťový kov, žádné černé žíly */
   vec2 wp=p+(vec2(fbm(p*5.),fbm(p*5.+14.))-.5)*.08;
-  vec3 met=uDir>.5?pow(vec3(.86,.87,.91),vec3(2.2)):pow(vec3(.86,.68,.43),vec3(2.2));
+  vec3 met=uDir>.5&&uDir<1.5?pow(vec3(.86,.87,.91),vec3(2.2)):pow(vec3(.86,.68,.43),vec3(2.2));
   float d1=kriz(wp,7.5,3.+uSeed),d2=kriz(wp+.07,12.,41.),big=fbm(p*1.05+uSeed)-.5,mid=fbm(wp*4.8+7.)-.5,sp=fbm(wp*15.)-.5;
   float w=big*.85+mid*1.15+d1*.42+d2*.28+sp*.55;
   float au=smoothstep(-.3,.55,w);
@@ -319,7 +319,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=b*(1.+tone*mix(.9,.48,mat)+cl*.22+gr*mix(.2,.07,mat)*mix(.4,1.,uFine));
   vec3 hi=ty>.5&&ty<1.5?pow(vec3(.97,.82,.48),vec3(2.2)):min(b*1.6+.1,vec3(1.));
   col=mix(col,hi,ridge*mix(.7,.22,mat));h=ridge*.04+tone*.015+gr*.01;gl=mat>.5?.08:clamp(.3+tone*.9+ridge*.5,0.,1.);}
- if(t>6.5&&t<7.5){ /* Encanto podle Honzovy fotky: třpytivý pískovaný kov, světlý podklad s trhanými tmavšími skvrnami a jemnými svislými tahy */
+ if(t>6.5&&t<7.5&&uDir<1.5){ /* Encanto podle Honzovy fotky: třpytivý pískovaný kov, světlý podklad s trhanými tmavšími skvrnami a jemnými svislými tahy */
   vec2 wp=p+(vec2(fbm(p*5.5),fbm(p*5.5+19.))-.5)*.22+(vec2(noise(p*38.),noise(p*38.+5.))-.5)*.022;
   float big=fbm(wp*1.55+uSeed),mid=fbm(wp*5.3+8.),fine=fbm(wp*17.+2.);
   float field=big*.62+mid*.38+(fine-.5)*.2;
@@ -337,6 +337,16 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col+=gli*(1.-dk*.5)*(b*.55+.04);
   if(uDir>.5)col=mix(col,vec3(dot(col,vec3(.3,.55,.15))),.25);
   h=gr*.022-dk*.02;gl=clamp(.5-dk*.32+gli*.45,0.,1.);}
+ if(t>6.5&&t<7.5&&uDir>1.5){ /* ORO 12 podle fotky realizace: fialový podklad a husté drobné zlatohnědé tahy kartáčem do všech stran */
+  vec2 wp=p+(vec2(fbm(p*6.),fbm(p*6.+14.))-.5)*.09;
+  float d1=kriz(wp,8.5,3.+uSeed),d2=kriz(wp+.07,13.,41.),d3=kriz(wp+.19,18.,87.);
+  float big=fbm(p*1.25+uSeed)-.5,mid=fbm(wp*6.+7.)-.5,sp=fbm(wp*19.)-.5;
+  float w=big*.75+mid*.95+d1*.32+d2*.26+d3*.18+sp*.6;
+  float au=smoothstep(-.45,.6,w);
+  vec3 fial=b*vec3(1.17,1.07,1.02),gold=pow(vec3(.74,.58,.42),vec3(2.2));
+  col=mix(fial,gold,au*.82);col=mix(col,min(gold*1.3+.03,vec3(1.)),smoothstep(.35,.8,w)*.4);
+  col*=1.+(noise(rot(.8)*wp*vec2(60.,150.))-.5)*.07*uFine+(noise(p*400.)-.5)*.12*uFine+sp*.1;
+  h=(d1*.4+mid)*.04;gl=clamp(.15+au*.6,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -626,7 +636,7 @@ void main(){
     }
     state.techP = state.tech; state.colP = state.col;
     state.mixCol = sel.mixCol.map(hex); state.fin = sel.fin; state.prov = sel.prov; state.met = sel.met;
-    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'magictouch' ? ({ gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0) : sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
+    state.tech = TECH[sel.tech]; state.col = hex(sel.color); state.dir = sel.tech === 'magictouch' ? ({ gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0) : sel.tech === 'marmorino' ? (sel.mix ? 1 : 0) : sel.tech === 'encanto' ? (sel.sheen === 'dab' ? 2 : sel.sheen === 'silver' ? 1 : 0) : ({ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, struktura: 4 }[sel.variant] ?? 2);
     if (first || (roomChanged && prev)) {
       state.reveal = 1; state.techP = state.tech; state.colP = state.col; render();
       if (first) { stage.classList.add('is-live'); size(); render(); }
