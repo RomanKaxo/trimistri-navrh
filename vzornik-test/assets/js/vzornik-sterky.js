@@ -41,6 +41,7 @@ uniform vec3 uCol, uColP;
 uniform float uFine,uDir;
 uniform vec3 uM0,uM1,uM2;
 uniform vec3 uFin,uMet;
+uniform float uTime;
 float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -218,8 +219,12 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   else{ /* Ottocento: utržené světlé skvrny po hladítku */
    vec2 w=p+(vec2(fbm(p*4.),fbm(p*4.+13.))-.5)*.35;float a=fbm(w*2.1+uSeed),bb=fbm(rot(.9)*w*vec2(3.2,5.5)+7.);
    mk=clamp(smoothstep(.5,.62,a*.6+bb*.4)+.12,0.,1.);}
-  float refl=smoothstep(.28,.75,fbm(p*vec2(.9,1.3)+3.)),grain=noise(p*420.)-.5;
-  vec3 metal=mt*(.5+refl*1.35+grain*.35*uFine)+pow(refl,4.)*.18*uFin.y;
+  float sweep=pow(max(0.,sin((p.x*.9+p.y*.55)*1.7-uTime*.9+fbm(p*1.4)*2.2)),6.);
+  float refl=clamp(smoothstep(.34,.68,fbm(p*vec2(.9,1.3)+3.+vec2(uTime*.05,0.)))+sweep*.55,0.,1.2),grain=noise(p*420.)-.5;
+  float glint=step(.975,hash(floor(p*120.)))*pow(max(0.,sin(uTime*2.3+hash(floor(p*120.)+3.)*6.28)),8.)*uFine;
+  col=(col-b)*1.18+b;col=max(col,vec3(0.));
+  float lm=dot(mt,vec3(.3,.55,.15));vec3 sat=max(vec3(0.),lm+(mt-lm)*1.25);
+  vec3 metal=sat*(.38+refl*1.65+grain*.4*uFine)+pow(refl,4.)*.24*uFin.y+glint*(sat+.25);
   col=mix(col,metal,mk*uFin.y);gl=clamp(mix(gl,.35+mk*.65,uFin.y)+uFin.z,0.,1.);
   col=mix(col,col*1.12+.015,uFin.z*smoothstep(.45,.75,strokes(p+9.,2.4,2.5)));}
  return col;}
@@ -303,7 +308,7 @@ void main(){
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = {};
-    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample', 'uM0', 'uM1', 'uM2', 'uFin', 'uMet'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uMode', 'uFine', 'uPlate', 'uMask', 'uH', 'uWall', 'uTech', 'uTechP', 'uReveal', 'uSeed', 'uCol', 'uColP', 'uDir', 'uSample', 'uM0', 'uM1', 'uM2', 'uFin', 'uMet', 'uTime'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
     gl.uniform1i(U.uPlate, 0); gl.uniform1i(U.uMask, 1); gl.uniform1f(U.uMode, mode); gl.uniform1f(U.uFine, mode ? 1 : 0.15);
     const tex = [gl.createTexture(), gl.createTexture()];
     tex.forEach((t, i) => {
@@ -345,7 +350,7 @@ void main(){
         gl.uniform1f(U.uReveal, s.reveal); gl.uniform1f(U.uSeed, s.seed);
         gl.uniform3fv(U.uCol, s.col); gl.uniform3fv(U.uColP, s.colP);
         (s.mixCol || []).forEach((c, i) => gl.uniform3fv(U['uM' + i], c));
-        gl.uniform3fv(U.uFin, s.fin || [0, 0, 0]); gl.uniform3fv(U.uMet, s.met || [0.78, 0.6, 0.23]);
+        gl.uniform1f(U.uTime, s.time || 0); gl.uniform3fv(U.uFin, s.fin || [0, 0, 0]); gl.uniform3fv(U.uMet, s.met || [0.78, 0.6, 0.23]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
     };
@@ -422,6 +427,16 @@ void main(){
     room.draw(state);
     if (det) det.draw(state);
   }
+
+  /* živé odlesky: u kovové úpravy světlo pomalu přejíždí po stěně (jen když je vzorník vidět) */
+  let seen = true, last = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }).observe(stage);
+  const shimmer = now => {
+    requestAnimationFrame(shimmer);
+    if (!seen || reduce.matches || !room || !state || !state.fin || !state.fin[0] || state.reveal < 1 || now - last < 50) return;
+    last = now; state.time = now / 1000; render();
+  };
+  requestAnimationFrame(shimmer);
 
   function animate() {
     cancelAnimationFrame(raf);
