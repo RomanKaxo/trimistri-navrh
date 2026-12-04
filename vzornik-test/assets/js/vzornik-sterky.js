@@ -319,6 +319,24 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=b*(1.+tone*mix(.9,.48,mat)+cl*.22+gr*mix(.2,.07,mat)*mix(.4,1.,uFine));
   vec3 hi=ty>.5&&ty<1.5?pow(vec3(.97,.82,.48),vec3(2.2)):min(b*1.6+.1,vec3(1.));
   col=mix(col,hi,ridge*mix(.7,.22,mat));h=ridge*.04+tone*.015+gr*.01;gl=mat>.5?.08:clamp(.3+tone*.9+ridge*.5,0.,1.);}
+ if(t>6.5&&t<7.5){ /* Encanto podle Honzovy fotky: třpytivý pískovaný kov, světlý podklad s trhanými tmavšími skvrnami a jemnými svislými tahy */
+  vec2 wp=p+(vec2(fbm(p*5.5),fbm(p*5.5+19.))-.5)*.22+(vec2(noise(p*38.),noise(p*38.+5.))-.5)*.022;
+  float big=fbm(wp*1.55+uSeed),mid=fbm(wp*5.3+8.),fine=fbm(wp*17.+2.);
+  float field=big*.62+mid*.38+(fine-.5)*.2;
+  float grn=noise(p*120.)-.5;
+  float patch=smoothstep(.515,.605,field+grn*.075+(noise(p*48.)-.5)*.05);
+  float edge=smoothstep(.028,0.,abs(fbm(wp*3.6+27.)-.5+(fine-.5)*.07))*smoothstep(.45,.66,fbm(p*1.9+13.));
+  float vz=noise(vec2(wp.x*85.,wp.y*7.))-.5,vm=smoothstep(.46,.7,fbm(p*2.4+33.));
+  float drag=smoothstep(.08,.34,vz)*vm;
+  float dk=clamp(patch+edge*.75+drag*.45,0.,1.);
+  float gr=noise(p*340.)-.5,gr2=hash(floor(p*230.))-.5;
+  float cl=fbm(p*.8+uSeed*4.)-.5;
+  col=b*(1.25+cl*.28+(mid-.5)*.12);col=mix(col,b*.62,dk*.8);
+  col*=1.+(gr*.24+gr2*.16)*mix(.3,1.,uFine);
+  vec2 gc=p*260.;float gli=step(.965,hash(floor(gc)+7.))*smoothstep(.5,.15,length(fract(gc)-.5))*uFine;
+  col+=gli*(1.-dk*.5)*(b*.55+.04);
+  if(uDir>.5)col=mix(col,vec3(dot(col,vec3(.3,.55,.15))),.25);
+  h=gr*.022-dk*.02;gl=clamp(.5-dk*.32+gli*.45,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
