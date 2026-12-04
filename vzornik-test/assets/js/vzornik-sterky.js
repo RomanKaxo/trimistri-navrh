@@ -285,6 +285,40 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float cl=fbm(wp*1.15+uSeed)-.5,md=fbm(wp*3.6+5.)-.5,st=strokes(wp,2.4,2.2)-.5,st2=strokes(wp+7.,4.8,2.8)-.5,gr=noise(p*330.)-.5;
   float dk=smoothstep(.1,.3,st2+md*.4);
   col=b*(1.+cl*.17+md*.09+st*.15-dk*.07+gr*.05*uFine);h=st*.025+gr*.008;gl=.2+.15*smoothstep(-.2,.25,st);}
+ /* úpravy podle fotek vzorků od výrobců (4. 12.) */
+ if(t>.5&&t<1.5){ /* Raffaello: klidná leštěná plocha, hranaté překryté plošky po hladítku, téměř bez reliéfu */
+  vec2 wp=p+(vec2(fbm(p*3.),fbm(p*3.+11.))-.5)*.16;float acc=0.;
+  for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.45+fi*1.1)*wp*vec2(3.1+fi*1.1,4.6+fi*1.4)+fi*5.7+uSeed;
+   q+=(vec2(noise(q*.8),noise(q*.8+4.))-.5)*.7;vec2 c=floor(q),f=fract(q);
+   float e=smoothstep(0.,.04,f.x)*smoothstep(1.,.45,f.x)*smoothstep(0.,.04,f.y)*smoothstep(1.,.6,f.y);
+   float br=noise(vec2(q.x*2.,q.y*22.)+c)-.5;acc+=(hash(c+fi*2.7)-.5)*e*(1.+br*.7);}
+  float cl=fbm(wp*1.2+uSeed)-.5;
+  col=b*(1.+cl*.34+acc*.27+(fbm(wp*8.)-.5)*.07);col=mix(col,min(b*1.18+.035,vec3(1.)),smoothstep(.22,.6,acc)*.35);
+  h=acc*.006;gl=clamp(.6+acc*.7+cl*.3,0.,1.);}
+ if(t>1.5&&t<2.5&&uDir<.5&&uProv<.5){ /* Marmorino Naturale: téměř jednolitá matná plocha, slabé mráčky a jemné zrno */
+  float cl=fbm(p*1.1+uSeed*5.)-.5,md=fbm(p*3.8+7.)-.5,st=strokes(p+3.,2.6,3.)-.5,gr=noise(p*330.)-.5;
+  float pit=smoothstep(.76,.86,noise(p*95.))*smoothstep(.55,.72,fbm(p*2.7+2.));
+  col=b*(1.+cl*.13+md*.07+st*.07+gr*.075*uFine)*(1.-pit*.14*uFine);h=gr*.015-pit*.08;gl=.12+.08*smoothstep(-.2,.25,st);}
+ if(t>2.5&&t<3.5&&uDir>1.5&&uDir<2.5&&uFin.x<.5){ /* Travertino Romano: přerušované vodorovné pásy dírek a drobků na hladkém podkladu */
+  vec2 q=p;q.y+=(fbm(p*vec2(1.1,2.2))-.5)*.16+(noise(p*14.)-.5)*.012;
+  float band=smoothstep(.48,.66,fbm(vec2(q.x*1.15,q.y*7.5)+uSeed*3.));
+  float n1=noise(vec2(q.x*48.,q.y*105.))*.65+noise(q*165.+9.)*.35;
+  float pit=smoothstep(.57,.7,n1)*band,crumb=smoothstep(.43,.3,n1)*band;
+  float solo=smoothstep(.77,.86,noise(vec2(q.x*40.,q.y*90.)+21.))*(1.-band);
+  float cl=fbm(p*1.2+uSeed)-.5,gr=noise(p*300.)-.5;
+  col=b*(1.+cl*.2+(fbm(vec2(q.x*.8,q.y*6.)+4.)-.5)*.14+gr*.075*uFine)*(1.-pit*.4-solo*.22);
+  col=mix(col,min(b*1.15+.03,vec3(1.)),crumb*.6);h=crumb*.2-pit*.42-solo*.2+gr*.015;gl=.07;}
+ if(t>9.5&&t<10.5){ /* MagicTouch podle knihy odstínů: měkké nepravidelné plochy s tenkými světlými zlomy */
+  float ty=uDir,mat=ty>1.5&&ty<2.5?1.:0.;
+  vec2 wp=p+(vec2(fbm(p*6.),fbm(p*6.+17.))-.5)*.16;
+  float pa=fbm(wp*6.2+uSeed)-.5,pb=fbm(rot(1.1)*wp*8.5+5.)-.5,cl=fbm(p*1.1+3.)-.5,gr=noise(p*390.)-.5;
+  float cr=smoothstep(.028,0.,abs(fbm(wp*5.+11.)-.5))*smoothstep(.4,.65,fbm(p*4.+2.));
+  float cr2=smoothstep(.022,0.,abs(fbm(rot(.8)*wp*8.+29.)-.5))*smoothstep(.45,.68,fbm(p*5.+8.));
+  float brk=smoothstep(.42,.68,noise(wp*38.+3.)),speck=smoothstep(.66,.85,noise(rot(.5)*wp*vec2(60.,190.)))*smoothstep(.45,.65,fbm(wp*9.+41.));
+  float ridge=clamp(max(cr,cr2*.75)*brk*.8+speck*.55,0.,1.),tone=pa+pb*.7+smoothstep(-.02,.02,pa-pb)*.14-.07;
+  col=b*(1.+tone*mix(.9,.48,mat)+cl*.22+gr*mix(.2,.07,mat)*mix(.4,1.,uFine));
+  vec3 hi=ty>.5&&ty<1.5?pow(vec3(.97,.82,.48),vec3(2.2)):min(b*1.6+.1,vec3(1.));
+  col=mix(col,hi,ridge*mix(.7,.22,mat));h=ridge*.04+tone*.015+gr*.01;gl=mat>.5?.08:clamp(.3+tone*.9+ridge*.5,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
