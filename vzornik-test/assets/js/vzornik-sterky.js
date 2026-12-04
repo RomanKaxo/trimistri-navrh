@@ -248,20 +248,16 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
    float d=smoothstep(.52,.82,g)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.))),l=smoothstep(.42,.2,g);
    col*=1.-d*.3+l*.14+(fbm(vec2(q.x*.8,q.y*11.))-.5)*.24;h+=l*.14-d*.4;gl*=.7;}
   else{float v=texture2D(uSample,p/1.1+uSeed).r-.5,f=texture2D(uSample,p/1.1+uSeed,3.).r-.5;col*=1.+v*.8+f*.45;h+=v*1.1;gl=.1;}}
- if(t>6.5&&t<7.5){ /* Encanto podle vzorku firmy: sytý podklad, velké kovové mraky a tmavé roztřepené žíly se zrnem */
-  vec2 wp=p+(vec2(fbm(p*2.),fbm(p*2.+14.))-.5)*.6;
-  vec3 met=uDir>.5?pow(vec3(.87,.88,.93),vec3(2.2)):pow(vec3(.95,.77,.47),vec3(2.2));
-  float cl=fbm(wp*1.15+uSeed),au=smoothstep(.4,.68,cl+(fbm(wp*3.4+7.)-.5)*.35);
-  col=mix(b*(.82+(fbm(wp*3.)-.5)*.4),mix(min(b*1.5+.06,vec3(1.)),met,.7),au);
-  col=mix(col,met*1.25,smoothstep(.62,.8,cl)*.6);
-  vec2 q=rot(.5)*wp;float jag=(fbm(p*9.)-.5)*.16+(noise(p*34.)-.5)*.05;
-  float r1=abs(fbm(q*vec2(1.5,2.7)+3.)-.5+jag*.5),r2=abs(fbm(rot(-1.)*wp*2.6+19.)-.5+jag*.6);
-  float zone=smoothstep(.4,.62,fbm(p*1.9+27.)),grain=smoothstep(.32,.72,noise(p*mix(110.,190.,uFine))*.65+noise(p*55.)*.35);
-  float vein=max(smoothstep(.075,.0,r1),smoothstep(.04,.0,r2)*.75)*zone;
-  float blot=smoothstep(.6,.72,fbm(wp*3.1+41.)+jag)*zone;
-  col=mix(col,b*.3,clamp(max(vein*1.05,blot)*(.2+grain),0.,.88));
-  col*=1.+(noise(rot(.9)*p*vec2(20.,160.))-.5)*.09*uFine+(noise(p*420.)-.5)*.1*uFine;
-  h=-vein*.12+(fbm(p*6.)-.5)*.05;gl=clamp(.25+au*.6-vein*.3,0.,1.);}
+ if(t>6.5&&t<7.5){ /* Encanto na stěně: drobné překrývající se tahy kartáčem do všech stran, měkké zlatohnědé skvrny v sytém podkladu, perleťový kov, žádné černé žíly */
+  vec2 wp=p+(vec2(fbm(p*5.),fbm(p*5.+14.))-.5)*.08;
+  vec3 met=uDir>.5?pow(vec3(.86,.87,.91),vec3(2.2)):pow(vec3(.86,.68,.43),vec3(2.2));
+  float d1=kriz(wp,7.5,3.+uSeed),d2=kriz(wp+.07,12.,41.),big=fbm(p*1.05+uSeed)-.5,mid=fbm(wp*4.8+7.)-.5,sp=fbm(wp*15.)-.5;
+  float w=big*.85+mid*1.15+d1*.42+d2*.28+sp*.55;
+  float au=smoothstep(-.3,.55,w);
+  vec3 dk=b*vec3(.92,.86,.96),mdc=b*1.12;
+  col=mix(dk,mdc,smoothstep(-.45,.0,w));col=mix(col,mix(min(b*1.45+.04,vec3(1.)),met,.72),au*.92);
+  col*=1.+(noise(rot(.8)*wp*vec2(30.,190.))-.5)*.12*uFine+(noise(p*400.)-.5)*.09*uFine+sp*.1;
+  h=(d1*.5+mid)*.045;gl=clamp(.2+au*.62,0.,1.);}
  return col;}
 vec3 lin(vec3 c){return pow(c,vec3(2.2));}
 vec3 srgb(vec3 c){return pow(clamp(c,0.,1.),vec3(1./2.2));}
