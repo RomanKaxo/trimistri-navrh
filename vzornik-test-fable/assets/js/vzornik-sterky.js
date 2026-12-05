@@ -1067,10 +1067,18 @@ void main(){
     sets.forEach((fs, i) => {
       const c = fs.querySelector('input[type="radio"]:checked'); if (!c) return;
       const label = c.closest('label'), b = dds[i]; b.textContent = '';
-      if (c.dataset.color && c.name === 'odstin') { const s = document.createElement('i'); s.style.background = c.dataset.color; b.append(s, 'vzorek ' + c.dataset.name); }
+      /* kombinace marmorina nahrazuje odstín: nabídka nesmí ukazovat barvu, která na stěně není */
+      const mix = c.name === 'odstin' && form.querySelector('input[name="kombinace"]:checked');
+      const on = !!mix && !!mix.value && (form.querySelector('input[name="technika"]:checked') || {}).value === 'marmorino';
+      if (c.name === 'odstin') form.classList.toggle('is-mix', on);
+      if (on) { const s = document.createElement('i'), k = [1, 2, 3].map(n => form.querySelector(`input[name="barva${n}"]`).value); s.style.background = `linear-gradient(135deg,${k[0]} 0 40%,${k[1]} 40% 70%,${k[2]} 70%)`; b.append(s, mix.dataset.name); }
+      else if (c.dataset.color && c.name === 'odstin') { const s = document.createElement('i'); s.style.background = c.dataset.color; b.append(s, 'vzorek ' + c.dataset.name); }
       else b.append((label.querySelector('b') || label.querySelector('span') || label).textContent.trim());
     });
   }
   form.addEventListener('change', () => setTimeout(sync, 0));
+  form.addEventListener('input', () => setTimeout(sync, 0));
+  form.addEventListener('click', () => setTimeout(sync, 0));
+  document.addEventListener('click', e => { if (e.target.closest('[data-insp]')) setTimeout(sync, 0); });
   sync(); setTimeout(sync, 600);
 })();
