@@ -189,7 +189,11 @@ void surf(vec2 p,out S s){
   float g=noise(vec2(pp.x*1.7+fbm(pp*vec2(.6,2.))*2.,q.y*430.+fbm(pp*vec2(.4,9.))*3.)),vg=vis(.0023);
   float d=smoothstep(.52,.82,g)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.))),l=1.-smoothstep(.2,.42,g);
   c*=1.+(l*.10-d*.22)*vg+(fbm(vec2(q.x*.8,q.y*11.))-.5)*.14;h+=(l*.1-d*.22)*vg;cav+=mix(.25,d,vg)*(1.-vg)*.3;dep=max(dep,mix(.25,d,vg));r=min(1.,r+.05);
-  s.an=(pv>1.5?vec2(0.,1.):vec2(1.,0.))*.5;}
+  s.an=(pv>1.5?vec2(0.,1.):vec2(1.,0.))*.5;
+  /* hrubší svazky tahů štětin (1-4 cm), aby byl směr kartáče vidět i na celé stěně */
+  float w1=noise(vec2(pp.x*1.1+fbm(pp*2.3)*.8,q.y*75.)),w2=noise(vec2(pp.x*2.4+7.,q.y*165.+fbm(pp*vec2(1.,6.))*2.));
+  float br=(w1-.5)*vis(.013)+(w2-.5)*.7*vis(.006);br*=.65+.7*noise(vec2(pp.x*1.8+3.,q.y*9.));
+  c*=1.+br*.30;h+=br*.34;r=clamp(r-br*.12,.04,1.);}
  if(str>.5){ /* strukturované: hrubší reliéf po hladítku */
   float e3;vec2 d3,l3;vec4 x3;float t3=strokes(p+9.,.2,vec2(.17,.09),0.,3.14,29.,.7,.6,e3,d3,l3,x3);
   float rg=fbmA(p+3.,22.)*.5+nz(p,60.)*.3;
