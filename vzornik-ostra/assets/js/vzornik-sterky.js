@@ -634,6 +634,7 @@ void main(){
   }
   if (sendBox) {
     shareBox.hidden = !canShareFile;
+    const manual = sendBox.querySelector('[data-vz-manual]'); if (manual) manual.open = !canShareFile;
     cardButtons(false);
     askBtn.addEventListener('click', e => {
       e.preventDefault();
@@ -658,11 +659,11 @@ void main(){
       } else if (k === 'download') {
         if (!card) return;
         const a = document.createElement('a'); a.href = card.url; a.download = card.name; document.body.append(a); a.click(); a.remove();
-        say(`Obrázek ${card.name} se stahuje. Teď pošlete text a tento soubor k němu přiložte.`);
-      } else if (k === 'gmail') { window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=info@trimistri.cz&su=${s}&body=${t}`, '_blank', 'noopener'); say('Otevírá se Gmail s vyplněným textem. Obrázek přiložte sami, nepřipojí se.'); }
-      else if (k === 'mail') { say('Otevírá se e-mailová aplikace s vyplněným textem. Obrázek přiložte sami. Když se nic neotevře, zkopírujte text.'); location.href = `mailto:info@trimistri.cz?subject=${s}&body=${t}`; }
+        say(`Obrázek ${card.name} se stahuje. Jestli chcete, přiložte ho k poptávce.`);
+      } else if (k === 'gmail') { window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=info@trimistri.cz&su=${s}&body=${t}`, '_blank', 'noopener'); say('Otevírá se Gmail s vyplněným textem. Obrázek přikládat nemusíte, sám se nepřipojí.'); }
+      else if (k === 'mail') { say('Otevírá se e-mailová aplikace s vyplněným textem. Když se nic neotevře, zkopírujte text.'); location.href = `mailto:info@trimistri.cz?subject=${s}&body=${t}`; }
       else if (k === 'sms') { say('Otevírá se SMS na +420 774 927 182 s textem. Obrázek se sám nepřipojí, přidejte ho jako MMS nebo ho pošlete e-mailem.'); location.href = `sms:+420774927182?&body=${t}`; }
-      else copyText(text).then(() => say('Text zkopírován. Vložte ho do zprávy na info@trimistri.cz a obrázek přiložte.'), () => say('Kopírování se nepovedlo. Použijte tlačítko Gmail nebo E-mailová aplikace.'));
+      else copyText(text).then(() => say('Text zkopírován. Vložte ho do zprávy na info@trimistri.cz.'), () => say('Kopírování se nepovedlo. Použijte tlačítko Gmail nebo E-mailová aplikace.'));
     }));
   }
 
