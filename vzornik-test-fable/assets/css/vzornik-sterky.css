@@ -117,7 +117,7 @@
 .tm-vz-more>summary,.tm-vz-options>summary,.tm-in-more>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:.86rem;font-weight:700;color:#151719;list-style:none}
 .tm-vz-more>summary::-webkit-details-marker,.tm-vz-options>summary::-webkit-details-marker,.tm-in-more>summary::-webkit-details-marker,.tm-vz-why>summary::-webkit-details-marker{display:none}
 .tm-vz-more>summary::before,.tm-vz-options>summary::before,.tm-in-more>summary::before,.tm-vz-why>summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border:1px solid var(--vz-gold-dark,#8b6627);color:var(--vz-gold-dark,#8b6627);font-weight:700;line-height:1}
-details[open]>summary::before{content:"\2212"!important}
+.tm-vz-more[open]>summary::before,.tm-vz-options[open]>summary::before,.tm-in-more[open]>summary::before,.tm-vz-why[open]>summary::before{content:"\2212"!important}
 .tm-vz-more>summary span{font-weight:500;color:var(--vz-muted)}
 .tm-vz-more{margin-top:8px}
 .tm-vz-source{margin:6px 0 0;font-size:.74rem;line-height:1.45;color:var(--vz-muted)}
@@ -192,3 +192,6 @@ details[open]>summary::before{content:"\2212"!important}
   .tm-vz-stage figcaption em{display:none}
   .tm-vz-rest{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* Encanto je kovová dekorace: vzorek ukazuje odlesk, ne jen plochou bázi */
+.tm-vz-swatch[data-only="encanto"] .tm-vz-swatch-color{background-image:linear-gradient(128deg,rgba(60,40,10,.34) 0,rgba(255,255,255,0) 30%,rgba(255,244,214,.75) 47%,rgba(255,255,255,0) 63%,rgba(60,40,10,.28) 100%)}
