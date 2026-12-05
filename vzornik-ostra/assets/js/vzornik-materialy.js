@@ -73,7 +73,7 @@ void main(){
 
   const T = {};
 
-  /* Benátský štuk = Oikos Raffaello Decor Stucco. uA.x efekt (0 Venezia, 1 Firenze, 2 Carrara, 3 Milano), uA.y povrch (0 mat, 1 polomat, 2 lesk s voskem, 3 perleť). */
+  /* Benátský štuk . uA.x efekt (0 Venezia, 1 Firenze, 2 Carrara, 3 Milano), uA.y povrch (0 mat, 1 polomat, 2 lesk s voskem, 3 perleť). */
   T.stuk = `
 /* tah po hraně nerezového hladítka: dlouhá hranatá stopa, jedna dlouhá strana ostrá, druhá se vytrácí.
    Směry tahů tvoří vějíře (mění se plynule po stěně). Vrací tón -.5..+.5, hr = světlá (+) nebo tmavší (-) hrana. */
@@ -281,7 +281,7 @@ void surf(vec2 p,out S s){
   s.m=mk;r=mix(r,.36+.16*noise(p*70.),mk);s.co=uB.z*.8;}
  s.c=c;s.r=r;s.h=h;s.cav=cav;}`;
 
-  /* Ottocento (Oikos), Antico Velluto: sametový povrch s měkkými mraky a jemným zrnem, perleťový lesk se mění s úhlem.
+  /* Ottocento, Antico Velluto: sametový povrch s měkkými mraky a jemným zrnem, perleťový lesk se mění s úhlem.
      uA.x 0 = tahy všemi směry, 1 = svisle (Antico Velluto Verticale). */
   T.seta = `
 void surf(vec2 p,out S s){
@@ -308,7 +308,7 @@ void surf(vec2 p,out S s){
  s.tl=(vec2(-dir.y,dir.x)*x1.x*.03+dir*x2.y*.018)+vec2(k1-k2,k2*.5-.25)*.012;
  s.h=gr*.012+fib*.006+gm*.006;}`;
 
-  /* Encanto (Oikos). uA.z = 0 zlatý lesk báze, 1 stříbrný, 2 ORO 12. Barva kovu se předává světelnému průchodu. */
+  /* Encanto. uA.z = 0 zlatý lesk báze, 1 stříbrný, 2 ORO 12. Barva kovu se předává světelnému průchodu. */
   T.encanto = `
 void surf(vec2 p,out S s){
  s=S0;vec3 b=lin(uCol);
@@ -336,7 +336,7 @@ void surf(vec2 p,out S s){
  s.h=fs*.03+gm*.04+st*.01-den*.015;
  s.tl=vec2(-dir.y,dir.x)*(st*.05+fs*.07);}`;
 
-  /* MagicTouch (ZERO). uA.z řada (0 metal, 1 Gold, 2 Matt, 3 Pearl). Terče hladítka 6–15 cm ve třech vrstvách přes sebe (15 × 10, 12 × 8 a 8 × 6 cm):
+  /* MagicTouch. uA.z řada (0 metal, 1 Gold, 2 Matt, 3 Pearl). Terče hladítka 6–15 cm ve třech vrstvách přes sebe (15 × 10, 12 × 8 a 8 × 6 cm):
      každý terč je tenká vrstva hmoty s ostřejším okrajem, na okraji je hmota setřená (světlejší, lesklejší). */
   T.magictouch = `
 void surf(vec2 p,out S s){

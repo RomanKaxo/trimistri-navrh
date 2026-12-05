@@ -17,16 +17,18 @@
     obyvak: { name: 'Obývací pokoj', corners: [[0.14565, 0.19807], [0.88211, 0.16624], [0.87395, 0.72779], [0.15243, 0.70039]], size: [5.4, 2.75] },
     loznice: { name: 'Ložnice', corners: [[0.19604, 0.20546], [0.80432, 0.18205], [0.79647, 0.70945], [0.20324, 0.68878]], size: [4.6, 2.7] },
     kuchyn: { name: 'Kuchyň', corners: [[0.10157, 0.13669], [0.93416, 0.09545], [0.91433, 0.79316], [0.11768, 0.7525]], size: [4.8, 2.7] },
+    krb: { name: 'Krb', corners: [[0.33841, 0.16944], [0.66341, 0.1548], [0.66035, 0.74474], [0.3413, 0.73209]], size: [2.2, 2.75] },
     koupelna: { name: 'Koupelna', corners: [[0.21516, 0.15222], [0.80915, 0.12664], [0.79379, 0.78496], [0.22825, 0.75991]], size: [3.4, 2.6] }
   };
   /* rohy stěny pro boční pohledy (rooms-views.py, YAW -20 a +20) */
-  const VIEW_CORNERS = {"zleva": {"obyvak": [[0.07635, 0.13743], [0.81052, 0.21597], [0.80497, 0.68493], [0.08625, 0.75248]], "loznice": [[0.14635, 0.15529], [0.75371, 0.22136], [0.74807, 0.67468], [0.15633, 0.73298]], "kuchyn": [[0.00991, 0.05732], [0.84516, 0.15896], [0.83219, 0.73035], [0.03465, 0.83038]], "koupelna": [[0.16558, 0.08768], [0.75047, 0.1791], [0.73995, 0.73338], [0.18408, 0.82273]]}, "zprava": {"obyvak": [[0.22789, 0.23854], [0.92802, 0.09499], [0.91675, 0.78865], [0.23232, 0.66539]], "loznice": [[0.26203, 0.24041], [0.82892, 0.12928], [0.81886, 0.75573], [0.2669, 0.65775]], "kuchyn": [[0.19968, 0.18723], [1.00231, -0.00061], [0.97333, 0.88619], [0.20987, 0.70204]], "koupelna": [[0.27809, 0.19629], [0.84741, 0.05173], [0.82641, 0.85719], [0.28685, 0.71629]]}};
+  const VIEW_CORNERS = {"zleva": {"krb": [[0.32869, 0.14308], [0.64726, 0.17856], [0.6447, 0.7242], [0.33202, 0.75485]], "obyvak": [[0.07635, 0.13743], [0.81052, 0.21597], [0.80497, 0.68493], [0.08625, 0.75248]], "loznice": [[0.14635, 0.15529], [0.75371, 0.22136], [0.74807, 0.67468], [0.15633, 0.73298]], "kuchyn": [[0.00991, 0.05732], [0.84516, 0.15896], [0.83219, 0.73035], [0.03465, 0.83038]], "koupelna": [[0.16558, 0.08768], [0.75047, 0.1791], [0.73995, 0.73338], [0.18408, 0.82273]]}, "zprava": {"krb": [[0.36435, 0.19112], [0.66047, 0.12789], [0.65721, 0.76794], [0.3666, 0.71332]], "obyvak": [[0.22789, 0.23854], [0.92802, 0.09499], [0.91675, 0.78865], [0.23232, 0.66539]], "loznice": [[0.26203, 0.24041], [0.82892, 0.12928], [0.81886, 0.75573], [0.2669, 0.65775]], "kuchyn": [[0.19968, 0.18723], [1.00231, -0.00061], [0.97333, 0.88619], [0.20987, 0.70204]], "koupelna": [[0.27809, 0.19629], [0.84741, 0.05173], [0.82641, 0.85719], [0.28685, 0.71629]]}};
   /* Scéna z Blenderu (rooms.py, rooms-views.py): kamera a její cíl, okno v levé stěně (y0, y1, z0, z1), směr letu
      slunečních paprsků, ozáření sluncem v jednotkách renderu (sunI = síla slunce / π) a lampy. Souřadnice Blenderu: stěna je v rovině y = 0, místnost je v y < 0, z je výška. */
   const SCENE = {
     obyvak: { cam: [0.55, -4.9, 1.3], tgt: [0.05, 0, 1.12], win: [-0.5, -2.3, 0.55, 2.35], sun: [0.6, 0.62, -0.36], sunI: 1.08, lamps: [[2.05, -0.45, 1.55]], lampI: 0.12 },
     loznice: { cam: [0.55, -4.85, 1.3], tgt: [0.1, 0, 1.08], win: [-0.4, -1.9, 0.6, 2.35], sun: [0.62, 0.6, -0.4], sunI: 0.89, lamps: [[-1.3, -0.25, 0.84], [1.7, -0.25, 0.84]], lampI: 0.06 },
     kuchyn: { cam: [0.45, -3.9, 1.4], tgt: [0.05, 0, 1.15], win: [-0.7, -2.2, 0.95, 2.3], sun: [0.6, 0.65, -0.3], sunI: 0.95, lamps: [[-0.35, -0.25, 1.55]], lampI: 0.16 },
+    krb: { cam: [0.5, -4.7, 1.3], tgt: [0.02, 0, 1.15], win: [-0.5, -2.2, 0.55, 2.35], sun: [0.6, 0.62, -0.36], sunI: 1.02, lamps: [[-1.55, -0.2, 1.46]], lampI: 0.1 },
     koupelna: { cam: [0.25, -3.25, 1.35], tgt: [0, 0, 1.15], win: [-0.6, -1.6, 1.3, 2.3], sun: [0.6, 0.55, -0.45], sunI: 0.89, lamps: [[-0.45, -0.6, 2.5]], lampI: 0.3 }
   };
 
@@ -464,11 +466,12 @@ void main(){
         lastMat = m; target(null); gl.viewport(0, 0, cv.width, cv.height);
         if (m.legacy) { legacy(m, null, [L[0], L[1], 0.75]); if (perfSync) sync(); return; }
         const span = m.span || 0.34;
-        bake(m, [1.7, 0.9], [span * cv.width / cv.height, span], 512, 512);
+        const N = m.texN || 512;
+        bake(m, [1.7, 0.9], [span * cv.width / cv.height, span], N, N);
         const P = ready.light; gl.useProgram(P.pr); gl.viewport(0, 0, cv.width, cv.height);
         matUniforms(P, m);
-        gl.uniform2f(P.U('uSpan'), span * cv.width / cv.height, span); gl.uniform1f(P.U('uStep'), span / 512);
-        gl.uniform1f(P.U('uRefl'), 0.45); /* detail: odraz bodového světla držet pod přepalem */
+        gl.uniform2f(P.U('uSpan'), span * cv.width / cv.height, span); gl.uniform1f(P.U('uStep'), span / N);
+        gl.uniform1f(P.U('uRefl'), m.texN ? 0.07 : 0.45); /* detail: odraz bodového světla držet pod přepalem */
         /* čím dál je kurzor od středu, tím je světlo bočnější (u kraje asi 13° nad plochou): reliéf pak vrhá delší stíny */
         const lz = 0.55 * (1 - 0.5 * Math.min(1, (L[0] * L[0] + L[1] * L[1]) / 1.37)), n = Math.hypot(L[0], L[1], lz);
         gl.uniform3f(P.U('uLdir'), L[0] / n, L[1] / n, lz / n); gl.uniform3f(P.U('uEnvG'), -0.2, 0.25, 0);
@@ -548,7 +551,7 @@ void main(){
   function describe(sel) {
     const own = sel.mix ? (sel.mix === 'vlastni' ? 'vlastní barvy ' + sel.mixCol.join(', ') : 'kombinace ' + sel.variantName) : '';
     const prov = [sel.tech === 'travertino' ? sel.variantName : '', ...sel.extra, sel.provName, sel.finName ? 'povrchová úprava: ' + sel.finName.toLowerCase().replace(/^metalická úprava/, 'metalická') : ''].filter(Boolean).join(', ');
-    const shade = own ? own + ' (mimo vzorník výrobce)' : 'vzorek ' + sel.shadeName;
+    const shade = own ? own + ' (mimo vzorník)' : 'vzorek ' + sel.shadeName;
     return {
       short: own || 'vzorek ' + sel.shadeName, prov,
       subject: `Poptávka stěrky: ${sel.techName}, ${own || 'vzorek ' + sel.shadeName}`,
@@ -663,8 +666,8 @@ void main(){
     }));
   }
 
-  /* Odstíny má každá technika z vlastního vzorníku výrobce. Do kuchyně a koupelny se nabízejí jen techniky,
-     u kterých vhodnost uvádí výrobce nebo web firmy (data-rooms); provedení jen tam, kde ho technika má. */
+  /* Odstíny má každá technika z vlastní palety. Do kuchyně a koupelny se nabízejí jen techniky,
+     u kterých vhodnost uvádí web firmy (data-rooms); provedení jen tam, kde ho technika má. */
   const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'] };
   const WET = { kuchyn: 'kuchyň', koupelna: 'koupelnu' };
   const variantBox = root.querySelector('[data-vzornik-variant]');
@@ -683,7 +686,7 @@ void main(){
     const tech = picked('technika'), tk = tech.value;
     const rn = $('[data-vz-roomnote]');
     rn.hidden = !WET[rm];
-    const rt = WET[rm] ? `Pro ${WET[rm]} ukazujeme jen stěrky, u kterých ji uvádí výrobce nebo náš web.${fits(want) ? '' : ` ${want.dataset.name} mezi nimi není, teď je vybraná ${tech.dataset.name}.`}` : '';
+    const rt = WET[rm] ? `Pro ${WET[rm]} ukazujeme jen vhodné stěrky.${fits(want) ? '' : ` ${want.dataset.name} mezi nimi není, teď je vybraná ${tech.dataset.name}.`}` : '';
     if (rn.textContent !== rt) rn.textContent = rt;
     const wet = $('[data-vz-wet]');
     wet.hidden = !(WET[rm] && tech.dataset.wet); wet.textContent = wet.hidden ? '' : tech.dataset.wet;
@@ -740,7 +743,7 @@ void main(){
     };
   };
 
-  /* volba -> popis materiálu pro pečení a světlo. Barvy kovu u Encanta, perleti a kovové úpravy jsou odhad modelu, ne údaj výrobce. */
+  /* volba -> popis materiálu pro pečení a světlo. Barvy kovu u Encanta, perleti a kovové úpravy jsou odhad modelu, ne ověřený údaj. */
   const GOLD = lin([0.86, 0.68, 0.43]), SILVER = lin([0.86, 0.87, 0.91]);
   function matState(sel) {
     const t = sel.tech, col = hex(sel.color), lc = lin(col);
@@ -853,6 +856,27 @@ void main(){
     if (det && mat) { det.relight(Lc); perf.frames++; perf.frameMs += performance.now() - t0; }
   };
   const aim = (x, y) => { if (reduce.matches || !det) return; Lt = [x, y]; if (!lraf) lraf = requestAnimationFrame(lightStep); };
+
+  /* Textura pro vlastní program (architekti, designéři): plocha stěrky bez místnosti, jen s kódem vzorku v názvu souboru. */
+  let texGL = null, texCv = null, texBusy = false;
+  async function downloadTexture(btn) {
+    if (texBusy) return;
+    const label = btn.textContent, sel = read();
+    texBusy = true; btn.textContent = 'Připravuji texturu…';
+    try {
+      if (!texGL) { texCv = document.createElement('canvas'); texCv.width = texCv.height = 2048; texGL = makeGL(texCv, 1); }
+      if (!texGL || !MAT) throw new Error('bez WebGL');
+      const b = matState(sel), m = Object.assign({}, b, { span: Math.max(b.span || 0, 1), texN: 1024, key: b.key + '|tex' });
+      await texGL.prepare(m); texGL.draw(m, [-1.15, 0.75]); /* světlo mimo výřez, textura bez skvrny odlesku */
+      const blob = await new Promise(r => texCv.toBlob(r, 'image/jpeg', 0.92));
+      if (!blob) throw new Error('obrázek');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `textura-trimistri-${slug(sel.techName)}-${slug(sel.mix ? 'vlastni-barvy' : sel.shadeName)}.jpg`;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+      btn.textContent = label;
+    } catch (e) { console.error('vzornik textura:', e.message || e); btn.textContent = 'Texturu se nepovedlo připravit'; }
+    texBusy = false;
+  }
+  document.querySelectorAll('[data-vz-tex]').forEach(b => b.addEventListener('click', () => downloadTexture(b)));
 
   function animate() {
     cancelAnimationFrame(raf);
