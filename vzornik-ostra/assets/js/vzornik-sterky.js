@@ -858,20 +858,86 @@ void main(){
   };
   const aim = (x, y) => { if (reduce.matches || !det) return; Lt = [x, y]; if (!lraf) lraf = requestAnimationFrame(lightStep); };
 
-  /* Textura pro vlastní program (architekti, designéři): plocha stěrky bez místnosti, jen s kódem vzorku v názvu souboru. */
+  /* Textury pro vlastní program (architekti, designéři): ZIP s bezešvou barvou, reliéfem (normal), výškou a drsností, jen s kódem vzorku v názvu. */
   let texGL = null, texCv = null, texBusy = false;
+  const TEX = 2048, EDGE = 320; /* EDGE = okraj navíc, který se prolne s protější stranou, aby při opakování nebyl vidět spoj */
+  const ROUGH = { beton: 0.72, stuk: 0.28, marmorino: 0.3, travertino: 0.68, seta: 0.4, encanto: 0.36, magictouch: 0.42 };
+  const RELIEF = { beton: 3, stuk: 0.8, marmorino: 0.6, travertino: 7, seta: 1.2, encanto: 1.4, magictouch: 2.2 };
+  function seamless(src) {
+    const full = TEX + EDGE, c = document.createElement('canvas'); c.width = c.height = full;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, full, full);
+    let d = x.getImageData(0, 0, full, full).data;
+    const mean = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) mean[k] += d[i + k];
+    for (let k = 0; k < 3; k++) mean[k] /= full * full;
+    const fade = i => { if (i >= EDGE) return 1; const u = i / EDGE; return u * u * (3 - 2 * u); };
+    /* prolnutí v jednom směru; dělení odmocninou drží kontrast, aby pás nevypadal vybledle */
+    const pass = (data, w, h, horiz) => {
+      const ow = horiz ? TEX : w, oh = horiz ? h : TEX, out = new Uint8ClampedArray(ow * oh * 4);
+      for (let y = 0; y < oh; y++) for (let X = 0; X < ow; X++) {
+        const i = horiz ? X : y, a = fade(i), p = (y * w + X) * 4, q = i < EDGE ? p + (horiz ? TEX : TEX * w) * 4 : p, o = (y * ow + X) * 4, n = Math.sqrt(a * a + (1 - a) * (1 - a));
+        for (let k = 0; k < 3; k++) out[o + k] = mean[k] + (a * (data[p + k] - mean[k]) + (1 - a) * (data[q + k] - mean[k])) / n;
+        out[o + 3] = 255;
+      }
+      return out;
+    };
+    d = pass(d, full, full, true); d = pass(d, TEX, full, false);
+    return new ImageData(d, TEX, TEX);
+  }
+  /* reliéf a drsnost odvozené z kresby: tmavší místa (póry, prohlubně) jsou hlubší a matnější */
+  function derive(img, tech) {
+    const N = TEX, d = img.data, g = new Float32Array(N * N);
+    let sum = 0; for (let i = 0; i < N * N; i++) { g[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.55 + d[i * 4 + 2] * 0.15) / 255; sum += g[i]; }
+    const avg = sum / (N * N), h = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) s += g[((y + j + N) % N) * N + (x + i + N) % N]; h[y * N + x] = s / 9; }
+    const nor = new ImageData(N, N), hei = new ImageData(N, N), rou = new ImageData(N, N), k = RELIEF[tech] || 1.5, r0 = ROUGH[tech] || 0.5;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x, p = i * 4;
+      const dx = (h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N]) * k, dy = (h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x]) * k;
+      const l = Math.hypot(dx, dy, 1);
+      nor.data.set([(-dx / l * 0.5 + 0.5) * 255, (dy / l * 0.5 + 0.5) * 255, (1 / l * 0.5 + 0.5) * 255, 255], p); /* OpenGL (+Y nahoru) */
+      const v = (0.5 + (h[i] - avg) * 1.6) * 255; hei.data.set([v, v, v, 255], p);
+      const r = (r0 + (avg - h[i]) * 0.5) * 255; rou.data.set([r, r, r, 255], p);
+    }
+    return { nor, hei, rou };
+  }
+  const toFile = (img, type, q) => new Promise((res, rej) => {
+    const c = document.createElement('canvas'); c.width = c.height = TEX; c.getContext('2d').putImageData(img, 0, 0);
+    c.toBlob(async b => b ? res(new Uint8Array(await b.arrayBuffer())) : rej(new Error('obrázek')), type, q);
+  });
+  /* ZIP bez komprese (obrázky už komprimované jsou) */
+  function zip(files) {
+    const tab = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n; });
+    const crc = d => { let c = -1; for (let i = 0; i < d.length; i++) c = tab[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+    const u16 = v => [v & 255, v >> 8 & 255], u32 = v => [...u16(v & 65535), ...u16(v >>> 16)], enc = new TextEncoder();
+    const parts = [], dir = []; let off = 0;
+    for (const [name, data] of files) {
+      const n = enc.encode(name), meta = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc(data)), ...u32(data.length), ...u32(data.length), ...u16(n.length), ...u16(0)];
+      const head = new Uint8Array([...u32(0x04034b50), ...meta]);
+      dir.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...meta, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), n);
+      parts.push(head, n, data); off += head.length + n.length + data.length;
+    }
+    const size = dir.reduce((s, d) => s + d.length, 0);
+    return new Blob([...parts, ...dir, new Uint8Array([...u32(0x06054b50), ...u32(0), ...u16(files.length), ...u16(files.length), ...u32(size), ...u32(off), ...u16(0)])], { type: 'application/zip' });
+  }
   async function downloadTexture(btn) {
     if (texBusy) return;
     const label = btn.textContent, sel = read();
-    texBusy = true; btn.textContent = 'Připravuji texturu…';
+    texBusy = true; btn.textContent = 'Připravuji textury…';
     try {
-      if (!texGL) { texCv = document.createElement('canvas'); texCv.width = texCv.height = 2048; texGL = makeGL(texCv, 1); }
+      if (!texGL) { texCv = document.createElement('canvas'); texCv.width = texCv.height = TEX + EDGE; texGL = makeGL(texCv, 1); }
       if (!texGL || !MAT) throw new Error('bez WebGL');
-      const b = matState(sel), m = Object.assign({}, b, { span: Math.max(b.span || 0, 1), texN: 1024, key: b.key + '|tex' });
+      const b = matState(sel), span = Math.max(b.span || 0, 1), m = Object.assign({}, b, { span: span * (TEX + EDGE) / TEX, texN: 1024, key: b.key + '|tex' });
       await texGL.prepare(m); texGL.draw(m, [-1.15, 0.75]); /* světlo mimo výřez, textura bez skvrny odlesku */
-      const blob = await new Promise(r => texCv.toBlob(r, 'image/jpeg', 0.92));
-      if (!blob) throw new Error('obrázek');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `textura-trimistri-${slug(sel.techName)}-${slug(sel.mix ? 'vlastni-barvy' : sel.shadeName)}.jpg`;
+      const color = seamless(texCv), maps = derive(color, sel.tech);
+      const code = slug(sel.mix ? 'vlastni-barvy' : sel.shadeName), base = `trimistri-${slug(sel.techName)}-${code}`;
+      const info = ['Tři Mistři · textura dekorativní stěrky', `${sel.techName}, ${sel.mix ? 'vlastní barvy' : 'vzorek ' + sel.shadeName}`, '',
+        `${base}-barva.jpg      barva (Base Color / Diffuse), sRGB`, `${base}-normal.png     reliéf (Normal map, OpenGL, +Y)`, `${base}-vyska.png      výška (Bump / Displacement)`, `${base}-drsnost.png    drsnost (Roughness), pro lesk invertujte`, '',
+        `Velikost: 2048 × 2048 px, bezešvá. Doporučené měřítko: ${span.toFixed(1).replace('.', ',')} × ${span.toFixed(1).replace('.', ',')} m.`,
+        'Mapy reliéfu, výšky a drsnosti jsou odvozené z kresby. Zobrazení je orientační, přesný odstín ukáže fyzický vzorek.', '',
+        'Poradíme: +420 774 927 182, info@trimistri.cz, https://trimistri.cz/dekoracni-sterky'].join('\r\n');
+      const files = [[`${base}-barva.jpg`, await toFile(color, 'image/jpeg', 0.92)], [`${base}-normal.png`, await toFile(maps.nor, 'image/png')],
+        [`${base}-vyska.png`, await toFile(maps.hei, 'image/png')], [`${base}-drsnost.png`, await toFile(maps.rou, 'image/png')], ['CTETE-ME.txt', new TextEncoder().encode('﻿' + info)]];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = `textura-${base}.zip`;
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
       btn.textContent = label;
     } catch (e) { console.error('vzornik textura:', e.message || e); btn.textContent = 'Texturu se nepovedlo připravit'; }
