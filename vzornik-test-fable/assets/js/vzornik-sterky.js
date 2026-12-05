@@ -548,10 +548,10 @@ void main(){
   function describe(sel) {
     const own = sel.mix ? (sel.mix === 'vlastni' ? 'vlastní barvy ' + sel.mixCol.join(', ') : 'kombinace ' + sel.variantName) : '';
     const prov = [sel.tech === 'travertino' ? sel.variantName : '', ...sel.extra, sel.provName, sel.finName ? 'povrchová úprava: ' + sel.finName.toLowerCase().replace(/^metalická úprava/, 'metalická') : ''].filter(Boolean).join(', ');
-    const shade = own ? own + ' (mimo vzorník výrobce)' : sel.shadeName + (sel.tech === 'beton' ? ' (vzorník Oikos Cemento Materico)' : '');
+    const shade = own ? own + ' (mimo vzorník výrobce)' : 'vzorek ' + sel.shadeName;
     return {
-      short: own || sel.shadeName, prov,
-      subject: `Poptávka stěrky: ${sel.techName}, ${own || sel.shadeName}`,
+      short: own || 'vzorek ' + sel.shadeName, prov,
+      subject: `Poptávka stěrky: ${sel.techName}, ${own || 'vzorek ' + sel.shadeName}`,
       rows: [['Technika', sel.techName], ['Výrobek', sel.product], ['Odstín', shade], ['Provedení', prov], ['Místnost', ROOMS[sel.room].name]].filter(r => r[1])
     };
   }
@@ -710,8 +710,7 @@ void main(){
     }
     const src = $('[data-vz-source]');
     if (src.dataset.for !== tk) {
-      const a = document.createElement('a'); a.href = tech.dataset.src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tech.dataset.card;
-      src.dataset.for = tk; src.replaceChildren('Zdroj odstínů: ', a, tk === 'beton' ? '. Konkrétní materiál potvrdíme.' : '.');
+      src.dataset.for = tk; src.replaceChildren('Konkrétní odstín a materiál potvrdíme.');
     }
   };
 
@@ -823,7 +822,7 @@ void main(){
     if (techDesc) techDesc.textContent = sel.techDesc;
     const os = $('[data-vz-options]>summary small'); if (os) os.textContent = d.prov || 'nepovinné';
     $('.tm-vz-g-shade').classList.toggle('is-off', !!sel.mix);
-    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}, ${sel.mix ? 'vlastní barvy' : 'odstín ' + sel.shadeName}${d.prov ? ', ' + d.prov : ''}, ${ROOMS[sel.room].name.toLowerCase()}`);
+    stage.setAttribute('aria-label', `Ilustrace: ${sel.techName}, ${sel.mix ? 'vlastní barvy' : 'vzorek ' + sel.shadeName}${d.prov ? ', ' + d.prov : ''}, ${ROOMS[sel.room].name.toLowerCase()}`);
     syncStage(sel);
     fillSend(sel);
   }
