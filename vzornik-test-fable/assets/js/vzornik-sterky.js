@@ -533,7 +533,7 @@ void main(){
   function describe(sel) {
     const own = sel.mix ? (sel.mix === 'vlastni' ? 'vlastní barvy ' + sel.mixCol.join(', ') : 'kombinace ' + sel.variantName) : '';
     const prov = [sel.tech === 'travertino' ? sel.variantName : '', ...sel.extra, sel.provName, sel.finName ? 'povrchová úprava: ' + sel.finName.toLowerCase().replace(/^metalická úprava/, 'metalická') : ''].filter(Boolean).join(', ');
-    const shade = own ? own + ' (mimo vzorník výrobce)' : sel.shadeName + (sel.tech === 'beton' ? ' (vzorník Oikos Cemento Materico)' : sel.tech === 'limewash' ? ' (orientační, mimo vzorník výrobce)' : '');
+    const shade = own ? own + ' (mimo vzorník výrobce)' : sel.shadeName + (sel.tech === 'beton' ? ' (vzorník Oikos Cemento Materico)' : '');
     return {
       short: own || sel.shadeName, prov,
       subject: `Poptávka stěrky: ${sel.techName}, ${own || sel.shadeName}`,
@@ -648,9 +648,9 @@ void main(){
     }));
   }
 
-  /* Odstíny má každá technika z vlastního vzorníku výrobce (limewash zatím orientační, výrobce není určen). Do kuchyně a koupelny se nabízejí jen techniky,
+  /* Odstíny má každá technika z vlastního vzorníku výrobce. Do kuchyně a koupelny se nabízejí jen techniky,
      u kterých vhodnost uvádí výrobce nebo web firmy (data-rooms); provedení jen tam, kde ho technika má. */
-  const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'], imperium: ['impefekt'], veldecor: ['velefekt'], arteviva: ['avlak'] };
+  const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'] };
   const WET = { kuchyn: 'kuchyň', koupelna: 'koupelnu' };
   const variantBox = root.querySelector('[data-vzornik-variant]');
   const picked = n => form.querySelector(`input[name="${n}"]:checked`);
@@ -695,10 +695,8 @@ void main(){
     }
     const src = $('[data-vz-source]');
     if (src.dataset.for !== tk) {
-      src.dataset.for = tk;
       const a = document.createElement('a'); a.href = tech.dataset.src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tech.dataset.card;
-      if (tech.dataset.src) src.replaceChildren('Zdroj odstínů: ', a, tk === 'beton' ? '. Konkrétní materiál potvrdíme.' : '.');
-      else src.textContent = 'Odstíny jsou zatím jen orientační, ne ze vzorníku výrobce. Konkrétní výrobek a odstín potvrdíme.';
+      src.dataset.for = tk; src.replaceChildren('Zdroj odstínů: ', a, tk === 'beton' ? '. Konkrétní materiál potvrdíme.' : '.');
     }
   };
 
@@ -744,9 +742,6 @@ void main(){
     } else if (t === 'travertino') {
       m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
       if (sel.fin[0]) metal(lin(sel.met));
-    } else if (t === 'seta' && sel.o.setaefekt === 2) {
-      m.A = [2, 0, 0, 0]; m.hr = 0.1; m.ns = 0.12;
-      metal(mixc(lc.map(v => Math.min(1, v * 1.25)), [0.8, 0.76, 0.62], 0.3));
     } else if (t === 'seta') {
       m.A = [sel.o.setaefekt || 0, 0, 0, 0]; m.hr = 0.06; m.ns = 0.1; m.span = 0.55;
       const hi = lc.map(v => Math.min(1, v * 1.28 + 0.015)), g = hi[0] * 0.3 + hi[1] * 0.55 + hi[2] * 0.15;
@@ -755,16 +750,11 @@ void main(){
       const s = sel.sheen === 'dab' ? 2 : sel.sheen === 'silver' ? 1 : 0;
       m.A = [0, 0, s, 0]; m.hr = 0.3; m.ns = 0.2; m.metOn = 1;
       if (s === 2) { m.metA = lin([0.84, 0.66, 0.38]); m.metB = lin([0.55, 0.37, 0.27]); } else m.metA = m.metB = s ? SILVER : GOLD;
-    } else if (t === 'limewash') { m.hr = 0.3; m.ns = 0.1; }
-    else if (t === 'imperium') {
-      m.A = [sel.o.impefekt || 0, 0, 0, 0]; m.hr = 0.2; m.ns = 0.15;
-      m.mix = [mixc([0.17, 0.165, 0.16], col, 0.12), col, col]; /* odhalený podklad u Oro Antico: tmavý antracit podle vzorků výrobce; přesný odstín podkladu (Ultrasaten Opaco B 715) není ověřený */
-    } else if (t === 'veldecor') { m.A = [sel.o.velefekt || 0, 0, 0, 0]; m.hr = 0.1; m.ns = 0.05; }
-    else if (t === 'magictouch') {
+    } else if (t === 'magictouch') {
       const s = { gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0;
       m.A = [0, 0, s, 0]; m.hr = 0.8; m.ns = 0.5;
       if (s === 1) metal(mixc(lc, lin([0.97, 0.82, 0.48]), 0.5)); else if (s === 3) metal(mixc(lc, [0.82, 0.82, 0.8], 0.45));
-    } else if (t === 'arteviva') { m.A = [0, sel.o.avlak || 0, 0, 0]; m.hr = 0.2; m.ns = 0.05; m.coatR = [0.1, 0.32, 0.5][m.A[1]]; }
+    }
     m.key = JSON.stringify([t, m.A, m.B, sel.color, sel.color2, m.A[1] && t === 'marmorino' ? sel.mixCol : 0]);
     return m;
   }

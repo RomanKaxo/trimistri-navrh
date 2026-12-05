@@ -278,22 +278,10 @@ void surf(vec2 p,out S s){
  s.c=c;s.r=r;s.h=h;s.cav=cav;}`;
 
   /* Ottocento (Oikos), Antico Velluto: sametový povrch s měkkými mraky a jemným zrnem, perleťový lesk se mění s úhlem.
-     uA.x 0 = tahy všemi směry, 1 = svisle (Antico Velluto Verticale), 2 = efekt Seta (krátké drobné tahy štětcem). */
+     uA.x 0 = tahy všemi směry, 1 = svisle (Antico Velluto Verticale). */
   T.seta = `
 void surf(vec2 p,out S s){
  s=S0;vec3 b=lin(uCol);float vr=step(.5,uA.x);
- if(uA.x>1.5){ /* efekt Seta */
-  float ed,e2;vec2 d1,d2,l1,l2;vec4 x1,x2;
-  vec2 wp=p+vec2(fbmA(p+3.,3.),fbmA(p+14.,3.))*.06;
-  float t1=strokes(wp,.05,vec2(.038,.016),0.,3.14,5.+uSeed,.4,.2,ed,d1,l1,x1),t2=strokes(wp+4.1,.038,vec2(.028,.012),0.,3.14,31.,.4,.2,e2,d2,l2,x2);
-  float k2=(1.-smoothstep(.45,1.,e2))*.65;
-  vec2 dir=normalize(mix(d1,d2,k2)+vec2(1e-4,0.));float tone=mix(t1,t2,k2);vec4 ex=mix(x1,x2,k2);
-  float fib=ex.z*vis(.003),cl=fbmA(p+uSeed,1.3),md=fbmA(wp+9.,4.2),gm=micro(p,4.);
-  float gls=clamp(.5+tone*.3+md*.5+cl*.4,0.,1.);
-  s.c=b*(1.+tone*.04+cl*.10+md*.05+fib*.03)*(1.+gm*.035);
-  s.r=mix(.58,.45,gls)+fib*.05;s.m=.62;s.an=dir*.2;
-  s.tl=(vec2(-dir.y,dir.x)*ex.x*.03+dir*ex.y*.02)*.3;
-  s.h=fib*.008+gm*.006;return;}
  vec2 pp=mix(p,vec2(p.x*1.7,p.y*.38),vr);
  vec2 w=pp+(vec2(fbm(pp*3.1+3.),fbm(pp*3.1+19.))-.5)*.22;
  float gm=micro(p,4.),gr=nz(p,310.)*.6+nz(p,150.)*.4;
@@ -343,89 +331,6 @@ void surf(vec2 p,out S s){
  s.c=c*(1.+gm*.10+fs*.06);s.m=mk*.8;s.r=clamp(.5-mk*.08+fs*.16,.3,.8);s.an=dir*.4;
  s.h=fs*.03+gm*.04+st*.01-den*.015;
  s.tl=vec2(-dir.y,dir.x)*(st*.05+fs*.07);}`;
-
-  /* Limewash: úplný mat, měkké šmouhy a mraky vápna, tahy štětce skoro neviditelné. */
-  T.limewash = `
-void surf(vec2 p,out S s){
- s=S0;vec3 b=lin(uCol);
- vec2 wp=p+(vec2(fbm(p*1.9),fbm(p*1.9+23.))-.5)*.55;
- float cl=fbm(wp*1.05+uSeed)-.5,a=fbm(rot(.75)*wp*vec2(1.3,4.2)+3.)-.5,c=fbm(rot(-.65)*wp*vec2(1.5,5.)+17.)-.5,md=fbm(wp*5.5)-.5;
- float w=cl*1.25+mix(a,c,smoothstep(.35,.65,fbm(p*1.4+9.)))*.95+md*.28;
- vec3 col=mix(b*vec3(.76,.745,.715),min(b*vec3(1.19,1.175,1.14)+.03,vec3(1.)),smoothstep(-.52,.52,w));
- float gm=micro(p,1.);
- col*=1.+gm*.05+nz(rot(.75)*p*vec2(.2,1.),70.)*.04;
- float milk=smoothstep(.05,.5,w)*.10;col=mix(col,vec3(lum(col))*1.04+.02,milk);
- s.c=col;s.r=.95;s.h=w*.035+gm*.012;}`;
-
-  /* Impérium (Oikos). uA.x efekt (0 Oro Antico, 1 Delabré). uM0 = barva odhaleného podkladu u Oro Antico. */
-  T.imperium = `
-void surf(vec2 p,out S s){
- s=S0;vec3 b=lin(uCol);float ef=uA.x,gm=micro(p,7.);
- if(ef<.5){ /* Oro Antico: svislé tahy hladítkem v pásech 30–40 cm; kde se hladítko vrací, materiál se stáhne a suchými svislými čárkami prosvítá podklad */
-  float xi=p.x/.35+fbmA(p*vec2(.3,1.),1.)*.3;float bi=floor(xi),bf=fract(xi),bj=floor(xi+.5);
-  float bt=hash(vec2(bi,3.)+uSeed)-.5;
-  vec2 q=vec2(p.x+fbmA(p*vec2(1.,.35),2.5)*.025,p.y);
-  /* hranice pásů (návrat hladítka): shluky svislých suchých čárek, různě dlouhé a přerušované */
-  float eb=1.-smoothstep(0.,.42,min(bf,1.-bf));
-  float bandN=fbm(vec2(q.x*2.4,q.y*.55)+bj*3.1+uSeed*5.)-.484;
-  float fine=fbmA(vec2(q.x,q.y*.05)+bj*1.7,30.);
-  float dens=smoothstep(.38,.78,eb*.42+bandN*1.9+fine*.8+.27);
-  /* nejvýš 72 % plochy závoje odhalí podklad; práh th je nastaven tak, aby podíl čárek odpovídal pokrytí.
-     V místnosti (čárky pod rozlišením) je to poloprůhledný závoj se zrnem. */
-  float cover=dens*.72,th=.63-cover*.41;
-  /* suché čárky: dlouhé svislé 2–4 mm, kratší přerušované 6 mm × 7 cm a vodorovné chvění hladítka 2,6 mm;
-     v místnosti nejsou hustší než 2,4 texelu mapy (jinak by se šum vzorkoval náhodně) */
-  float hl=noise(vec2(q.x*min(250.,.42/uFp),q.y*2.2))*.45+noise(vec2(q.x*min(170.,.42/uFp),q.y*14.)+7.)*.3
-   +mix(.5,noise(vec2(q.x*40.,q.y*380.)+3.),vis(.0026))*.25;
-  float rev=mix(cover*(.7+.6*grit(p,5.)),smoothstep(th,th+.16,hl),vis(.004))*smoothstep(.02,.2,dens);
-  float st=nz(vec2(q.x,q.y*.042+bi*.2),38.),st2=nz(vec2(q.x,q.y*.03),160.);
-  vec3 c=b*(1.+bt*.10+st*.2+st2*.08);
-  s.m=.85*(1.-rev);s.c=mix(c,lin(uM0),rev);
-  s.r=clamp(mix(.36+st*.16,.72,rev),.2,.8);s.an=vec2(0.,.5)*(1.-rev);
-  s.h=st*.02-rev*.03+gm*.012;
-  s.tl=vec2(sin(bt*40.)*.03+st*.05,0.);
- }else{ /* Delabré: váleček a pak hladítko bez vracení, plynulé přechody hustoty kovu (nahoře tmavší, dole světlejší) */
-  float ed;vec2 d1,l1;vec4 x1;float t1=strokes(p,.3,vec2(.26,.13),.3,2.4,5.+uSeed,.9,.3,ed,d1,l1,x1);
-  float cl=fbmA(p+uSeed,.9),md=fbmA(p+9.,3.5);
-  float dens=clamp(.6+t1*.22+cl*.9+md*.3+(1.35-p.y)*.13,0.,1.);
-  s.c=b*(1.+(dens-.6)*.5);s.m=.85;s.r=.5-dens*.14;s.an=d1*.25;
-  s.h=t1*.01+gm*.012;s.tl=vec2(-d1.y,d1.x)*x1.x*.025;
- }
- s.c*=1.+gm*.06;}`;
-
-  /* Veldecor (Oikos). uA.x efekt (0 Nuvolato, 1 Antico). */
-  T.veldecor = `
-void surf(vec2 p,out S s){
- s=S0;vec3 b=lin(uCol);float ef=uA.x,w,gm=micro(p,2.);
- vec2 wp=p+vec2(fbmA(p+3.,4.),fbmA(p+21.,4.))*.12;
- if(ef<.5){ /* Nuvolato: mokrý nátěr zpracovaný houbou nebo rukavicí: mráčky 5–30 cm, uvnitř houbová kresba 2–10 mm */
-  float cl=fbmA(wp+uSeed,2.4),md=fbmA(wp+9.,5.6),fn=fbmA(wp+3.,13.);
-  vec3 vo=voro(wp*170.);float sp=(vo.x-.45)*vis(.006)*.5+nz(wp,330.)*.3;
-  w=cl*.9+md*1.+fn*.45+sp*.5;
- }else{ /* Antico: málo materiálu, štětec s krátkým vlasem, krátké tahy přes sebe */
-  float e1,e2;vec2 d1,d2,l1,l2;vec4 x1,x2;
-  float t1=strokes(wp,.11,vec2(.09,.035),.6,1.2,5.+uSeed,.9,.4,e1,d1,l1,x1),t2=strokes(wp+.05,.11,vec2(.09,.035),-.6,1.2,41.,.9,.4,e2,d2,l2,x2);
-  float k2=1.-smoothstep(.5,1.,e2);float tone=mix(t1,t2,k2);
-  float br=mix(x1.z,x2.z,k2),cl=fbmA(wp+uSeed,1.2);
-  w=cl*.8+tone*.7+br*.5+mix(e1,e2,k2)*.2-.1;
- }
- vec3 c=mix(tint(b,-.125)*vec3(1.,.985,.96),min(tint(b,.10)+.015,vec3(1.)),smoothstep(-.42,.42,w));
- s.c=c*(1.+gm*.05);s.r=.9;s.h=w*.01+gm*.01;}`;
-
-  /* Resina Arteviva: pryskyřičná stěrka, téměř jednolitá, slabé oblouky po nerezovém hladítku. uA.y lak (0 lesk, 1 pololesk, 2 mat). */
-  T.arteviva = `
-void surf(vec2 p,out S s){
- s=S0;vec3 b=lin(uCol);float lk=uA.y;
- vec2 wp=p+vec2(fbmA(p+3.,1.6),fbmA(p+31.,1.6))*.25;
- float ed,e2;vec2 d1,d2,l1,l2;vec4 x1,x2;
- float t1=strokes(wp,.55,vec2(.5,.2),0.,3.14,5.+uSeed,.6,.35,ed,d1,l1,x1);
- float t2=strokes(wp+7.,.3,vec2(.26,.11),0.,3.14,19.,.6,.35,e2,d2,l2,x2);
- float cl=fbmA(wp+uSeed,1.15),md=fbmA(wp+5.,3.6),gm=micro(p,6.);
- float dk=smoothstep(.1,.3,t2+md*.4);
- s.c=b*(1.+cl*.15+md*.07+t1*.08+t2*.04-dk*.04)*(1.+gm*.03);
- s.h=t1*.03+t2*.015+gm*.006;
- if(lk<.5){s.r=.4;s.co=1.;}else if(lk<1.5){s.r=.5;s.co=.8;}else{s.r=.78-t1*.06;}
-}`;
 
   /* MagicTouch (ZERO). uA.z řada (0 metal, 1 Gold, 2 Matt, 3 Pearl). Terče hladítka 6–15 cm ve třech vrstvách přes sebe (15 × 10, 12 × 8 a 8 × 6 cm):
      každý terč je tenká vrstva hmoty s ostřejším okrajem, na okraji je hmota setřená (světlejší, lesklejší). */
