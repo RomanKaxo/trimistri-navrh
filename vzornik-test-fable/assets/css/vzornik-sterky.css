@@ -214,3 +214,6 @@
   .tm-vzornik .tm-vz-main,.tm-vzornik .tm-vz-controls{gap:14px}
   .tm-vzornik .tm-detail-section-heading p:not(.tm-eyebrow){display:none}
 }
+
+/* počítač: realizace jsou pod mřížkou, aby je lepivý render nepřekrýval */
+@media (min-width:992px){.tm-vzornik .tm-vz-grid{grid-template-areas:'stage controls';grid-template-rows:auto}.tm-vzornik .tm-vz-stage{align-self:start}.tm-vz-real{margin-top:36px}.tm-vz-real ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
