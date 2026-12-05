@@ -758,8 +758,8 @@ void main(){
       m.A = [sel.prov, sel.mix ? 1 : 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'travertino') {
-      m.legacy = m.trav = true; m.dir = { vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2; m.fin = sel.fin; m.met = sel.met;
-      m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
+      m.legacy = m.trav = true; m.dir = { vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, jemne: 4 }[sel.variant] ?? 2; m.fin = sel.fin; m.met = sel.met;
+      m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3, jemne: 4 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'seta') {
       m.A = [sel.o.setaefekt || 0, 0, 0, 0]; m.hr = 0.06; m.ns = 0.1; m.span = 0.55;
