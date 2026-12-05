@@ -1013,7 +1013,7 @@ void main(){
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => stage.addEventListener(n, () => { drag = null; stage.classList.remove('is-dragging'); }));
   /* Na úzké obrazovce stojí náhled mezi výběrem stěrky a odstíny a nelepí se, takže nic nezakrývá. */
   const main = root.querySelector('.tm-vz-main'), shadeSet = form.querySelector('.tm-vz-g-shade'), narrow = window.matchMedia('(max-width:991px)');
-  const place = () => { if (narrow.matches) form.insertBefore(stage, shadeSet); else main.append(stage); };
+  const place = () => { if (narrow.matches) main.prepend(stage); else main.append(stage); }; /* náhled místnosti je vždy první, výběr pod ním */
   place();
   narrow.addEventListener('change', () => { place(); if (room && current) { size(); redraw(); } });
   /* předem načíst místnost při najetí nebo fokusu, přepnutí je pak okamžité */
@@ -1048,4 +1048,29 @@ void main(){
     const name = document.getElementById('name');
     setTimeout(() => (name && !name.value ? name : msg).focus({ preventScroll: true }), reduce.matches ? 0 : 450);
   });
+})();
+
+/* Telefon: místnost, stěrka a odstín jako rozbalovací nabídky (Roman 6. 12.) */
+(() => {
+  const form = document.querySelector('[data-vzornik-form]'); if (!form) return;
+  const sets = ['room', 'tech', 'shade'].map(k => form.querySelector('.tm-vz-g-' + k)).filter(Boolean);
+  const dds = sets.map(fs => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tm-vz-dd'; b.setAttribute('aria-expanded', 'false');
+    fs.querySelector('legend').after(b); fs.classList.add('has-dd');
+    b.addEventListener('click', () => { const open = !fs.classList.contains('is-open'); sets.forEach(x => toggle(x, x === fs && open)); });
+    fs.addEventListener('click', e => { if (e.target.matches('input[type="radio"]')) { toggle(fs, false); sync(); } });
+    fs.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(fs, false); b.focus(); } });
+    return b;
+  });
+  function toggle(fs, open) { fs.classList.toggle('is-open', open); fs.querySelector('.tm-vz-dd').setAttribute('aria-expanded', String(open)); }
+  function sync() {
+    sets.forEach((fs, i) => {
+      const c = fs.querySelector('input[type="radio"]:checked'); if (!c) return;
+      const label = c.closest('label'), b = dds[i]; b.textContent = '';
+      if (c.dataset.color && c.name === 'odstin') { const s = document.createElement('i'); s.style.background = c.dataset.color; b.append(s, 'vzorek ' + c.dataset.name); }
+      else b.append((label.querySelector('b') || label.querySelector('span') || label).textContent.trim());
+    });
+  }
+  form.addEventListener('change', () => setTimeout(sync, 0));
+  sync(); setTimeout(sync, 600);
 })();
