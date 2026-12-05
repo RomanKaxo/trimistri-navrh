@@ -396,17 +396,32 @@ void main(){
     const tri = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
     const px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
 
-    const srcOf = m => (m.legacy ? ['beton', FRAG_BETON] : ['mat-' + m.id, MAT.HEAD + MAT.T[m.id]]);
-    const isReady = m => !!(m && (m.legacy ? ready.beton && fotoOk : ready['mat-' + m.id] && ready.light) && (mode || ready.blit));
+    const srcOf = m => (m.trav ? ['trav', window.TM_TRAVERTIN] : m.legacy ? ['beton', FRAG_BETON] : ['mat-' + m.id, MAT.HEAD + MAT.T[m.id]]);
+    const tTrav = tex(8);
+    let travOk = false;
+    const isReady = m => !!(m && (m.trav ? ready.trav && travOk : m.legacy ? ready.beton && fotoOk : ready['mat-' + m.id] && ready.light) && (mode || ready.blit));
     function prepare(m) {
       const jobs = [need(...srcOf(m))];
-      if (m.legacy) jobs.push(loadBeton().then(img => { if (!fotoOk) { upload(2, img); fotoOk = true; } }));
+      if (m.trav) jobs.push(loadImg(IMG + 'travertino-foto.webp').then(img => { upload(8, img); travOk = true; }));
+      else if (m.legacy) jobs.push(loadBeton().then(img => { if (!fotoOk) { upload(2, img); fotoOk = true; } }));
       else jobs.push(need('light', dbgSrc(mode ? LIGHT_DET : LIGHT_ROOM)));
       if (!mode) jobs.push(need('blit', BLIT));
       return Promise.all(jobs);
     }
 
     function legacy(m, env, L) {
+      if (m.trav) {
+        const T = ready.trav; gl.useProgram(T.pr);
+        gl.uniform2f(T.U('uRes'), cv.width, cv.height); gl.uniform1f(T.U('uMode'), mode); gl.uniform1f(T.U('uFine'), mode ? 1 : 0.15);
+        gl.uniform1i(T.U('uPlate'), 0); gl.uniform1i(T.U('uMask'), 1); gl.uniform1i(T.U('uSample'), 8);
+        for (let i = 0; i < 5; i++) gl.uniform1i(T.U('uPh' + i), 8);
+        gl.uniformMatrix3fv(T.U('uH'), false, (env && env.H) || [1, 0, 0, 0, 1, 0, 0, 0, 1]);
+        gl.uniform2fv(T.U('uWall'), (env && env.wall) || [5, 2.7]);
+        gl.uniform1f(T.U('uTech'), 3); gl.uniform1f(T.U('uTechP'), 3); gl.uniform1f(T.U('uReveal'), 1); gl.uniform1f(T.U('uSeed'), 0.37);
+        gl.uniform3fv(T.U('uCol'), m.col); gl.uniform3fv(T.U('uColP'), m.col); gl.uniform1f(T.U('uDir'), m.dir);
+        gl.uniform1f(T.U('uTime'), 0); gl.uniform1f(T.U('uProv'), 0); gl.uniform3fv(T.U('uFin'), m.fin); gl.uniform3fv(T.U('uMet'), m.met);
+        tri(); return;
+      }
       const P = ready.beton; gl.useProgram(P.pr);
       gl.uniform2f(P.U('uRes'), cv.width, cv.height); gl.uniform1f(P.U('uMode'), mode); gl.uniform1f(P.U('uFine'), mode ? 1 : 0.15);
       gl.uniform1i(P.U('uPlate'), 0); gl.uniform1i(P.U('uMask'), 1); gl.uniform1i(P.U('uPh0'), 2);
@@ -740,6 +755,7 @@ void main(){
       m.A = [sel.prov, sel.mix ? 1 : 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'travertino') {
+      m.legacy = m.trav = true; m.dir = { vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2; m.fin = sel.fin; m.met = sel.met;
       m.A = [{ vodorovne: 0, svisle: 1, klasicke: 2, hladke: 3 }[sel.variant] ?? 2, 0, 0, 0]; m.B = [sel.fin[0], sel.fin[1], sel.fin[2], 0]; m.hr = 6.5; m.ns = 1.2; m.coatR = 0.2;
       if (sel.fin[0]) metal(lin(sel.met));
     } else if (t === 'seta') {
@@ -755,7 +771,7 @@ void main(){
       m.A = [0, 0, s, 0]; m.hr = 0.8; m.ns = 0.5;
       if (s === 1) metal(mixc(lc, lin([0.97, 0.82, 0.48]), 0.5)); else if (s === 3) metal(mixc(lc, [0.82, 0.82, 0.8], 0.45));
     }
-    m.key = JSON.stringify([t, m.A, m.B, sel.color, sel.color2, m.A[1] && t === 'marmorino' ? sel.mixCol : 0]);
+    m.key = JSON.stringify([t, m.A, m.B, m.dir, m.fin, m.met, sel.color, sel.color2, m.A[1] && t === 'marmorino' ? sel.mixCol : 0]);
     return m;
   }
 
