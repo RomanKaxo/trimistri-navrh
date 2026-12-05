@@ -464,11 +464,12 @@ void main(){
         lastMat = m; target(null); gl.viewport(0, 0, cv.width, cv.height);
         if (m.legacy) { legacy(m, null, [L[0], L[1], 0.75]); if (perfSync) sync(); return; }
         const span = m.span || 0.34;
-        bake(m, [1.7, 0.9], [span * cv.width / cv.height, span], 512, 512);
+        const N = m.texN || 512;
+        bake(m, [1.7, 0.9], [span * cv.width / cv.height, span], N, N);
         const P = ready.light; gl.useProgram(P.pr); gl.viewport(0, 0, cv.width, cv.height);
         matUniforms(P, m);
-        gl.uniform2f(P.U('uSpan'), span * cv.width / cv.height, span); gl.uniform1f(P.U('uStep'), span / 512);
-        gl.uniform1f(P.U('uRefl'), 0.45); /* detail: odraz bodového světla držet pod přepalem */
+        gl.uniform2f(P.U('uSpan'), span * cv.width / cv.height, span); gl.uniform1f(P.U('uStep'), span / N);
+        gl.uniform1f(P.U('uRefl'), m.texN ? 0.07 : 0.45); /* detail: odraz bodového světla držet pod přepalem */
         /* čím dál je kurzor od středu, tím je světlo bočnější (u kraje asi 13° nad plochou): reliéf pak vrhá delší stíny */
         const lz = 0.55 * (1 - 0.5 * Math.min(1, (L[0] * L[0] + L[1] * L[1]) / 1.37)), n = Math.hypot(L[0], L[1], lz);
         gl.uniform3f(P.U('uLdir'), L[0] / n, L[1] / n, lz / n); gl.uniform3f(P.U('uEnvG'), -0.2, 0.25, 0);
@@ -548,7 +549,7 @@ void main(){
   function describe(sel) {
     const own = sel.mix ? (sel.mix === 'vlastni' ? 'vlastní barvy ' + sel.mixCol.join(', ') : 'kombinace ' + sel.variantName) : '';
     const prov = [sel.tech === 'travertino' ? sel.variantName : '', ...sel.extra, sel.provName, sel.finName ? 'povrchová úprava: ' + sel.finName.toLowerCase().replace(/^metalická úprava/, 'metalická') : ''].filter(Boolean).join(', ');
-    const shade = own ? own + ' (mimo vzorník výrobce)' : 'vzorek ' + sel.shadeName;
+    const shade = own ? own + ' (mimo vzorník)' : 'vzorek ' + sel.shadeName;
     return {
       short: own || 'vzorek ' + sel.shadeName, prov,
       subject: `Poptávka stěrky: ${sel.techName}, ${own || 'vzorek ' + sel.shadeName}`,
@@ -663,8 +664,8 @@ void main(){
     }));
   }
 
-  /* Odstíny má každá technika z vlastního vzorníku výrobce. Do kuchyně a koupelny se nabízejí jen techniky,
-     u kterých vhodnost uvádí výrobce nebo web firmy (data-rooms); provedení jen tam, kde ho technika má. */
+  /* Odstíny má každá technika z vlastní palety. Do kuchyně a koupelny se nabízejí jen techniky,
+     u kterých vhodnost uvádí web firmy (data-rooms); provedení jen tam, kde ho technika má. */
   const EXTRA = { stuk: ['stukefekt', 'stukpovrch'], seta: ['setaefekt'] };
   const WET = { kuchyn: 'kuchyň', koupelna: 'koupelnu' };
   const variantBox = root.querySelector('[data-vzornik-variant]');
@@ -683,7 +684,7 @@ void main(){
     const tech = picked('technika'), tk = tech.value;
     const rn = $('[data-vz-roomnote]');
     rn.hidden = !WET[rm];
-    const rt = WET[rm] ? `Pro ${WET[rm]} ukazujeme jen stěrky, u kterých ji uvádí výrobce nebo náš web.${fits(want) ? '' : ` ${want.dataset.name} mezi nimi není, teď je vybraná ${tech.dataset.name}.`}` : '';
+    const rt = WET[rm] ? `Pro ${WET[rm]} ukazujeme jen vhodné stěrky.${fits(want) ? '' : ` ${want.dataset.name} mezi nimi není, teď je vybraná ${tech.dataset.name}.`}` : '';
     if (rn.textContent !== rt) rn.textContent = rt;
     const wet = $('[data-vz-wet]');
     wet.hidden = !(WET[rm] && tech.dataset.wet); wet.textContent = wet.hidden ? '' : tech.dataset.wet;
@@ -740,7 +741,7 @@ void main(){
     };
   };
 
-  /* volba -> popis materiálu pro pečení a světlo. Barvy kovu u Encanta, perleti a kovové úpravy jsou odhad modelu, ne údaj výrobce. */
+  /* volba -> popis materiálu pro pečení a světlo. Barvy kovu u Encanta, perleti a kovové úpravy jsou odhad modelu, ne ověřený údaj. */
   const GOLD = lin([0.86, 0.68, 0.43]), SILVER = lin([0.86, 0.87, 0.91]);
   function matState(sel) {
     const t = sel.tech, col = hex(sel.color), lc = lin(col);
@@ -853,6 +854,27 @@ void main(){
     if (det && mat) { det.relight(Lc); perf.frames++; perf.frameMs += performance.now() - t0; }
   };
   const aim = (x, y) => { if (reduce.matches || !det) return; Lt = [x, y]; if (!lraf) lraf = requestAnimationFrame(lightStep); };
+
+  /* Textura pro vlastní program (architekti, designéři): plocha stěrky bez místnosti, jen s kódem vzorku v názvu souboru. */
+  let texGL = null, texCv = null, texBusy = false;
+  async function downloadTexture(btn) {
+    if (texBusy) return;
+    const label = btn.textContent, sel = read();
+    texBusy = true; btn.textContent = 'Připravuji texturu…';
+    try {
+      if (!texGL) { texCv = document.createElement('canvas'); texCv.width = texCv.height = 2048; texGL = makeGL(texCv, 1); }
+      if (!texGL || !MAT) throw new Error('bez WebGL');
+      const b = matState(sel), m = Object.assign({}, b, { span: Math.max(b.span || 0, 1), texN: 1024, key: b.key + '|tex' });
+      await texGL.prepare(m); texGL.draw(m, [-1.15, 0.75]); /* světlo mimo výřez, textura bez skvrny odlesku */
+      const blob = await new Promise(r => texCv.toBlob(r, 'image/jpeg', 0.92));
+      if (!blob) throw new Error('obrázek');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `textura-trimistri-${slug(sel.techName)}-${slug(sel.mix ? 'vlastni-barvy' : sel.shadeName)}.jpg`;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+      btn.textContent = label;
+    } catch (e) { console.error('vzornik textura:', e.message || e); btn.textContent = 'Texturu se nepovedlo připravit'; }
+    texBusy = false;
+  }
+  document.querySelectorAll('[data-vz-tex]').forEach(b => b.addEventListener('click', () => downloadTexture(b)));
 
   function animate() {
     cancelAnimationFrame(raf);

@@ -112,7 +112,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   vec2 wp=p+(vec2(noise(p*3.),noise(p*3.+31.))-.5)*.09;vec2 a=rot(.78)*wp,bq=rot(-.78)*wp;
   float br=mix(noise(a*vec2(7.,90.))-.5,noise(bq*vec2(7.,90.)+9.)-.5,smoothstep(.35,.65,noise(p*3.5+2.)));
   col*=1.+br*.13;h=v*.07+br*.05;gl=0.;
- }else{ /* Encanto (Oikos): barva z kartáče, mraky světlejších a tmavších míst, perleťový kovový závoj (zlatý nebo stříbrný) v měkkých tazích hladítka */
+ }else{ /* Encanto: barva z kartáče, mraky světlejších a tmavších míst, perleťový kovový závoj (zlatý nebo stříbrný) v měkkých tazích hladítka */
   float c=fbm(p*1.1+uSeed),st=strokes(p,4.6,3.),st2=strokes(p+6.,10.,2.6),m=fbm(p*4.+c*2.);
   float au=smoothstep(.25,.95,c*.45+st*.5+st2*.45+(m-.5)*.4);
   vec3 sh=uDir>.5?pow(vec3(.86,.87,.92),vec3(2.2)):pow(vec3(.90,.76,.52),vec3(2.2));
@@ -177,7 +177,7 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   mc=mix(mc,pow(c2,vec3(2.2))*(1.+(fbm(p*30.)-.5)*.7),max(vein,thin*.7));
   col=mc*(1.+v*.3);gl=max(gl,vein*.55);
  }
- if(t>.5&&t<1.5){ /* benátský štuk jako Oikos Raffaello: leštěné vápno, měkké průsvitné vrstvy po hladítku, mramorová hloubka, lesk */
+ if(t>.5&&t<1.5){ /* benátský štuk : leštěné vápno, měkké průsvitné vrstvy po hladítku, mramorová hloubka, lesk */
   vec2 wp=p+(vec2(fbm(p*2.3),fbm(p*2.3+11.))-.5)*.28;float acc=0.;
   for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.5+fi*1.25)*wp*vec2(2.6+fi*.9,4.2+fi*1.3)+fi*5.7+uSeed;
    q+=(vec2(noise(q*.9),noise(q*.9+4.))-.5)*.8;vec2 c=floor(q),f=fract(q);
@@ -207,13 +207,13 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   col=mix(dk,mdc,smoothstep(-.45,.0,w));col=mix(col,mix(min(b*1.45+.04,vec3(1.)),met,.72),au*.92);
   col*=1.+(noise(rot(.8)*wp*vec2(30.,190.))-.5)*.12*uFine+(noise(p*400.)-.5)*.09*uFine+sp*.1;
   h=(d1*.5+mid)*.045;gl=clamp(.2+au*.62,0.,1.);}
- if(t>8.5&&t<9.5){ /* Veldecor (Oikos): polotransparentní lazura, jemné mráčky po houbě nebo rukavici, matný povrch */
+ if(t>8.5&&t<9.5){ /* Veldecor: polotransparentní lazura, jemné mráčky po houbě nebo rukavici, matný povrch */
   vec2 wp=p+(vec2(fbm(p*4.),fbm(p*4.+21.))-.5)*.3;
   float cl=fbm(wp*1.4+uSeed)-.5,md=fbm(wp*5.2+9.)-.5,fn=fbm(wp*13.+3.)-.5,sw=fbm(rot(.7)*wp*vec2(3.,7.)+31.)-.5;
   float w=cl*.7+md*1.05+sw*.55+fn*.45;
   col=mix(b*vec3(.84,.80,.74),min(b*vec3(1.14,1.14,1.13)+.035,vec3(1.)),smoothstep(-.4,.42,w));
   col*=1.+(noise(p*300.)-.5)*.06*uFine;h=fn*.02;gl=.04;}
- if(t>9.5&&t<10.5){ /* MagicTouch (ZERO): nepravidelné terče hladítkem 5–15 cm, světlejší setřené okraje, sametový kov / perleť / zlato / mat */
+ if(t>9.5&&t<10.5){ /* MagicTouch: nepravidelné terče hladítkem 5–15 cm, světlejší setřené okraje, sametový kov / perleť / zlato / mat */
   float ty=uDir,tone=0.,rim=0.;
   vec2 wp=p+(vec2(noise(p*9.),noise(p*9.+7.))-.5)*.035;
   for(int k=0;k<3;k++){float fk=float(k),sc=9.5+fk*2.3;vec2 g=floor(wp*sc+fk*13.1);
@@ -234,8 +234,8 @@ vec3 surf(vec2 p,float t,vec3 b,out float gl,out float h){
   float cl=fbm(wp*1.15+uSeed)-.5,md=fbm(wp*3.6+5.)-.5,st=strokes(wp,2.4,2.2)-.5,st2=strokes(wp+7.,4.8,2.8)-.5,gr=noise(p*330.)-.5;
   float dk=smoothstep(.1,.3,st2+md*.4);
   col=b*(1.+cl*.17+md*.09+st*.15-dk*.07+gr*.05*uFine);h=st*.025+gr*.008;gl=.2+.15*smoothstep(-.2,.25,st);}
- /* úpravy podle fotek vzorků od výrobců (4. 12.) */
- if(t>.5&&t<1.5){ /* Raffaello: klidná leštěná plocha, hranaté překryté plošky po hladítku, téměř bez reliéfu */
+ /* úpravy podle fotek vzorků ze vzorků (4. 12.) */
+ if(t>.5&&t<1.5){ /* štuk: klidná leštěná plocha, hranaté překryté plošky po hladítku, téměř bez reliéfu */
   vec2 wp=p+(vec2(fbm(p*3.),fbm(p*3.+11.))-.5)*.16;float acc=0.;
   for(int i=0;i<3;i++){float fi=float(i);vec2 q=rot(.45+fi*1.1)*wp*vec2(3.1+fi*1.1,4.6+fi*1.4)+fi*5.7+uSeed;
    q+=(vec2(noise(q*.8),noise(q*.8+4.))-.5)*.7;vec2 c=floor(q),f=fract(q);
