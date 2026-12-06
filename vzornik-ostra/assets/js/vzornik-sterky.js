@@ -998,7 +998,7 @@ void main(){
     if (!MAT) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
     room = makeGL(canvas, 0);
     if (!room) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
-    if (detail) det = makeGL(detail, 1);
+    if (detail && !lite) det = makeGL(detail, 1); else if (detail) detail.hidden = true; /* na slabším počítači bez druhého 3D detailu, vzorník je rychlejší */
     if (!det && detail) detail.hidden = true;
     size();
     apply(true).catch(fail);
