@@ -991,7 +991,7 @@ void main(){
     if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
     if (instant || !hasPrev) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
   }
-  const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); buildCard(); };
+  const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); noGL(); stage.classList.remove('is-loading'); buildCard(); };
 
   /* ?diag=1: na obrazovce se ukáže grafika a chyby, aby šlo poslat screenshot */
   if (/[?&]diag=1/.test(location.search)) {
@@ -1002,11 +1002,18 @@ void main(){
     const ce = console.error; console.error = (...a) => { log('CON ' + a.join(' ').slice(0, 300)); ce.apply(console, a); };
     setInterval(() => log('lite=' + lite + ' perf ' + JSON.stringify({ first: perf.first, bake: perf.bake, light: perf.light, c: perf.compile })), 6000);
   }
+  /* když 3D nejde (WebGL vypnuté nebo nepodporované), řekneme proč a jak to zapnout, místo tichého nic */
+  function noGL() {
+    if (stage.querySelector('.tm-vz-nogl')) return;
+    const d = document.createElement('div'); d.className = 'tm-vz-nogl'; d.setAttribute('role', 'status');
+    d.innerHTML = '<b>3D náhled se v tomto prohlížeči nespustil.</b> Nejspíš je vypnuté WebGL nebo hardwarová akcelerace. V Edge a Chromu: Nastavení → Systém → „Použít hardwarovou akceleraci“, restart prohlížeče. Nebo nám zavolejte, poradíme: <a href="tel:+420774927182">+420 774 927 182</a>.';
+    stage.append(d);
+  }
   function init() {
     perf.init = performance.now();
     if (!MAT) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
     room = makeGL(canvas, 0);
-    if (!room) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
+    if (!room) { root.classList.add('vzornik--static'); noGL(); updateText(read()); buildCard(); return; }
     if (detail && !lite) det = makeGL(detail, 1); else if (detail) detail.hidden = true; /* na slabším počítači bez druhého 3D detailu, vzorník je rychlejší */
     if (!det && detail) detail.hidden = true;
     size();
