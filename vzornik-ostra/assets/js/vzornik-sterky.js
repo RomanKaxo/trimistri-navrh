@@ -831,8 +831,12 @@ void main(){
     fillSend(sel);
   }
 
+  /* lehčí režim pro slabší grafiku (integrovaná karta, málo jader nebo paměti, pomalé první vykreslení): menší plátno, kratší přechod */
+  let lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const goLite = () => { if (lite) return; lite = true; if (room && current) { size(); redraw(); } };
   function size() {
-    const w = Math.round(Math.min(stage.classList.contains('is-zoom') ? 2048 : 1280, (stage.classList.contains('is-zoom') ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+    const z = stage.classList.contains('is-zoom');
+    const w = Math.round(Math.min(z ? (lite ? 1400 : 2048) : (lite ? 880 : 1280), (z ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, lite ? 1 : 2)));
     const h = Math.round(w * 900 / 1280);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     sizeDetail();
@@ -842,7 +846,7 @@ void main(){
     if (!detail) return;
     const d = detail.getBoundingClientRect();
     const tk = (picked('technika') || {}).value;
-    const dw = tk === 'beton' ? Math.round(Math.min(360, Math.max(d.width || 180, 120) * Math.min(window.devicePixelRatio || 1, 2))) : 384;
+    const dw = lite ? 256 : tk === 'beton' ? Math.round(Math.min(360, Math.max(d.width || 180, 120) * Math.min(window.devicePixelRatio || 1, 2))) : 384;
     if (detail.width !== dw) { detail.width = dw; detail.height = dw; }
   }
 
@@ -947,7 +951,7 @@ void main(){
 
   function animate() {
     cancelAnimationFrame(raf);
-    const t0 = performance.now(), dur = 1150;
+    const t0 = performance.now(), dur = lite ? 500 : 1150;
     const step = now => {
       const k = Math.min(1, (now - t0) / dur);
       reveal = k < 1 ? k * k * (3 - 2 * k) : 1;
@@ -984,7 +988,7 @@ void main(){
     const instant = first || (roomChanged && prev) || reduce.matches;
     const hasPrev = room.draw(mat, env, !instant);
     detReady = det ? det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
-    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
+    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); if (perf.first > 3500 || perf.bake > 1200) goLite(); }
     if (instant || !hasPrev) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
   }
   const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); buildCard(); };
