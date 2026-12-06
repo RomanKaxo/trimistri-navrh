@@ -836,7 +836,7 @@ void main(){
   const goLite = () => { if (lite) return; lite = true; if (room && current) { size(); redraw(); } };
   function size() {
     const z = stage.classList.contains('is-zoom');
-    const w = Math.round(Math.min(z ? (lite ? 1400 : 2048) : (lite ? 880 : 1280), (z ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, lite ? 1 : 2)));
+    const w = Math.round(Math.min(z ? (lite ? 1400 : 2048) : (lite ? 720 : 1280), (z ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, lite ? 1 : 2)));
     const h = Math.round(w * 900 / 1280);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     sizeDetail();
@@ -1011,7 +1011,7 @@ void main(){
     const warm = () => {
       const techs = [...form.querySelectorAll('input[name="technika"]')].map(i => i.value); let n = 0;
       const next = () => {
-        if (lost || !room || n >= techs.length) return;
+        if (lost || lite || !room || n >= techs.length) return;
         const s = read(), m = matState(Object.assign({}, s, { tech: techs[n++] }));
         Promise.all([room.prepare(m).catch(() => {}), det ? det.prepare(m).catch(() => {}) : 0]).then(() => setTimeout(idle, 450, next));
       };
