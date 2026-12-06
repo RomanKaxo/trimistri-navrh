@@ -1,0 +1,42 @@
+{
+ "label": "opravena",
+ "mode": "gpu",
+ "base": "http://127.0.0.1:8843",
+ "persisted": [
+  false,
+  true
+ ],
+ "notRestoredReasons": null,
+ "afterBack": {
+  "live": true,
+  "static": false,
+  "tech": "stuk",
+  "ctxLost": [
+   false,
+   false
+  ]
+ },
+ "sameImage": {
+  "room": {
+   "w": 876,
+   "h": 616,
+   "max": 0,
+   "diffPct": 0,
+   "over2Pct": 0,
+   "over8Pct": 0,
+   "mean": 0
+  },
+  "loupe": {
+   "w": 384,
+   "h": 384,
+   "max": 0,
+   "diffPct": 0,
+   "over2Pct": 0,
+   "over8Pct": 0,
+   "mean": 0
+  }
+ },
+ "nextSelectionWorks": true,
+ "errors": []
+}
+bf done

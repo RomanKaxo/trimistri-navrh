@@ -1,0 +1,501 @@
+{
+ "label": "zive",
+ "base": "http://127.0.0.1:8842",
+ "time": "2026-12-06T20:30:54.751Z",
+ "results": [
+  {
+   "id": "b1a",
+   "title": "Start bez souběhu: 1x draw a 1x present při stálých rozměrech",
+   "ok": false,
+   "ms": 2231,
+   "checks": [
+    {
+     "n": "plátno je odkryté (is-live)",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "vybraný beton",
+     "ok": true,
+     "info": "beton"
+    },
+    {
+     "n": "room.draw přesně 1x",
+     "ok": false,
+     "info": {
+      "d": 2,
+      "p": 2,
+      "b": 0
+     }
+    },
+    {
+     "n": "room.present přesně 1x",
+     "ok": false,
+     "info": {
+      "d": 2,
+      "p": 2,
+      "b": 0
+     }
+    },
+    {
+     "n": "rozměry plátna při všech voláních stejné (stálé rozměry)",
+     "ok": true,
+     "info": [
+      "876x616"
+     ]
+    },
+    {
+     "n": "žádný požadovaný soubor nechybí (404)",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b1b",
+   "title": "Štuk vybraný během načítání betonu: plátno odkryté, popis souhlasí, 1x draw a 1x present",
+   "ok": false,
+   "ms": 2607,
+   "checks": [
+    {
+     "n": "aktuální volba je štuk",
+     "ok": true,
+     "info": "stuk"
+    },
+    {
+     "n": "plátno odkryté (is-live)",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": "popis souhlasí s výběrem (Benátský štuk)",
+     "ok": true,
+     "info": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj"
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "není statická náhrada",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "room.draw přesně 1x (stálé rozměry)",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1
+     }
+    },
+    {
+     "n": "room.present přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1
+     }
+    },
+    {
+     "n": "v konzoli žádná chyba, žádný soubor nechybí",
+     "ok": true,
+     "info": [
+      [],
+      []
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1c",
+   "title": "Vlastní barvy Marmorina: zastaralý výsledek starší volby je zahozen",
+   "ok": false,
+   "ms": 6097,
+   "checks": [
+    {
+     "n": "poslední vybraná barva je vykreslená (#112233)",
+     "ok": false,
+     "info": [
+      "#57a8c7",
+      "#d1e8ed",
+      "#a88564"
+     ]
+    },
+    {
+     "n": "místnost je ložnice",
+     "ok": true,
+     "info": "loznice"
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "není statická náhrada",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b1d",
+   "title": "Opožděná chyba starší volby neshodí vzorník do statické náhrady",
+   "ok": false,
+   "ms": 2527,
+   "checks": [
+    {
+     "n": "zůstává krb a živé plátno",
+     "ok": true,
+     "info": "krb"
+    },
+    {
+     "n": "není statická náhrada (vzornik--static)",
+     "ok": false,
+     "info": ""
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b2a",
+   "title": "Texturová jednotka 8 a sdílení načtených obrázků (limit 8 jednotek)",
+   "ok": false,
+   "ms": 6058,
+   "checks": [
+    {
+     "n": "tři přípravy travertina: 1 načtení obrázku (dnes 6)",
+     "ok": false,
+     "info": 6
+    },
+    {
+     "n": "nahrání: 1x do místnosti a 1x do detailu (dnes 6)",
+     "ok": false,
+     "info": [
+      0,
+      0
+     ]
+    },
+    {
+     "n": "limit 8 jednotek: žádná chyba jednotek textur",
+     "ok": false,
+     "info": [
+      "room: activeTexture na jednotce 8 (limit 8)",
+      "room: sampler uSample na jednotce 8 (limit 8)",
+      "room: sampler uPh0 na jednotce 8 (limit 8)",
+      "room: sampler uPh1 na jednotce 8 (limit 8)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2b",
+   "title": "Beton, travertino, beton: správná fotografie na jednotce (limit 8)",
+   "ok": false,
+   "ms": 6497,
+   "checks": [
+    {
+     "n": "po návratu na beton kreslí beton s fotografií betonu (místnost i detail)",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "beton",
+       "ph": "beton-foto.webp"
+      },
+      {
+       "ctx": "detail",
+       "cls": "beton",
+       "ph": "beton-foto.webp"
+      }
+     ]
+    },
+    {
+     "n": "limit 8 jednotek: žádná chyba jednotek textur",
+     "ok": false,
+     "info": [
+      "room: activeTexture na jednotce 8 (limit 8)",
+      "detail: activeTexture na jednotce 8 (limit 8)",
+      "room: activeTexture na jednotce 8 (limit 8)",
+      "room: sampler uSample na jednotce 8 (limit 8)"
+     ]
+    },
+    {
+     "n": "travertino kreslí s fotografií travertina",
+     "ok": false,
+     "info": [
+      {
+       "ctx": "room"
+      },
+      {
+       "ctx": "detail"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2c",
+   "title": "Změna světla ponechá masku stejného pohledu; maska se při změně pohledu vymění",
+   "ok": false,
+   "ms": 4849,
+   "checks": [
+    {
+     "n": "maska stejného pohledu se při změně světla nenačítá znovu (dnes 2x)",
+     "ok": false,
+     "info": {
+      "maskLoads": 2,
+      "maskUp": 3,
+      "plateUp": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "n": "maska se nenahrává znovu",
+     "ok": false,
+     "info": {
+      "maskLoads": 2,
+      "maskUp": 3,
+      "plateUp": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "n": "snímek světla se nahrál pro každé světlo",
+     "ok": true,
+     "info": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": "po změně pohledu je na jednotce nová maska a nový snímek",
+     "ok": true,
+     "info": [
+      "obyvak-zprava-maska.webp|obyvak-zprava.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Pohyb nad travertinem nekreslí lupu; zoom posouvá; jiná technika má pohyblivé světlo",
+   "ok": false,
+   "ms": 12423,
+   "checks": [
+    {
+     "n": "počet vykreslení lupy při pohybu nad travertinem = 0 (dnes desítky)",
+     "ok": false,
+     "info": 135
+    },
+    {
+     "n": "při zoomu se výřez posouvá s ukazatelem (transform-origin)",
+     "ok": true,
+     "info": [
+      "20% 25%",
+      "80% 70%"
+     ]
+    },
+    {
+     "n": "po přepnutí na marmorino se lupa při pohybu překresluje (pohyblivé světlo)",
+     "ok": true,
+     "info": 75
+    },
+    {
+     "n": "opětovné travertino: pohyb opět nekreslí",
+     "ok": false,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b4a",
+   "title": "Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny",
+   "ok": false,
+   "ms": 2842,
+   "checks": [
+    {
+     "n": "místnost: 1 průchod pečení zapisuje 3 mapy",
+     "ok": false,
+     "info": {
+      "roomBake": 3,
+      "roomTargets": 3,
+      "detBake": 3,
+      "detTargets": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "detail: 1 průchod pečení zapisuje 3 mapy",
+     "ok": false,
+     "info": {
+      "roomBake": 3,
+      "roomTargets": 3,
+      "detBake": 3,
+      "detTargets": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    },
+    {
+     "n": "bez chyb jednotek a zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b4b",
+   "title": "Pečení map: bez rozšíření původní tři průchody",
+   "ok": true,
+   "ms": 2814,
+   "checks": [
+    {
+     "n": "místnost 3 průchody, detail 3 průchody",
+     "ok": true,
+     "info": {
+      "roomBake": 3,
+      "detBake": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ]
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4c",
+   "title": "Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody",
+   "ok": true,
+   "ms": 3022,
+   "checks": [
+    {
+     "n": "náhradní cesta: 3 průchody v místnosti i v detailu",
+     "ok": true,
+     "info": {
+      "roomBake": 3,
+      "detBake": 3
+     }
+    },
+    {
+     "n": "marmorino je vykreslené, není statická náhrada",
+     "ok": true,
+     "info": false
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "title": "Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední volbou",
+   "ok": false,
+   "ms": 20136,
+   "checks": [
+    {
+     "n": "po ztrátě se ukáže statická náhrada",
+     "ok": true,
+     "info": true
+    },
+    {
+     "n": "po obnově zmizí statická náhrada a vzorník je živý",
+     "ok": false,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": true,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    },
+    {
+     "n": "vykreslená je poslední volba (štuk)",
+     "ok": true,
+     "info": "stuk"
+    },
+    {
+     "n": "po obnově se kreslí do nových zdrojů (žádné zdroje ze staré epochy)",
+     "ok": false,
+     "info": {
+      "p": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "další volba po obnově funguje",
+     "ok": false,
+     "info": ""
+    }
+   ]
+  }
+ ]
+}

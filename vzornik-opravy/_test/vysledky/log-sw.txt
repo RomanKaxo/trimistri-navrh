@@ -1,0 +1,5 @@
+beh 1/2 zive: start 305 ms, akcí 21
+beh 1/2 opravena: start 325 ms, akcí 21
+beh 2/2 opravena: start 322 ms, akcí 21
+beh 2/2 zive: start 346 ms, akcí 21
+OK merit-sw.json

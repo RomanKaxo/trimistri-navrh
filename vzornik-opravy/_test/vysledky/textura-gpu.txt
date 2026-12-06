@@ -1,0 +1,8 @@
+Stažená textura 2048x2048 (JPEG), živá vs opravená, skutečná GPU (node textura.mjs, 6. 12. 2026)
+technika    max rozdíl /255   odlišné pixely   nad 2/255    nad 8/255
+marmorino   4                 0.425 %          0.001 %      0 %
+travertino  0                 0 %              0 %          0 %
+stuk        3                 0.416 %          0.001 %      0 %
+encanto     17                3.751 %          0.049 %      0 %
+beton       0                 0 %              0 %          0 %
+Rozdíly vznikají jen z bodu 4 (zápis tří map v jednom průchodu, rozdíl do 1/255 v mapách), JPEG je lokálně zesílí.

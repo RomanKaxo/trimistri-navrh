@@ -1,0 +1,27 @@
+Měření vzorníku na zařízení, která tu nemáme (notebook s integrovanou grafikou, levný Android, iPhone Safari)
+===========================================================================================================
+
+Co se měří: čas od klepnutí na volbu po present() (první složení nového stavu na plátno) a intervaly snímků při pohybu prstu nebo myši nad náhledem.
+Měří se obě verze, živá a opravená, na stejném zařízení, ve stejném okně a bez jiných otevřených aplikací.
+
+A) Počítač nebo notebook (nejjednodušší)
+  1. Ve složce ~/Projects/trimistri-navrh-repo/vzornik-opravy spustit:   python3 _test/serve.py . 8841
+  2. V prohlížeči na tomtéž zařízení otevřít postupně (oba v okně stejné velikosti, nejlépe maximalizovaném):
+       http://127.0.0.1:8841/?kuba=1&rev=zive
+       http://127.0.0.1:8841/?kuba=1&rev=opravena
+     Podruhé stejné dvojice s přidaným &vzperf=1 (čeká na grafiku, ukáže skutečný čas práce grafiky; počítá se zvlášť).
+  3. Stisknout "Spustit měření" a nic nepoužívat, trvá asi minutu. Na konci se ukáže souhrn a tlačítko "Zkopírovat výsledek".
+  4. Poslat screenshot nebo zkopírovaný text. První řádky výsledku říkají, jaká grafika se použila (GL: ...). Když tam je "SwiftShader" nebo
+     "llvmpipe", měří se procesor místo grafické karty a výsledek se nepočítá jako měření grafiky.
+
+B) Telefon (Android, iPhone)
+  1. Na počítači ve stejné Wi-Fi spustit:   python3 _test/serve.py . 8841 --lan      (poslouchá jen po dobu měření, pak Ctrl+C)
+  2. Zjistit adresu počítače v síti (např. 192.168.1.20) a v telefonu otevřít http://192.168.1.20:8841/?kuba=1&rev=zive
+     a potom totéž s rev=opravena (a stejné dvojice s &vzperf=1).
+  3. Telefon držet na výšku, displej zapnutý, žádné jiné aplikace, nabíječka stejně u obou měření (zahřátý telefon měří hůř).
+  4. Stejně jako v bodě A: "Spustit měření", pak screenshot celého souhrnu.
+  Poznámka: iPhone Safari může u tohoto adresního prostoru (http, bez certifikátu) omezit schránku; tlačítko Zkopírovat pak nic neudělá, stačí screenshot.
+
+Pořadí pro férové srovnání: zive, opravena, opravena, zive (vždy po minutě pauzy), pro každé zvlášť bez a s &vzperf=1.
+Co je ve výsledku: start (sekce -> první present), technika první a znovu, místnost, světlo, pohled (medián a maximum v ms), potom pro tři techniky
+p95 intervalu snímku, počet snímků nad 33 ms a počet vykreslení lupy při pohybu. Opravená verze má u travertina 0 vykreslení lupy.
