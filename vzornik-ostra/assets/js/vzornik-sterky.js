@@ -990,7 +990,7 @@ void main(){
     const hasPrev = room.draw(mat, env, !instant);
     detReady = det ? det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
     if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
-    if (instant || !hasPrev) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
+    if (instant || !hasPrev || lite) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
   }
   const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); noGL(); stage.classList.remove('is-loading'); buildCard(); };
 
