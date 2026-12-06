@@ -993,6 +993,15 @@ void main(){
   }
   const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); buildCard(); };
 
+  /* ?diag=1: na obrazovce se ukáže grafika a chyby, aby šlo poslat screenshot */
+  if (/[?&]diag=1/.test(location.search)) {
+    const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#000c;color:#fff;font:12px/1.35 monospace;white-space:pre-wrap';
+    const log = s => { box.textContent += s + '\n'; }; document.body.append(box);
+    try { const g = document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); log('GL: ' + (g ? (x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'ano') : 'NEJDE') + ' | jader ' + navigator.hardwareConcurrency + ' | RAM ' + navigator.deviceMemory); } catch (e) { log('GL chyba ' + e.message); }
+    window.addEventListener('error', e => log('ERR ' + e.message)); window.addEventListener('unhandledrejection', e => log('REJ ' + (e.reason && e.reason.message || e.reason)));
+    const ce = console.error; console.error = (...a) => { log('CON ' + a.join(' ').slice(0, 300)); ce.apply(console, a); };
+    setInterval(() => log('lite=' + lite + ' perf ' + JSON.stringify({ first: perf.first, bake: perf.bake, light: perf.light, c: perf.compile })), 6000);
+  }
   function init() {
     perf.init = performance.now();
     if (!MAT) { root.classList.add('vzornik--static'); updateText(read()); buildCard(); return; }
