@@ -1,0 +1,400 @@
+{
+ "label": "base-idlemetal",
+ "base": "http://127.0.0.1:8862",
+ "W": 1440,
+ "H": 900,
+ "CPU": 1,
+ "query": "",
+ "only": [
+  "idlemetal"
+ ],
+ "time": "2026-12-06T13:34:31.165Z",
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "loadMs": 121,
+ "preInit": {
+  "heapMB": 1.1,
+  "nodes": 5067,
+  "net": {
+   "n": 29,
+   "bytes": 325416,
+   "byType": {
+    "1:8862/": 40437,
+    "woff2": 60795,
+    "css": 49969,
+    "webp": 116334,
+    "js": 57881
+   }
+  }
+ },
+ "page": {
+  "cores": 12,
+  "dpr": 1,
+  "stage": [
+   878,
+   617
+  ]
+ },
+ "firstView": {
+  "wallMs": 296,
+  "perf": {
+   "init": 940.5999999940395,
+   "first": 46,
+   "bake": 0,
+   "light": 0,
+   "compile": {
+    "beton0": 3,
+    "blit0": 1,
+    "beton1": 1
+   },
+   "frames": 0,
+   "frameMs": 0
+  },
+  "long": 1,
+  "longSumMs": 292,
+  "longMaxMs": 292,
+  "loafBlockMs": 0,
+  "frameP95": 300,
+  "frameMax": 300,
+  "over50": 1,
+  "gl": {
+   "getExtension": {
+    "n": 4,
+    "ms": 0.6,
+    "max": 0.4
+   },
+   "getShaderPrecisionFormat": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "createBuffer": {
+    "n": 2,
+    "ms": 0.2,
+    "max": 0.2
+   },
+   "bindBuffer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "bufferData": {
+    "n": 2,
+    "ms": 0.1,
+    "max": 0.1
+   },
+   "enableVertexAttribArray": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "vertexAttribPointer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "disable": {
+    "n": 4,
+    "ms": 0,
+    "max": 0
+   },
+   "createTexture": {
+    "n": 16,
+    "ms": 0.1,
+    "max": 0.1
+   },
+   "activeTexture": {
+    "n": 22,
+    "ms": 0,
+    "max": 0
+   },
+   "bindTexture": {
+    "n": 16,
+    "ms": 0,
+    "max": 0
+   },
+   "texImage2D": {
+    "n": 22,
+    "ms": 26.4,
+    "max": 9.5
+   },
+   "texParameteri": {
+    "n": 64,
+    "ms": 0,
+    "max": 0
+   },
+   "createFramebuffer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "createShader": {
+    "n": 6,
+    "ms": 0.1,
+    "max": 0.1
+   },
+   "shaderSource": {
+    "n": 6,
+    "ms": 0.2,
+    "max": 0.1
+   },
+   "compileShader": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "createProgram": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "attachShader": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "bindAttribLocation": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "linkProgram": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "getProgramParameter": {
+    "n": 3,
+    "ms": 4.7,
+    "max": 3.1
+   },
+   "bindFramebuffer": {
+    "n": 7,
+    "ms": 0,
+    "max": 0
+   },
+   "framebufferTexture2D": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "viewport": {
+    "n": 5,
+    "ms": 0,
+    "max": 0
+   },
+   "useProgram": {
+    "n": 5,
+    "ms": 0,
+    "max": 0
+   },
+   "getUniformLocation": {
+    "n": 29,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform2f": {
+    "n": 5,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform1f": {
+    "n": 13,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform1i": {
+    "n": 15,
+    "ms": 0,
+    "max": 0
+   },
+   "uniformMatrix3fv": {
+    "n": 5,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform2fv": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform3fv": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "drawArrays": {
+    "n": 5,
+    "ms": 0,
+    "max": 0
+   },
+   "draw@876x616": {
+    "n": 4,
+    "ms": 0,
+    "max": 0
+   },
+   "draw@180x180": {
+    "n": 1,
+    "ms": 0,
+    "max": 0
+   }
+  },
+  "taskMs": 376.6,
+  "scriptMs": 15.3,
+  "stageCanvas": [
+   876,
+   616,
+   180
+  ]
+ },
+ "afterInit": {
+  "heapMB": 2,
+  "nodes": 5113,
+  "net": {
+   "n": 43,
+   "bytes": 591513,
+   "byType": {
+    "1:8862/": 40437,
+    "woff2": 60795,
+    "css": 49969,
+    "webp": 382431,
+    "js": 57881
+   }
+  }
+ },
+ "actions": [
+  {
+   "name": "toTech:travertino",
+   "busyMs": 8314.9,
+   "firstDrawMs": 29,
+   "long": 1,
+   "longSumMs": 8262,
+   "longMaxMs": 8262,
+   "loafBlockMs": 0,
+   "frames": 25,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 8283,
+   "over50": 1,
+   "draws": 4,
+   "glCpuMs": 27.5,
+   "link": 0.1,
+   "linkStatus": 14.3,
+   "tex": 12.6,
+   "mip": 0,
+   "rp": 0,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 2,
+   "taskMs": 8310.1,
+   "scriptMs": 15.8,
+   "layoutMs": 2,
+   "styleMs": 1.3,
+   "layouts": 2,
+   "styles": 5,
+   "perf": {
+    "bake": 0,
+    "light": 0,
+    "compile": {
+     "beton0": 3,
+     "blit0": 1,
+     "beton1": 1,
+     "trav0": 13,
+     "trav1": 1
+    }
+   },
+   "rpLog": [],
+   "topGl": [
+    "getProgramParameter:2x/14.3ms(max 13.1)",
+    "texImage2D:2x/12.6ms(max 6.5)",
+    "shaderSource:4x/0.3ms(max 0.2)",
+    "linkProgram:2x/0.1ms(max 0.1)",
+    "getUniformLocation:48x/0.1ms(max 0.1)"
+   ]
+  },
+  {
+   "name": "uprava:kov",
+   "busyMs": 1159,
+   "firstDrawMs": 7.2,
+   "long": 1,
+   "longSumMs": 1116,
+   "longMaxMs": 1116,
+   "loafBlockMs": 0,
+   "frames": 51,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 1116.6,
+   "over50": 2,
+   "draws": 6,
+   "glCpuMs": 10,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 10,
+   "mip": 0,
+   "rp": 0,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 4,
+   "taskMs": 1149.5,
+   "scriptMs": 1.7,
+   "layoutMs": 0.4,
+   "styleMs": 0.2,
+   "layouts": 1,
+   "styles": 1,
+   "perf": {
+    "bake": 0,
+    "light": 0,
+    "compile": {
+     "beton0": 3,
+     "blit0": 1,
+     "beton1": 1,
+     "trav0": 13,
+     "trav1": 1
+    }
+   },
+   "rpLog": [],
+   "topGl": [
+    "texImage2D:2x/10ms(max 5.1)",
+    "activeTexture:2x/0ms(max 0)",
+    "bindFramebuffer:7x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)",
+    "viewport:6x/0ms(max 0)"
+   ]
+  }
+ ],
+ "idleMetal": {
+  "seconds": 4,
+  "draws": 0,
+  "raf": 0,
+  "long": 0,
+  "taskMs": 0.1
+ },
+ "final": {
+  "heapMB": 2.3,
+  "heapTotalMB": 4.6,
+  "nodes": 5189,
+  "docs": 7,
+  "net": {
+   "n": 44,
+   "bytes": 658692,
+   "byType": {
+    "1:8862/": 40437,
+    "woff2": 60795,
+    "css": 49969,
+    "webp": 449610,
+    "js": 57881
+   }
+  },
+  "glContexts": 2
+ }
+}

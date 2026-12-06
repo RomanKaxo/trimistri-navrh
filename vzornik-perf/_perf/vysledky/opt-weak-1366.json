@@ -1,0 +1,2100 @@
+{
+ "label": "opt-weak-1366",
+ "base": "http://127.0.0.1:8861",
+ "W": 1366,
+ "H": 768,
+ "CPU": 4,
+ "query": "",
+ "only": [
+  "idle",
+  "tech",
+  "shade",
+  "room",
+  "light",
+  "zoom"
+ ],
+ "time": "2026-12-06T13:33:06.507Z",
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "loadMs": 466,
+ "preInit": {
+  "heapMB": 1.1,
+  "nodes": 5067,
+  "net": {
+   "n": 29,
+   "bytes": 329676,
+   "byType": {
+    "1:8861/": 40437,
+    "css": 49969,
+    "woff2": 60795,
+    "webp": 116334,
+    "js": 62141
+   }
+  }
+ },
+ "page": {
+  "cores": 2,
+  "dpr": 1,
+  "stage": [
+   805,
+   566
+  ]
+ },
+ "firstView": {
+  "wallMs": 1696,
+  "perf": {
+   "init": 1310.7000000029802,
+   "first": 751,
+   "bake": 0,
+   "light": 190,
+   "compile": {
+    "beton0": 13,
+    "blit0": 5,
+    "beton1": 4
+   },
+   "frames": 0,
+   "frameMs": 0,
+   "gov": {
+    "tier": 3,
+    "calib": {
+     "ms": 443,
+     "px": 453695,
+     "u": 976,
+     "tier": 3
+    },
+    "why": [
+     "3: kalibrace 976 ms/Mpx"
+    ]
+   }
+  },
+  "long": 2,
+  "longSumMs": 1289,
+  "longMaxMs": 1219,
+  "loafBlockMs": 27.2,
+  "frameP95": 50.1,
+  "frameMax": 1250,
+  "over50": 3,
+  "gl": {
+   "isContextLost": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "getExtension": {
+    "n": 6,
+    "ms": 14.7,
+    "max": 6.7
+   },
+   "getShaderPrecisionFormat": {
+    "n": 2,
+    "ms": 0.4,
+    "max": 0.4
+   },
+   "createBuffer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "bindBuffer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "bufferData": {
+    "n": 2,
+    "ms": 0.4,
+    "max": 0.4
+   },
+   "enableVertexAttribArray": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "vertexAttribPointer": {
+    "n": 2,
+    "ms": 0,
+    "max": 0
+   },
+   "disable": {
+    "n": 4,
+    "ms": 0,
+    "max": 0
+   },
+   "getParameter": {
+    "n": 2,
+    "ms": 0.7,
+    "max": 0.5
+   },
+   "createFramebuffer": {
+    "n": 4,
+    "ms": 0,
+    "max": 0
+   },
+   "createTexture": {
+    "n": 22,
+    "ms": 0,
+    "max": 0
+   },
+   "bindTexture": {
+    "n": 22,
+    "ms": 0,
+    "max": 0
+   },
+   "texImage2D": {
+    "n": 30,
+    "ms": 127,
+    "max": 43.2
+   },
+   "bindFramebuffer": {
+    "n": 13,
+    "ms": 0,
+    "max": 0
+   },
+   "framebufferTexture2D": {
+    "n": 9,
+    "ms": 0,
+    "max": 0
+   },
+   "checkFramebufferStatus": {
+    "n": 2,
+    "ms": 0.9,
+    "max": 0.8
+   },
+   "deleteTexture": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "activeTexture": {
+    "n": 24,
+    "ms": 0,
+    "max": 0
+   },
+   "texParameteri": {
+    "n": 64,
+    "ms": 0,
+    "max": 0
+   },
+   "createShader": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "shaderSource": {
+    "n": 6,
+    "ms": 0.8,
+    "max": 0.6
+   },
+   "compileShader": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "createProgram": {
+    "n": 3,
+    "ms": 0.5,
+    "max": 0.5
+   },
+   "attachShader": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "bindAttribLocation": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "linkProgram": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "getProgramParameter": {
+    "n": 3,
+    "ms": 20.1,
+    "max": 11.9
+   },
+   "viewport": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "useProgram": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "getUniformLocation": {
+    "n": 18,
+    "ms": 0.2,
+    "max": 0.2
+   },
+   "uniform2f": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform1f": {
+    "n": 15,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform1i": {
+    "n": 18,
+    "ms": 0,
+    "max": 0
+   },
+   "uniformMatrix3fv": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform2fv": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "uniform3fv": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "drawArrays": {
+    "n": 6,
+    "ms": 0,
+    "max": 0
+   },
+   "draw@803x565": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   },
+   "readPixels": {
+    "n": 3,
+    "ms": 1114,
+    "max": 481.6
+   },
+   "draw@560x394": {
+    "n": 3,
+    "ms": 0,
+    "max": 0
+   }
+  },
+  "taskMs": 1542,
+  "scriptMs": 74.2,
+  "stageCanvas": [
+   560,
+   394,
+   180
+  ]
+ },
+ "afterInit": {
+  "heapMB": 2.1,
+  "nodes": 5123,
+  "net": {
+   "n": 43,
+   "bytes": 595773,
+   "byType": {
+    "1:8861/": 40437,
+    "css": 49969,
+    "woff2": 60795,
+    "webp": 382431,
+    "js": 62141
+   }
+  }
+ },
+ "idle": {
+  "seconds": 5,
+  "draws": 0,
+  "raf": 0,
+  "long": 0,
+  "taskMs": 0.4,
+  "scriptMs": 0
+ },
+ "actions": [
+  {
+   "name": "tech:stuk",
+   "busyMs": 1443.1,
+   "firstDrawMs": 61.7,
+   "long": 1,
+   "longSumMs": 1396,
+   "longMaxMs": 1396,
+   "loafBlockMs": 1346.4,
+   "frames": 24,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 1433.3,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 1399.6,
+   "link": 0,
+   "linkStatus": 16.5,
+   "tex": 0,
+   "mip": 0,
+   "rp": 1380.3,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 1459.7,
+   "scriptMs": 22.2,
+   "layoutMs": 12.7,
+   "styleMs": 5.4,
+   "layouts": 1,
+   "styles": 3,
+   "perf": {
+    "bake": 3,
+    "light": 1384,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     1380
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/1380.3ms(max 1380.3)",
+    "getProgramParameter:2x/16.5ms(max 10.2)",
+    "activeTexture:6x/2.7ms(max 2.7)",
+    "uniform1f:16x/0.1ms(max 0.1)",
+    "createShader:4x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "tech:marmorino",
+   "busyMs": 1298.2,
+   "firstDrawMs": 51.9,
+   "long": 1,
+   "longSumMs": 1249,
+   "longMaxMs": 1249,
+   "loafBlockMs": 1202,
+   "frames": 24,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 1283.3,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 1257.4,
+   "link": 0,
+   "linkStatus": 11.1,
+   "tex": 0,
+   "mip": 0,
+   "rp": 1244.6,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 1314.2,
+   "scriptMs": 16.3,
+   "layoutMs": 2.9,
+   "styleMs": 4.8,
+   "layouts": 2,
+   "styles": 3,
+   "perf": {
+    "bake": 2,
+    "light": 1246,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     1245
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/1244.6ms(max 1244.6)",
+    "getProgramParameter:1x/11.1ms(max 11.1)",
+    "bindFramebuffer:5x/1.5ms(max 1.5)",
+    "createShader:2x/0.1ms(max 0.1)",
+    "getUniformLocation:13x/0.1ms(max 0.1)"
+   ]
+  },
+  {
+   "name": "tech:travertino",
+   "busyMs": 7127.4,
+   "firstDrawMs": 110.3,
+   "long": 1,
+   "longSumMs": 7025,
+   "longMaxMs": 7025,
+   "loafBlockMs": 6977.4,
+   "frames": 55,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 7066.4,
+   "over50": 2,
+   "draws": 2,
+   "glCpuMs": 7061.4,
+   "link": 0,
+   "linkStatus": 16.1,
+   "tex": 28.1,
+   "mip": 0,
+   "rp": 7016.3,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 7139.4,
+   "scriptMs": 22.4,
+   "layoutMs": 2.3,
+   "styleMs": 9.3,
+   "layouts": 4,
+   "styles": 8,
+   "perf": {
+    "bake": 2,
+    "light": 7017,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17
+    }
+   },
+   "rpLog": [
+    [
+     "448x315",
+     7016
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/7016.3ms(max 7016.3)",
+    "texImage2D:3x/28.1ms(max 28.1)",
+    "getProgramParameter:1x/16.1ms(max 16.1)",
+    "shaderSource:2x/0.6ms(max 0.6)",
+    "uniform2f:2x/0.1ms(max 0.1)"
+   ]
+  },
+  {
+   "name": "tech:seta",
+   "busyMs": 678.1,
+   "firstDrawMs": 41.5,
+   "long": 1,
+   "longSumMs": 645,
+   "longMaxMs": 645,
+   "loafBlockMs": 596.3,
+   "frames": 71,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 683.3,
+   "over50": 3,
+   "draws": 3,
+   "glCpuMs": 641.3,
+   "link": 0,
+   "linkStatus": 5.6,
+   "tex": 0,
+   "mip": 0,
+   "rp": 635.7,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 695.3,
+   "scriptMs": 10,
+   "layoutMs": 2.2,
+   "styleMs": 4.9,
+   "layouts": 3,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 636,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     636
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/635.7ms(max 635.7)",
+    "getProgramParameter:1x/5.6ms(max 5.6)",
+    "createShader:2x/0ms(max 0)",
+    "shaderSource:2x/0ms(max 0)",
+    "compileShader:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "tech:encanto",
+   "busyMs": 470.4,
+   "firstDrawMs": 30.4,
+   "long": 1,
+   "longSumMs": 442,
+   "longMaxMs": 442,
+   "loafBlockMs": 392.8,
+   "frames": 95,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 466.7,
+   "over50": 4,
+   "draws": 3,
+   "glCpuMs": 443.4,
+   "link": 0,
+   "linkStatus": 3.5,
+   "tex": 0,
+   "mip": 0,
+   "rp": 439.4,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 493.6,
+   "scriptMs": 8.7,
+   "layoutMs": 2.8,
+   "styleMs": 7.1,
+   "layouts": 2,
+   "styles": 3,
+   "perf": {
+    "bake": 1,
+    "light": 441,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     439
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/439.4ms(max 439.4)",
+    "getProgramParameter:1x/3.5ms(max 3.5)",
+    "useProgram:3x/0.5ms(max 0.5)",
+    "createShader:2x/0ms(max 0)",
+    "shaderSource:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "tech:magictouch",
+   "busyMs": 761.6,
+   "firstDrawMs": 34.9,
+   "long": 1,
+   "longSumMs": 729,
+   "longMaxMs": 729,
+   "loafBlockMs": 680.7,
+   "frames": 124,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 750,
+   "over50": 5,
+   "draws": 3,
+   "glCpuMs": 730.7,
+   "link": 0,
+   "linkStatus": 3.8,
+   "tex": 0,
+   "mip": 0,
+   "rp": 726.5,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 787,
+   "scriptMs": 9,
+   "layoutMs": 2.4,
+   "styleMs": 4.1,
+   "layouts": 2,
+   "styles": 3,
+   "perf": {
+    "bake": 1,
+    "light": 727,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     727
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/726.5ms(max 726.5)",
+    "getProgramParameter:1x/3.8ms(max 3.8)",
+    "getUniformLocation:13x/0.4ms(max 0.4)",
+    "createShader:2x/0ms(max 0)",
+    "shaderSource:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "tech:beton",
+   "busyMs": 233.9,
+   "firstDrawMs": 24.3,
+   "long": 1,
+   "longSumMs": 216,
+   "longMaxMs": 216,
+   "loafBlockMs": 167.7,
+   "frames": 143,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 233.4,
+   "over50": 6,
+   "draws": 2,
+   "glCpuMs": 209.1,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 209.1,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 253.2,
+   "scriptMs": 5.2,
+   "layoutMs": 1.3,
+   "styleMs": 2.8,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 1,
+    "light": 209,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     209
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/209.1ms(max 209.1)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)",
+    "viewport:2x/0ms(max 0)",
+    "useProgram:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "toTech:marmorino",
+   "busyMs": 460.9,
+   "firstDrawMs": 22.5,
+   "long": 1,
+   "longSumMs": 443,
+   "longMaxMs": 443,
+   "loafBlockMs": 394.8,
+   "frames": 167,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 466.6,
+   "over50": 7,
+   "draws": 3,
+   "glCpuMs": 438.2,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 438.2,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 479.2,
+   "scriptMs": 4.6,
+   "layoutMs": 1.5,
+   "styleMs": 3.6,
+   "layouts": 1,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 438,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     438
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/438.2ms(max 438.2)",
+    "useProgram:3x/0ms(max 0)",
+    "viewport:3x/0ms(max 0)",
+    "uniform2fv:3x/0ms(max 0)",
+    "uniform1f:16x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:marmorino#2",
+   "busyMs": 431.5,
+   "firstDrawMs": 18,
+   "long": 1,
+   "longSumMs": 413,
+   "longMaxMs": 413,
+   "loafBlockMs": 365.5,
+   "frames": 199,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 416.7,
+   "over50": 8,
+   "draws": 3,
+   "glCpuMs": 412.1,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 412,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 450,
+   "scriptMs": 8,
+   "layoutMs": 0.8,
+   "styleMs": 2,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 414,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     412
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/412ms(max 412)",
+    "useProgram:3x/0.1ms(max 0.1)",
+    "viewport:3x/0ms(max 0)",
+    "uniform2fv:3x/0ms(max 0)",
+    "uniform1f:16x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:marmorino#5",
+   "busyMs": 427.9,
+   "firstDrawMs": 16.3,
+   "long": 1,
+   "longSumMs": 413,
+   "longMaxMs": 413,
+   "loafBlockMs": 364.7,
+   "frames": 224,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 399.9,
+   "over50": 9,
+   "draws": 3,
+   "glCpuMs": 411.6,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 411.5,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 440.7,
+   "scriptMs": 3.6,
+   "layoutMs": 1.2,
+   "styleMs": 2.5,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 1,
+    "light": 413,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     412
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/411.5ms(max 411.5)",
+    "bindFramebuffer:5x/0.1ms(max 0.1)",
+    "useProgram:3x/0ms(max 0)",
+    "viewport:3x/0ms(max 0)",
+    "uniform2fv:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:marmorino#9",
+   "busyMs": 438,
+   "firstDrawMs": 20.6,
+   "long": 1,
+   "longSumMs": 418,
+   "longMaxMs": 418,
+   "loafBlockMs": 368.8,
+   "frames": 24,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 416.7,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 417.1,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 417.1,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 451.1,
+   "scriptMs": 3.6,
+   "layoutMs": 1.7,
+   "styleMs": 1.8,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 417,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     417
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/417.1ms(max 417.1)",
+    "useProgram:3x/0ms(max 0)",
+    "viewport:3x/0ms(max 0)",
+    "uniform2fv:3x/0ms(max 0)",
+    "uniform1f:16x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "toTech:beton",
+   "busyMs": 234.5,
+   "firstDrawMs": 21.2,
+   "long": 1,
+   "longSumMs": 216,
+   "longMaxMs": 216,
+   "loafBlockMs": 167.7,
+   "frames": 47,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 233.3,
+   "over50": 2,
+   "draws": 2,
+   "glCpuMs": 213.2,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 213.2,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 252,
+   "scriptMs": 3.3,
+   "layoutMs": 1.5,
+   "styleMs": 2,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 213,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     213
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/213.2ms(max 213.2)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)",
+    "viewport:2x/0ms(max 0)",
+    "useProgram:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:beton#2",
+   "busyMs": 201.7,
+   "firstDrawMs": 13.2,
+   "long": 1,
+   "longSumMs": 188,
+   "longMaxMs": 188,
+   "loafBlockMs": 140,
+   "frames": 74,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 183.3,
+   "over50": 3,
+   "draws": 2,
+   "glCpuMs": 188.5,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 188.4,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 215.6,
+   "scriptMs": 4.2,
+   "layoutMs": 0.7,
+   "styleMs": 1.4,
+   "layouts": 1,
+   "styles": 3,
+   "perf": {
+    "bake": 0,
+    "light": 188,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     188
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/188.4ms(max 188.4)",
+    "uniform1f:5x/0.1ms(max 0.1)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)",
+    "viewport:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:beton#5",
+   "busyMs": 201.8,
+   "firstDrawMs": 14,
+   "long": 1,
+   "longSumMs": 188,
+   "longMaxMs": 188,
+   "loafBlockMs": 138.9,
+   "frames": 99,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 183.3,
+   "over50": 4,
+   "draws": 2,
+   "glCpuMs": 187.7,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 187.7,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 216.6,
+   "scriptMs": 4.8,
+   "layoutMs": 0.9,
+   "styleMs": 2.2,
+   "layouts": 1,
+   "styles": 3,
+   "perf": {
+    "bake": 0,
+    "light": 188,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     188
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/187.7ms(max 187.7)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)",
+    "viewport:2x/0ms(max 0)",
+    "useProgram:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "toTech:travertino",
+   "busyMs": 1480.1,
+   "firstDrawMs": 53.5,
+   "long": 1,
+   "longSumMs": 1431,
+   "longMaxMs": 1431,
+   "loafBlockMs": 1383.5,
+   "frames": 124,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 1449.9,
+   "over50": 5,
+   "draws": 2,
+   "glCpuMs": 1445.7,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 19.3,
+   "mip": 0,
+   "rp": 1426.4,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 1489.9,
+   "scriptMs": 4,
+   "layoutMs": 2.1,
+   "styleMs": 4.3,
+   "layouts": 2,
+   "styles": 5,
+   "perf": {
+    "bake": 0,
+    "light": 1427,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "448x315",
+     1426
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/1426.4ms(max 1426.4)",
+    "texImage2D:3x/19.3ms(max 19.3)",
+    "activeTexture:3x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:travertino#1",
+   "busyMs": 1576.2,
+   "firstDrawMs": 35.1,
+   "long": 1,
+   "longSumMs": 1542,
+   "longMaxMs": 1542,
+   "loafBlockMs": 1492.9,
+   "frames": 24,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 1549.9,
+   "over50": 1,
+   "draws": 2,
+   "glCpuMs": 1561.4,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 20,
+   "mip": 0,
+   "rp": 1541,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 1636.2,
+   "scriptMs": 4.2,
+   "layoutMs": 2.1,
+   "styleMs": 2.7,
+   "layouts": 2,
+   "styles": 13,
+   "perf": {
+    "bake": 0,
+    "light": 1541,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "448x315",
+     1541
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/1541ms(max 1541)",
+    "texImage2D:1x/20ms(max 20)",
+    "uniform3fv:4x/0.4ms(max 0.4)",
+    "activeTexture:1x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "shade:travertino#3",
+   "busyMs": 1519.6,
+   "firstDrawMs": 47,
+   "long": 1,
+   "longSumMs": 1473,
+   "longMaxMs": 1473,
+   "loafBlockMs": 1425.4,
+   "frames": 53,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 1466.6,
+   "over50": 2,
+   "draws": 2,
+   "glCpuMs": 1491.4,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 18.9,
+   "mip": 0,
+   "rp": 1472.5,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 1547.1,
+   "scriptMs": 4.1,
+   "layoutMs": 1,
+   "styleMs": 1.9,
+   "layouts": 3,
+   "styles": 7,
+   "perf": {
+    "bake": 0,
+    "light": 1473,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "448x315",
+     1473
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/1472.5ms(max 1472.5)",
+    "texImage2D:1x/18.9ms(max 18.9)",
+    "activeTexture:1x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "toTech:marmorino",
+   "busyMs": 135.8,
+   "firstDrawMs": 24.5,
+   "long": 1,
+   "longSumMs": 119,
+   "longMaxMs": 119,
+   "loafBlockMs": 69.9,
+   "frames": 71,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 133.3,
+   "over50": 3,
+   "draws": 2,
+   "glCpuMs": 111.4,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 111.3,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 159.3,
+   "scriptMs": 5.2,
+   "layoutMs": 2.2,
+   "styleMs": 2.4,
+   "layouts": 3,
+   "styles": 7,
+   "perf": {
+    "bake": 0,
+    "light": 111,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     111
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/111.3ms(max 111.3)",
+    "uniform3fv:9x/0.1ms(max 0.1)",
+    "activeTexture:2x/0ms(max 0)",
+    "texImage2D:2x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "room:loznice",
+   "busyMs": 499.5,
+   "firstDrawMs": 88,
+   "long": 1,
+   "longSumMs": 466,
+   "longMaxMs": 466,
+   "loafBlockMs": 418.2,
+   "frames": 23,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 483.3,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 464.8,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 53.5,
+   "mip": 0,
+   "rp": 411.3,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 511.6,
+   "scriptMs": 4.5,
+   "layoutMs": 2,
+   "styleMs": 3.6,
+   "layouts": 2,
+   "styles": 5,
+   "perf": {
+    "bake": 0,
+    "light": 412,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     411
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/411.3ms(max 411.3)",
+    "texImage2D:2x/53.5ms(max 30.7)",
+    "activeTexture:5x/0ms(max 0)",
+    "useProgram:3x/0ms(max 0)",
+    "viewport:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "room:koupelna",
+   "busyMs": 502.6,
+   "firstDrawMs": 95.7,
+   "long": 1,
+   "longSumMs": 454,
+   "longMaxMs": 454,
+   "loafBlockMs": 405.7,
+   "frames": 25,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 466.6,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 454.5,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 47.7,
+   "mip": 0,
+   "rp": 406.7,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 501.7,
+   "scriptMs": 5.9,
+   "layoutMs": 2.9,
+   "styleMs": 3,
+   "layouts": 2,
+   "styles": 6,
+   "perf": {
+    "bake": 0,
+    "light": 407,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     407
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/406.7ms(max 406.7)",
+    "texImage2D:2x/47.7ms(max 28.3)",
+    "uniform1i:8x/0.1ms(max 0.1)",
+    "activeTexture:5x/0ms(max 0)",
+    "useProgram:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "room:krb",
+   "busyMs": 487,
+   "firstDrawMs": 95.3,
+   "long": 1,
+   "longSumMs": 441,
+   "longMaxMs": 441,
+   "loafBlockMs": 392.3,
+   "frames": 51,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 450,
+   "over50": 2,
+   "draws": 3,
+   "glCpuMs": 440.7,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 48.9,
+   "mip": 0,
+   "rp": 391.7,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 487,
+   "scriptMs": 7.2,
+   "layoutMs": 2.2,
+   "styleMs": 4,
+   "layouts": 2,
+   "styles": 6,
+   "perf": {
+    "bake": 0,
+    "light": 392,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     392
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/391.7ms(max 391.7)",
+    "texImage2D:2x/48.9ms(max 29)",
+    "uniform1f:16x/0.1ms(max 0.1)",
+    "activeTexture:5x/0ms(max 0)",
+    "useProgram:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "room:kuchyn",
+   "busyMs": 509,
+   "firstDrawMs": 90.5,
+   "long": 1,
+   "longSumMs": 468,
+   "longMaxMs": 468,
+   "loafBlockMs": 419.8,
+   "frames": 74,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 483.3,
+   "over50": 3,
+   "draws": 3,
+   "glCpuMs": 466.8,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 48.6,
+   "mip": 0,
+   "rp": 418.1,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 515.6,
+   "scriptMs": 7.1,
+   "layoutMs": 2.4,
+   "styleMs": 2.4,
+   "layouts": 2,
+   "styles": 6,
+   "perf": {
+    "bake": 0,
+    "light": 418,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     418
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/418.1ms(max 418.1)",
+    "texImage2D:2x/48.6ms(max 29.3)",
+    "uniform3fv:14x/0.1ms(max 0.1)",
+    "activeTexture:5x/0ms(max 0)",
+    "useProgram:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "room:obyvak",
+   "busyMs": 491.1,
+   "firstDrawMs": 74.7,
+   "long": 1,
+   "longSumMs": 467,
+   "longMaxMs": 467,
+   "loafBlockMs": 418.2,
+   "frames": 23,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 483.4,
+   "over50": 1,
+   "draws": 3,
+   "glCpuMs": 466.7,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 50.4,
+   "mip": 0,
+   "rp": 416.2,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 499.3,
+   "scriptMs": 4,
+   "layoutMs": 1.7,
+   "styleMs": 2.6,
+   "layouts": 2,
+   "styles": 4,
+   "perf": {
+    "bake": 0,
+    "light": 416,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     416
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/416.2ms(max 416.2)",
+    "texImage2D:2x/50.4ms(max 29.9)",
+    "bindFramebuffer:5x/0.1ms(max 0.1)",
+    "activeTexture:5x/0ms(max 0)",
+    "useProgram:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "light:vecer",
+   "busyMs": 202,
+   "firstDrawMs": 91,
+   "long": 1,
+   "longSumMs": 161,
+   "longMaxMs": 161,
+   "loafBlockMs": 112.7,
+   "frames": 53,
+   "frameP50": 16.7,
+   "frameP95": 16.7,
+   "frameMax": 150,
+   "over50": 2,
+   "draws": 2,
+   "glCpuMs": 161.3,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 50.2,
+   "mip": 0,
+   "rp": 111,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 198.5,
+   "scriptMs": 3.4,
+   "layoutMs": 2.6,
+   "styleMs": 1.3,
+   "layouts": 2,
+   "styles": 6,
+   "perf": {
+    "bake": 0,
+    "light": 111,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     111
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/111ms(max 111)",
+    "texImage2D:2x/50.2ms(max 31.3)",
+    "activeTexture:2x/0.1ms(max 0.1)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "light:noc",
+   "busyMs": 191.6,
+   "firstDrawMs": 83.6,
+   "long": 1,
+   "longSumMs": 155,
+   "longMaxMs": 155,
+   "loafBlockMs": 106,
+   "frames": 77,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 150,
+   "over50": 3,
+   "draws": 2,
+   "glCpuMs": 154.1,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 46.2,
+   "mip": 0,
+   "rp": 107.2,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 191.7,
+   "scriptMs": 4.5,
+   "layoutMs": 1.3,
+   "styleMs": 2.4,
+   "layouts": 2,
+   "styles": 7,
+   "perf": {
+    "bake": 0,
+    "light": 109,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     107
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/107.2ms(max 107.2)",
+    "texImage2D:2x/46.2ms(max 26.2)",
+    "uniform3fv:9x/0.7ms(max 0.7)",
+    "activeTexture:2x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "light:den",
+   "busyMs": 176.8,
+   "firstDrawMs": 75.2,
+   "long": 1,
+   "longSumMs": 154,
+   "longMaxMs": 154,
+   "loafBlockMs": 104.9,
+   "frames": 103,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 149.9,
+   "over50": 4,
+   "draws": 2,
+   "glCpuMs": 152.7,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 50.9,
+   "mip": 0,
+   "rp": 101.1,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 178.9,
+   "scriptMs": 2.9,
+   "layoutMs": 2,
+   "styleMs": 1.3,
+   "layouts": 2,
+   "styles": 2,
+   "perf": {
+    "bake": 0,
+    "light": 101,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     101
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/101.1ms(max 101.1)",
+    "texImage2D:2x/50.9ms(max 29.1)",
+    "uniform1f:12x/0.5ms(max 0.5)",
+    "uniform3fv:9x/0.2ms(max 0.2)",
+    "activeTexture:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "view:next",
+   "busyMs": 198.9,
+   "firstDrawMs": 93.5,
+   "long": 1,
+   "longSumMs": 154,
+   "longMaxMs": 154,
+   "loafBlockMs": 105.2,
+   "frames": 134,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 133.3,
+   "over50": 5,
+   "draws": 2,
+   "glCpuMs": 153.9,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 48.5,
+   "mip": 0,
+   "rp": 105.4,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 189.9,
+   "scriptMs": 3.9,
+   "layoutMs": 1.3,
+   "styleMs": 2.8,
+   "layouts": 2,
+   "styles": 6,
+   "perf": {
+    "bake": 0,
+    "light": 105,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     105
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/105.4ms(max 105.4)",
+    "texImage2D:2x/48.5ms(max 30.1)",
+    "activeTexture:2x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "view:prev2",
+   "busyMs": 182,
+   "firstDrawMs": 72,
+   "long": 1,
+   "longSumMs": 160,
+   "longMaxMs": 160,
+   "loafBlockMs": 110.7,
+   "frames": 24,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 150,
+   "over50": 1,
+   "draws": 2,
+   "glCpuMs": 159.3,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 49.2,
+   "mip": 0,
+   "rp": 109.9,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 1,
+   "taskMs": 187.7,
+   "scriptMs": 4.6,
+   "layoutMs": 1.9,
+   "styleMs": 1.6,
+   "layouts": 2,
+   "styles": 5,
+   "perf": {
+    "bake": 0,
+    "light": 110,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     110
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/109.9ms(max 109.9)",
+    "texImage2D:2x/49.2ms(max 27.9)",
+    "useProgram:2x/0.1ms(max 0.1)",
+    "uniformMatrix3fv:2x/0.1ms(max 0.1)",
+    "activeTexture:2x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "zoom:on",
+   "busyMs": 213.7,
+   "firstDrawMs": 6.5,
+   "long": 1,
+   "longSumMs": 213,
+   "longMaxMs": 213,
+   "loafBlockMs": 163.7,
+   "frames": 41,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 233.3,
+   "over50": 2,
+   "draws": 2,
+   "glCpuMs": 207.1,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 207,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 0,
+   "taskMs": 254.7,
+   "scriptMs": 210.6,
+   "layoutMs": 0.7,
+   "styleMs": 2.3,
+   "layouts": 2,
+   "styles": 18,
+   "perf": {
+    "bake": 0,
+    "light": 207,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "840x591",
+     207
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/207ms(max 207)",
+    "uniform2f:2x/0.1ms(max 0.1)",
+    "activeTexture:2x/0ms(max 0)",
+    "texImage2D:2x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)"
+   ]
+  },
+  {
+   "name": "zoom:off",
+   "busyMs": 97.1,
+   "firstDrawMs": 7.4,
+   "long": 1,
+   "longSumMs": 94,
+   "longMaxMs": 94,
+   "loafBlockMs": 46.5,
+   "frames": 74,
+   "frameP50": 16.7,
+   "frameP95": 16.8,
+   "frameMax": 83.3,
+   "over50": 3,
+   "draws": 2,
+   "glCpuMs": 89.6,
+   "link": 0,
+   "linkStatus": 0,
+   "tex": 0,
+   "mip": 0,
+   "rp": 89.6,
+   "drawMsSum": 0,
+   "drawMsMax": 0,
+   "raf": 0,
+   "taskMs": 124.3,
+   "scriptMs": 94.8,
+   "layoutMs": 1.1,
+   "styleMs": 1.8,
+   "layouts": 3,
+   "styles": 18,
+   "perf": {
+    "bake": 0,
+    "light": 90,
+    "compile": {
+     "beton0": 13,
+     "blit0": 5,
+     "beton1": 4,
+     "mrt-stuk0": 6,
+     "light0": 10,
+     "mrt-marmorino0": 11,
+     "trav0": 17,
+     "mrt-seta0": 6,
+     "mrt-encanto0": 4,
+     "mrt-magictouch0": 4
+    }
+   },
+   "rpLog": [
+    [
+     "560x394",
+     90
+    ]
+   ],
+   "topGl": [
+    "readPixels:1x/89.6ms(max 89.6)",
+    "activeTexture:2x/0ms(max 0)",
+    "texImage2D:2x/0ms(max 0)",
+    "bindFramebuffer:3x/0ms(max 0)",
+    "framebufferTexture2D:1x/0ms(max 0)"
+   ]
+  }
+ ],
+ "final": {
+  "heapMB": 2.2,
+  "heapTotalMB": 3.1,
+  "nodes": 5425,
+  "docs": 7,
+  "net": {
+   "n": 58,
+   "bytes": 988159,
+   "byType": {
+    "1:8861/": 40437,
+    "css": 49969,
+    "woff2": 60795,
+    "webp": 774817,
+    "js": 62141
+   }
+  },
+  "glContexts": 2
+ }
+}
