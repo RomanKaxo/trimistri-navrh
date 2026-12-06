@@ -1006,6 +1006,18 @@ void main(){
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); redraw(); }, 150); });
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); dropCard(); buildCard(); });
     if (detail) detail.addEventListener('webglcontextlost', e => { e.preventDefault(); detail.hidden = true; det = null; });
+    /* po prvním zobrazení se shadery ostatních technik přeloží na pozadí, po jednom, aby přepnutí stěrky nečekalo na překlad */
+    const idle = f => (window.requestIdleCallback ? window.requestIdleCallback(() => f(), { timeout: 3000 }) : f());
+    const warm = () => {
+      const techs = [...form.querySelectorAll('input[name="technika"]')].map(i => i.value); let n = 0;
+      const next = () => {
+        if (lost || !room || n >= techs.length) return;
+        const s = read(), m = matState(Object.assign({}, s, { tech: techs[n++] }));
+        Promise.all([room.prepare(m).catch(() => {}), det ? det.prepare(m).catch(() => {}) : 0]).then(() => setTimeout(idle, 450, next));
+      };
+      next();
+    };
+    setTimeout(idle, 2500, warm);
     /* překlad shaderu techniky předem při najetí nebo fokusu, přepnutí je pak okamžité */
     form.querySelectorAll('input[name="technika"]').forEach(i => {
       const pre = () => { const s = read(); if (!room) return; const m = matState(Object.assign({}, s, { tech: i.value })); room.prepare(m).catch(() => {}); if (det) det.prepare(m).catch(() => {}); };
