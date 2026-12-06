@@ -832,11 +832,11 @@ void main(){
   }
 
   /* lehčí režim pro slabší grafiku (integrovaná karta, málo jader nebo paměti, pomalé první vykreslení): menší plátno, kratší přechod */
-  let lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  let lite = !((navigator.hardwareConcurrency || 0) >= 8 && (navigator.deviceMemory || 0) >= 8);
   const goLite = () => { if (lite) return; lite = true; if (room && current) { size(); redraw(); } };
   function size() {
     const z = stage.classList.contains('is-zoom');
-    const w = Math.round(Math.min(z ? (lite ? 1400 : 2048) : (lite ? 720 : 1280), (z ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, lite ? 1 : 2)));
+    const w = Math.round(Math.min(z ? (lite ? 1400 : 2048) : (lite ? (['travertino', 'encanto', 'magictouch'].includes((picked('technika') || {}).value) ? 560 : 720) : 1280), (z ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, lite ? 1 : 2)));
     const h = Math.round(w * 900 / 1280);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     sizeDetail();
