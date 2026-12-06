@@ -1023,6 +1023,8 @@ void main(){
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); redraw(); }, 150); });
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); dropCard(); buildCard(); });
     if (detail) detail.addEventListener('webglcontextlost', e => { e.preventDefault(); detail.hidden = true; det = null; });
+    /* při zavření nebo obnovení stránky se hned uvolní grafika a zastaví kreslení, ať se prohlížeč nezasekne */
+    addEventListener('pagehide', () => { cancelAnimationFrame(raf); cancelAnimationFrame(lraf); [canvas, detail].forEach(c => { try { const g = c && (c.getContext('webgl') || null); const x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { /* už uvolněno */ } }); });
     /* po prvním zobrazení se shadery ostatních technik přeloží na pozadí, po jednom, aby přepnutí stěrky nečekalo na překlad */
     const idle = f => (window.requestIdleCallback ? window.requestIdleCallback(() => f(), { timeout: 3000 }) : f());
     const warm = () => {
