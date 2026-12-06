@@ -832,7 +832,7 @@ void main(){
   }
 
   /* lehčí režim pro slabší grafiku (integrovaná karta, málo jader nebo paměti, pomalé první vykreslení): menší plátno, kratší přechod */
-  let lite = !((navigator.hardwareConcurrency || 0) >= 8 && (navigator.deviceMemory || 0) >= 8);
+  let lite = /[?&]lite=1/.test(location.search); /* lehký režim jen na požádání (?lite=1), automatika dělala na některých počítačích chyby */
   const goLite = () => { if (lite) return; lite = true; if (room && current) { size(); redraw(); } };
   function size() {
     const z = stage.classList.contains('is-zoom');
@@ -988,7 +988,7 @@ void main(){
     const instant = first || (roomChanged && prev) || reduce.matches;
     const hasPrev = room.draw(mat, env, !instant);
     detReady = det ? det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
-    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); if (perf.first > 3500 || perf.bake > 1200) goLite(); }
+    if (first) { stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
     if (instant || !hasPrev) { reveal = 1; room.present(1, env); if (first) { size(); redraw(); } settled(); } else animate();
   }
   const fail = e => { if (e && window.console) console.error('vzornik:', e && e.message ? e.message : e); root.classList.add('vzornik--static'); stage.classList.remove('is-loading'); buildCard(); };
@@ -1026,7 +1026,6 @@ void main(){
       };
       next();
     };
-    setTimeout(idle, 2500, warm);
     /* překlad shaderu techniky předem při najetí nebo fokusu, přepnutí je pak okamžité */
     form.querySelectorAll('input[name="technika"]').forEach(i => {
       const pre = () => { const s = read(); if (!room) return; const m = matState(Object.assign({}, s, { tech: i.value })); room.prepare(m).catch(() => {}); if (det) det.prepare(m).catch(() => {}); };
