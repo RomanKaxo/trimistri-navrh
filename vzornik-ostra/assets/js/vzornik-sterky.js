@@ -832,7 +832,8 @@ void main(){
   }
 
   /* lehčí režim pro slabší grafiku (integrovaná karta, málo jader nebo paměti, pomalé první vykreslení): menší plátno, kratší přechod */
-  let lite = /[?&]lite=1/.test(location.search); /* lehký režim jen na požádání (?lite=1), automatika dělala na některých počítačích chyby */
+  const softGL = (() => { try { const g = document.createElement('canvas').getContext('webgl'), x = g && g.getExtension('WEBGL_debug_renderer_info'); return !!x && /swiftshader|software|llvmpipe|basic render|microsoft/i.test(String(g.getParameter(x.UNMASKED_RENDERER_WEBGL))); } catch (e) { return false; } })();
+  let lite = softGL || /[?&]lite=1/.test(location.search); /* lehký režim jen při softwarovém vykreslování (bez grafické karty) nebo na požádání */ /* lehký režim jen na požádání (?lite=1), automatika dělala na některých počítačích chyby */
   const goLite = () => { if (lite) return; lite = true; if (room && current) { size(); redraw(); } };
   function size() {
     const z = stage.classList.contains('is-zoom');
