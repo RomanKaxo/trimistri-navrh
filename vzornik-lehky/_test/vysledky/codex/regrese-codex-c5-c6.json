@@ -1,0 +1,143 @@
+{
+ "label": "codex-c5-c6",
+ "base": "http://127.0.0.1:8843",
+ "time": "2026-12-07T10:35:29.062Z",
+ "results": [
+  {
+   "id": "c5",
+   "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+   "ok": true,
+   "ms": 30259,
+   "checks": [
+    {
+     "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+     "ok": true,
+     "info": {
+      "cw": 1280,
+      "bake": "room:2048x1024"
+     }
+    },
+    {
+     "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+     "ok": true,
+     "info": {
+      "cw": 1024,
+      "lite": true,
+      "bake": "room:1024x512"
+     }
+    },
+    {
+     "n": "po opakovaně pomalém vykreslení se zapne lehký režim",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "cls": true,
+      "cw": 1024,
+      "gpu": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "errs": []
+     }
+    },
+    {
+     "n": "plátno se zmenšilo na 1024 px",
+     "ok": true,
+     "info": 1024
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    },
+    {
+     "n": "rychlá grafika lehký režim nezapne",
+     "ok": true,
+     "info": false
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+   "ok": true,
+   "ms": 6790,
+   "checks": [
+    {
+     "n": "překlady proběhly (aspoň 3)",
+     "ok": true,
+     "info": 6
+    },
+    {
+     "n": "žádné dva překlady se nepřekrývají",
+     "ok": true,
+     "info": {
+      "over": 0,
+      "sp": [
+       [
+        2322,
+        2672,
+        "room:bake"
+       ],
+       [
+        2672,
+        3024,
+        "room:light"
+       ],
+       [
+        3024,
+        3376,
+        "room:bake"
+       ],
+       [
+        3842,
+        4193,
+        "room:bake"
+       ],
+       [
+        4661,
+        5013,
+        "detail:bake"
+       ],
+       [
+        5013,
+        5366,
+        "detail:light"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (štuk)",
+     "ok": true,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": false,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    }
+   ]
+  }
+ ]
+}

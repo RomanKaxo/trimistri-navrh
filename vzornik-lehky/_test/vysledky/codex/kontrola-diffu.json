@@ -1,0 +1,27 @@
+[
+  {
+    "patch": "01-zastarala-lupa.diff",
+    "applies_to_original": true,
+    "output": ""
+  },
+  {
+    "patch": "02-brana-prekladu.diff",
+    "applies_to_original": true,
+    "output": ""
+  },
+  {
+    "patch": "03-limit-gpu.diff",
+    "applies_to_original": true,
+    "output": ""
+  },
+  {
+    "patch": "04-prekresleni-pres-plan.diff",
+    "applies_to_original": true,
+    "output": ""
+  },
+  {
+    "patch": "05-zruseni-predprekladu.diff",
+    "applies_to_original": true,
+    "output": ""
+  }
+]

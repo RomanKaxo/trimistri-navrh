@@ -1,0 +1,25 @@
+{
+ "label": "lehky-rev2",
+ "base": "http://127.0.0.1:8843",
+ "time": "2026-12-07T10:45:10.949Z",
+ "results": [
+  {
+   "id": "c10",
+   "title": "Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)",
+   "ok": true,
+   "ms": 10674,
+   "checks": [
+    {
+     "n": "encanto se nepřeložilo (jediné pečení v místnosti je štuk)",
+     "ok": true,
+     "info": [
+      "room:bake",
+      "room:light",
+      "detail:bake",
+      "detail:light"
+     ]
+    }
+   ]
+  }
+ ]
+}

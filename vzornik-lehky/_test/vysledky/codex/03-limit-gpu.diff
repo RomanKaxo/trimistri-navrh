@@ -1,0 +1,29 @@
+--- a/vzornik-lehky/assets/js/vzornik-sterky.js
++++ b/vzornik-lehky/assets/js/vzornik-sterky.js
+@@ -449,7 +449,7 @@
+       if (!tqq) return true;
+       try {
+         if (gl.isContextLost()) { tqq = null; return true; }
+-        if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) { if (performance.now() - tqT < GPU_WAIT_MAX) return false; tqq = null; return true; }
++        if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) return false;
+         const dis = gl.getParameter(tq.GPU_DISJOINT_EXT), ns = tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_EXT);
+         tq.deleteQueryEXT(tqq); tqq = null;
+         if (!dis) {
+@@ -1009,7 +1009,16 @@
+     if (running && !want.first) { const w = runT0 + SUPERSEDE - now; if (w > 0) { tTime = setTimeout(() => { tTime = 0; schedule(); }, w); return; } }
+     const wait = want.first ? 0 : busyUntil - now;
+     if (wait > 4) tTime = setTimeout(() => { tTime = 0; schedule(); }, wait);
+-    else if (!want.first && room && !room.gpuIdle() && now - want.t < GPU_WAIT_MAX) tRaf = requestAnimationFrame(() => { tRaf = 0; schedule(); }); /* grafika ještě dělá předchozí volbu */
++    else if (!want.first && room && !room.gpuIdle()) {
++      if (now - want.t >= GPU_WAIT_MAX) {
++        want = null; seq++; lost = true;
++        fail(new Error('Grafika nedokončila předchozí vykreslení'));
++        const x = room.gl.getExtension('WEBGL_lose_context');
++        if (x) x.loseContext();
++        return;
++      }
++      tTime = setTimeout(() => { tTime = 0; schedule(); }, 50);
++    }
+     else tRaf = requestAnimationFrame(() => { tRaf = 0; go(); });
+   }
+   async function go() {

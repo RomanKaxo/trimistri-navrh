@@ -1,0 +1,11 @@
+--- a/vzornik-lehky/assets/js/vzornik-sterky.js
++++ b/vzornik-lehky/assets/js/vzornik-sterky.js
+@@ -992,7 +992,7 @@
+   function redraw() {
+     if (!room || !mat || !env || lost) return;
+     cancelAnimationFrame(raf); reveal = 1;
+-    room.draw(mat, env, false); room.present(1, env); drawDetail();
++    apply(false, true); /* i zoom, resize a lehký režim počkají na GPU */
+   }
+ 
+   /* Plán vykreslování. Každá volba hned změní text, výběr a poptávku, ale na grafiku se pošle jen POSLEDNÍ volba: při rychlém klikání se

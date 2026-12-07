@@ -1,0 +1,116 @@
+{
+ "label": "lehky-rev",
+ "base": "http://127.0.0.1:8843",
+ "time": "2026-12-07T10:43:44.027Z",
+ "results": [
+  {
+   "id": "c7",
+   "title": "Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne",
+   "ok": true,
+   "ms": 6363,
+   "checks": [
+    {
+     "n": "lupa zůstala zapnutá",
+     "ok": true,
+     "info": {
+      "hidden": false,
+      "draws": 1,
+      "err": []
+     }
+    },
+    {
+     "n": "lupa se vykreslila",
+     "ok": true,
+     "info": {
+      "hidden": false,
+      "draws": 1,
+      "err": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": "Dotaz grafiky, který nedodá výsledek: uvolní se, zapne se lehký režim a po dvou případech se plán řídí časem",
+   "ok": true,
+   "ms": 6459,
+   "checks": [
+    {
+     "n": "druhé vykreslení počkalo na limit (aspoň 2,8 s po prvním)",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3391,
+       6430
+      ]
+     }
+    },
+    {
+     "n": "nedokončený dotaz se smazal",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3391,
+       6430
+      ]
+     }
+    },
+    {
+     "n": "zapnul se lehký režim",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3391,
+       6430
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": "Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká",
+   "ok": true,
+   "ms": 3407,
+   "checks": [
+    {
+     "n": "zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první",
+     "ok": true,
+     "info": 1
+    },
+    {
+     "n": "překreslení po zoomu nakonec proběhlo",
+     "ok": true,
+     "info": {
+      "n": 2,
+      "zoom": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Předběžný překlad opuštěné položky se vynechá (čeká za jiným překladem)",
+   "ok": true,
+   "ms": 8306,
+   "checks": [
+    {
+     "n": "encanto se nepřeložilo (pečení encanta by byl druhý program pečení v místnosti)",
+     "ok": true,
+     "info": [
+      "room:bake",
+      "room:light",
+      "detail:bake",
+      "detail:light"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -370,6 +370,67 @@ await T('c6', 'Překlady po jednom: dva shadery se nepřekládají zároveň a p
   await o.close();
 });
 
+
+await T('c7', 'Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne', async chk => {
+  const o = await open({ mrt: true, compileMs: 350 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`, 20000); await o.quiet(900); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  await burst(o, ['stuk'], 0);
+  await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk'`, 20000);
+  await burst(o, ['seta'], 0);
+  await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'seta' && !window.__vzornik.state.pending`, 30000); await o.quiet(1200);
+  const r = await o.mk(() => ({ hidden: document.querySelector('[data-vzornik-detail]').hidden, draws: window.__mk.count('detail', 'draw'), err: window.__mk.errors }));
+  chk('lupa zůstala zapnutá', r.hidden === false, r);
+  chk('lupa se vykreslila', r.draws >= 1, r);
+  await o.close();
+});
+
+await T('c8', 'Dotaz grafiky, který nedodá výsledek: uvolní se po limitu a zapne se lehký režim', async chk => {
+  const o = await open({ mrt: true, timer: true, gpuMs: 0 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`, 20000); await o.quiet(900); await idleState(o);
+  await o.mk(() => { window.__mk.cfg.gpuMs = 6000; window.__mk.reset(); });
+  const t0 = Date.now();
+  await burst(o, ['stuk'], 0); await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk'`, 20000);
+  await burst(o, ['seta'], 0); await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'seta'`, 30000);
+  const dt = Date.now() - t0;
+  const r = await o.mk(() => ({ lite: window.__vzornik.state.lite, qDel: window.__mk.qDel, draws: window.__mk.events.filter(e => e.ctx === 'room' && e.fbo && e.cls === 'light').map(e => Math.round(e.t)) }));
+  chk('druhé vykreslení počkalo na limit (aspoň 2,8 s po prvním)', r.draws.length >= 2 && r.draws[1] - r.draws[0] >= 2800, r);
+  chk('nedokončený dotaz se smazal', r.qDel >= 1, r);
+  chk('zapnul se lehký režim', r.lite === true, r);
+  await o.mk(() => { window.__mk.cfg.gpuMs = 0; });
+  await o.close();
+});
+
+await T('c9', 'Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká', async chk => {
+  const o = await open({ mrt: true, timer: true, gpuMs: 0 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`, 20000); await o.quiet(900); await idleState(o);
+  await o.mk(() => { window.__mk.cfg.gpuMs = 1500; window.__mk.reset(); });
+  await burst(o, ['stuk'], 0); await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk'`, 20000);
+  await o.mk(() => document.querySelector('[data-vzornik-zoom]').click());
+  await sleep(400);
+  const early = await o.mk(() => window.__mk.events.filter(e => e.ctx === 'room' && e.fbo && e.cls === 'light').length);
+  chk('zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první', early === 1, early);
+  await o.waitFor(`window.__mk.events.filter(e => e.ctx === 'room' && e.fbo && e.cls === 'light').length >= 2`, 20000);
+  const late = await o.mk(() => ({ n: window.__mk.events.filter(e => e.ctx === 'room' && e.fbo && e.cls === 'light').length, zoom: document.querySelector('.tm-vz-stage').classList.contains('is-zoom') }));
+  chk('překreslení po zoomu nakonec proběhlo', late.n >= 2 && late.zoom, late);
+  await o.mk(() => { window.__mk.cfg.gpuMs = 0; });
+  await o.close();
+});
+
+await T('c10', 'Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)', async chk => {
+  const o = await open({ mrt: true, compileMs: 900 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`, 20000); await o.quiet(900); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  /* po vykreslení štuku se ještě 1,8 s překládá jeho lupa (brána obsazená); zastavení nad encantem (350 ms) předpřeklad zařadí, odchod ho má zrušit */
+  await o.mk(() => { document.querySelector('input[name="technika"][value="stuk"]').click(); });
+  await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk' && !window.__vzornik.state.pending`, 30000);
+  await o.mk(() => new Promise(res => { const l = document.querySelector('input[name="technika"][value="encanto"]').closest('label'); l.dispatchEvent(new PointerEvent('pointerenter')); setTimeout(() => { l.dispatchEvent(new PointerEvent('pointerleave')); res(); }, 700); }));
+  await sleep(5000);
+  const l = await o.mk(() => window.__mk.links.map(x => x.ctx + ':' + x.cls));
+  chk('encanto se nepřeložilo (jediné pečení v místnosti je štuk)', l.filter(x => x.startsWith('room:bake')).length === 1, l);
+  await o.close();
+});
+
 await browser.close();
 const outDir = path.join(HERE, 'vysledky'); fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `regrese-${label}.json`), JSON.stringify({ label, base, time: new Date().toISOString(), results }, null, 1));

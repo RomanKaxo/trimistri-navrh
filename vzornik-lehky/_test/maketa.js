@@ -8,10 +8,10 @@
 (() => {
   const CFG = Object.assign({ units: 8, mrt: false, mrtFail: false, drawBuffers: 4, compileMs: 0 }, window.__MK || {});
   const mk = window.__mk = {
-    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [], links: [], spans: [], spans: [],
+    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [], links: [], spans: [], qDel: 0, queries: 0,
     n: { room: {}, detail: {}, other: {} },
     count(ctx, cls) { return (this.n[ctx] || {})[cls] || 0; },
-    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.links = []; this.spans = []; this.n = { room: {}, detail: {}, other: {} }; },
+    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.links = []; this.spans = []; this.qDel = 0; this.queries = 0; this.n = { room: {}, detail: {}, other: {} }; },
     uploadsOf(name, ctx) { return this.uploads.filter(u => u.name === name && (!ctx || u.ctx === ctx)).length; },
     loadsOf(name) { return Object.entries(this.imgLoads).filter(([u]) => u.split('?')[0].endsWith(name)).reduce((s, [, n]) => s + n, 0); }
   };
@@ -40,7 +40,7 @@
       WEBGL_draw_buffers: CFG.mrt ? { COLOR_ATTACHMENT0_WEBGL: 0x8CE0, COLOR_ATTACHMENT1_WEBGL: 0x8CE1, COLOR_ATTACHMENT2_WEBGL: 0x8CE2, COLOR_ATTACHMENT3_WEBGL: 0x8CE3, MAX_DRAW_BUFFERS_WEBGL: 0x8824, drawBuffersWEBGL() { S.drawBuffers = true; } } : null,
       EXT_disjoint_timer_query: CFG.timer ? { TIME_ELAPSED_EXT: 0x88BF, QUERY_RESULT_EXT: 0x8866, QUERY_RESULT_AVAILABLE_EXT: 0x8867, GPU_DISJOINT_EXT: 0x8FBB,
         createQueryEXT: () => ({ t0: 0, t1: 0 }), beginQueryEXT(t, q) { q.t0 = performance.now(); S.q = q; }, endQueryEXT() { if (S.q) S.q.t1 = performance.now(); mk.queries = (mk.queries || 0) + 1; },
-        getQueryObjectEXT(q, p) { return p === 0x8867 ? performance.now() >= q.t1 + CFG.gpuMs : CFG.gpuMs * 1e6; }, deleteQueryEXT() { } } : null,
+        getQueryObjectEXT(q, p) { return p === 0x8867 ? performance.now() >= q.t1 + CFG.gpuMs : CFG.gpuMs * 1e6; }, deleteQueryEXT() { mk.qDel++; } } : null,
       WEBGL_lose_context: {
         loseContext() { if (lost) return; lost = true; const e = new Event('webglcontextlost', { cancelable: true }); cv.dispatchEvent(e); },
         restoreContext() { if (!lost) return; setTimeout(() => { lost = false; epoch++; S.unit = 0; S.units = {}; S.fbo = null; S.prog = null; cv.dispatchEvent(new Event('webglcontextrestored')); }, 0); }

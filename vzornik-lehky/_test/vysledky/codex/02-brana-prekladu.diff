@@ -1,0 +1,33 @@
+--- a/vzornik-lehky/assets/js/vzornik-sterky.js
++++ b/vzornik-lehky/assets/js/vzornik-sterky.js
+@@ -389,10 +389,19 @@
+       return (progs[name] = new Promise((res, rej) => {
+         /* řetěz nesmí zůstat viset: výjimka nebo zamčený kontext uvolní bránu a řetěz pokračuje */
+         compileGate = compileGate.then(() => new Promise(next => {
+-          let freed = false; const free = () => { if (!freed) { freed = true; next(); } };
++          let freed = false, expired = false, deadline = 0;
++          const free = () => { if (!freed) { freed = true; clearTimeout(deadline); next(); } };
+           try {
++            if (lost || gl.isContextLost()) { delete reqs[name]; free(); rej(new Error('lost')); return; }
+             if (reqs[name].every(f => f())) { delete progs[name]; delete reqs[name]; const e = new Error('zastaralé'); e.stale = true; free(); rej(e); return; }
+-            setTimeout(free, GATE_MAX); /* zaseknutý překlad nesmí zablokovat ostatní */
++            deadline = setTimeout(() => {
++              expired = true;
++              const e = new Error('Překlad shaderu překročil bezpečný limit');
++              rej(e); want = null; seq++; lost = true; fail(e);
++              // Bránu uvolní až skutečné dokončení nebo ztráta kontextu.
++              const x = gl.getExtension('WEBGL_lose_context');
++              if (x) x.loseContext();
++            }, GATE_MAX);
+             const t0 = performance.now();
+             const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+             const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
+@@ -410,7 +419,7 @@
+                 res({ pr, U });
+               } catch (e) { rej(e); }
+             };
+-            if (par) { const poll = () => { try { if (gl.isContextLost()) { free(); delete reqs[name]; rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); } catch (e) { free(); delete reqs[name]; rej(e); } }; poll(); } else done();
++            if (par) { const poll = () => { try { if (gl.isContextLost()) { free(); delete reqs[name]; rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, expired ? 250 : 16); } catch (e) { free(); delete reqs[name]; rej(e); } }; poll(); } else done();
+           } catch (e) { delete reqs[name]; free(); rej(e); }
+         })).catch(() => { });
+       }));

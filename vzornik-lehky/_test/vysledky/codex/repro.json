@@ -1,0 +1,78 @@
+[
+  {
+    "test": "stale-detail",
+    "current": "seta",
+    "detailHidden": true,
+    "detailDraws": 0,
+    "links": [
+      {
+        "ctx": "room",
+        "cls": "bake",
+        "t": 581.9000000003725,
+        "travConst": false,
+        "modeConst": null,
+        "len": 9477
+      },
+      {
+        "ctx": "room",
+        "cls": "light",
+        "t": 932.2000000001863,
+        "travConst": false,
+        "modeConst": null,
+        "len": 6211
+      },
+      {
+        "ctx": "detail",
+        "cls": "bake",
+        "t": 1284,
+        "travConst": false,
+        "modeConst": null,
+        "len": 9477
+      },
+      {
+        "ctx": "room",
+        "cls": "bake",
+        "t": 1739.4000000003725,
+        "travConst": false,
+        "modeConst": null,
+        "len": 5798
+      }
+    ]
+  },
+  {
+    "test": "gpu-timeout",
+    "draws": [
+      3140.9000000003725,
+      6172.600000000559
+    ],
+    "gpuMs": 4000,
+    "gap": 3031.7000000001863
+  },
+  {
+    "test": "zoom-bypass",
+    "draws": [
+      3138.800000000745,
+      3145.9000000003725
+    ],
+    "gpuMs": 4000,
+    "gap": 7.099999999627471
+  },
+  {
+    "test": "compile-gate-timeout",
+    "links": [
+      {
+        "ctx": "room",
+        "cls": "bake",
+        "t": 525.6000000005588
+      },
+      {
+        "ctx": "room",
+        "cls": "light",
+        "t": 20527.10000000056
+      }
+    ],
+    "spans": [],
+    "compileMs": 21000,
+    "overlap": true
+  }
+]
