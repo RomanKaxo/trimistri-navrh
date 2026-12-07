@@ -1000,6 +1000,8 @@ void main(){
   function redraw() {
     if (!room || !mat || !env || lost) return;
     cancelAnimationFrame(raf); reveal = 1;
+    /* zoom, změna velikosti a lehký režim nejdou mimo plán: když se ještě něco plánuje nebo grafika dělá předchozí práci, překreslení se zařadí jako poslední volba */
+    if (want || running || !room.gpuIdle()) { apply(false, true); return; }
     room.draw(mat, env, false); room.present(1, env); drawDetail();
   }
 
