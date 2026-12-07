@@ -330,6 +330,7 @@ void main(){
   const lin = c => c.map(v => Math.pow(v, 2.2));
   const mixc = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 
+  let compileGate = Promise.resolve(); /* řetěz překladů shaderů, jeden naráz */
   const cache = {}, imgs = {};
   /* Obrázek se načte jednou podle URL a sdílí se mezi voláními a oběma WebGL kontexty (každý si ho nahraje do vlastní textury jednou).
      Nepovedené načtení se z cache vyřadí, aby další výběr zkusil stažení znovu. */
@@ -379,27 +380,37 @@ void main(){
     const mrtBad = {}; /* technika, jejíž program s více cíli se nepřeložil: peče se po jedné mapě */
     const useMrt = m => mrt && !mrtBad[m.id];
 
-    /* programy se překládají až při první potřebě a bez blokování stránky (KHR_parallel_shader_compile, kde je) */
-    const progs = {};
-    const build = (name, src) => progs[name] || (progs[name] = new Promise((res, rej) => {
-      const t0 = performance.now();
-      const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-      const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
-      const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
-      const done = () => {
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-          const msg = 'vzornik shader ' + name + ': ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(pr) || 'chyba');
-          if (!gl.isContextLost()) console.error(msg);
-          rej(new Error(msg)); return;
-        }
-        const loc = {}; const U = n => (n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(pr, n)));
-        perf.compile[name + mode] = Math.round(performance.now() - t0);
-        res({ pr, U });
-      };
-      if (par) { const poll = () => { if (gl.isContextLost()) rej(new Error('lost')); else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); }; poll(); } else done();
-    }));
+    /* programy se překládají až při první potřebě, po jednom napříč oběma kontexty (compileGate: dva překlady naráz vytíží všechna jádra ovladače)
+       a bez blokování stránky (KHR_parallel_shader_compile, kde je). Překlad zastaralé volby, který ještě nezačal, se vynechá (stale). */
+    const progs = {}, reqs = {}; /* reqs: kdo program potřebuje; vynechá se jen když jsou zastaralí všichni */
+    const build = (name, src, stale) => {
+      (reqs[name] = reqs[name] || []).push(stale || (() => false));
+      return progs[name] || (progs[name] = new Promise((res, rej) => {
+      compileGate = compileGate.then(() => new Promise(next => {
+        if (reqs[name].every(f => f())) { delete progs[name]; delete reqs[name]; const e = new Error('zastaralé'); e.stale = true; rej(e); next(); return; }
+        let freed = false; const free = () => { if (!freed) { freed = true; next(); } };
+        setTimeout(free, GATE_MAX); /* zaseknutý překlad nesmí zablokovat ostatní */
+        const t0 = performance.now();
+        const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+        const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
+        const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+        const done = () => {
+          free();
+          if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+            const msg = 'vzornik shader ' + name + ': ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(pr) || 'chyba');
+            if (!gl.isContextLost()) console.error(msg);
+            rej(new Error(msg)); return;
+          }
+          const loc = {}; const U = n => (n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(pr, n)));
+          perf.compile[name + mode] = Math.round(performance.now() - t0);
+          res({ pr, U });
+        };
+        if (par) { const poll = () => { if (gl.isContextLost()) { free(); rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); }; poll(); } else done();
+      }));
+      }));
+    };
     const ready = {};
-    const need = (name, src) => build(name, src).then(p => { ready[name] = p; return p; });
+    const need = (name, src, stale) => build(name, src, stale).then(p => { ready[name] = p; return p; });
 
     /* textury mají pevné jednotky, jen 0–7 (WebGL jich zaručuje osm): 0 plate, 1 maska, 2 foto betonu nebo travertina
        (každé má vlastní texturu, před kreslením se na jednotku 2 připojí ta správná), 3–5 mapy materiálu, 6–7 snímky */
@@ -453,16 +464,16 @@ void main(){
     };
     const srcOf = m => (m.trav ? ['trav', travSrc()] : m.legacy ? ['beton', FRAG_BETON] : useMrt(m) ? ['mrt-' + m.id, MAT.HEAD_MRT + MAT.T[m.id]] : ['mat-' + m.id, MAT.HEAD + MAT.T[m.id]]);
     /* když ovladač variantu s více cíli nepřeloží, použije se původní pečení po jedné mapě */
-    const needSrc = m => { const sr = srcOf(m); return need(...sr).catch(err => { if (sr[0].startsWith('mrt-')) { mrtBad[m.id] = true; return need(...srcOf(m)); } throw err; }); };
+    const needSrc = (m, stale) => { const sr = srcOf(m); return need(...sr, stale).catch(err => { if (!err.stale && sr[0].startsWith('mrt-')) { mrtBad[m.id] = true; return need(...srcOf(m), stale); } throw err; }); };
     let travOk = false;
     const isReady = m => !!(m && (m.trav ? ready.trav && travOk : m.legacy ? ready.beton && fotoOk : ready[matName(m)] && ready.light) && (mode || ready.blit));
-    function prepare(m) {
-      const jobs = [needSrc(m)];
+    function prepare(m, stale) {
+      const jobs = [needSrc(m, stale)];
       /* nahrání sdíleného (už načteného) obrázku do kontextu detailu až po prvním složení hlavního náhledu, ať ho nezdrží */
       if (m.trav) jobs.push(loadImg(IMG + 'travertino-foto.webp').then(img => (mode && !travOk ? afterPaint().then(() => img) : img)).then(img => { if (!travOk) { upload(2, img, tTrav); travOk = true; } }));
       else if (m.legacy) jobs.push(loadBeton().then(img => { if (!fotoOk) { upload(2, img, tFoto); fotoOk = true; } }));
-      else jobs.push(need('light', dbgSrc(mode ? LIGHT_DET : LIGHT_ROOM)));
-      if (!mode) jobs.push(need('blit', BLIT));
+      else jobs.push(need('light', dbgSrc(mode ? LIGHT_DET : LIGHT_ROOM), stale));
+      if (!mode) jobs.push(need('blit', BLIT, stale));
       return Promise.all(jobs);
     }
 
@@ -981,7 +992,7 @@ void main(){
      Dál platí jedna práce naráz: další pečení začne, až grafika dokončí předchozí (časovací dotaz EXT_disjoint_timer_query, kde je,
      bez čekání na výsledek), jinak po odstupu podle času předchozí práce. První volba a volba po klidu se vykreslí hned v nejbližším snímku. */
   let want = null, running = 0, runT0 = 0, tRaf = 0, tTime = 0, busyUntil = 0;
-  const GAP_MIN = 110, GAP_QUICK = 50, GAP_MAX = 450, GPU_WAIT_MAX = 3000, SUPERSEDE = 400;
+  const GAP_MIN = 110, GAP_QUICK = 50, GAP_MAX = 450, GPU_WAIT_MAX = 3000, SUPERSEDE = 400, GATE_MAX = 20000;
   function schedule() {
     if (tRaf || tTime || !want) return;
     const now = performance.now();
@@ -1026,7 +1037,7 @@ void main(){
       const m = matState(sel);
       let imgs = null;
       if (roomChanged) stage.classList.add('is-loading');
-      const jobs = [room.prepare(m)];
+      const jobs = [room.prepare(m, () => my !== seq)];
       if (roomChanged) jobs.push(loadRoom(sel.room, sel.light, sel.view).then(i => { imgs = i; }));
       await Promise.all(jobs);
       if (my !== seq) return; /* mezitím přišla novější volba */
@@ -1036,7 +1047,7 @@ void main(){
       cancelAnimationFrame(raf);
       const instant = first || quick || (roomChanged && prev) || reduce.matches;
       const hasPrev = room.draw(mat, env, !instant);
-      detReady = det ? det.prepare(m).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
+      detReady = det ? det.prepare(m, () => my !== seq).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
       const reveal1 = !live; /* první platně prezentovaný výsledek */
       if (reveal1) { live = true; stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
       if (instant || !hasPrev) {
