@@ -1,0 +1,19 @@
+PASS d1 Návrat k technice a odstínu použije cache bez pečení
+   + 0 nových pruhů v místnosti i detailu  [{"room":0,"detail":0,"cache":{"hits":4,"misses":4,"evictions":0},"err":[]}]
+   + alespoň 4 cache hity  [{"hits":4,"misses":4,"evictions":0}]
+   + bez chyby zdrojů  [[]]
+PASS d2 Změna světla a pohledu nepeče mapy
+   + žádné pečení ani readPixels  [{"bake":0,"rp":0}]
+PASS d3 Nedokončené mapy se při nové volbě zahodí
+   + pečení skončilo před 32. pruhem  [{"bake":4,"err":[],"stat":false}]
+   + bez chyby a statické náhrady  [{"bake":4,"err":[],"stat":false}]
+PASS d4 Cache průběžně uvolňuje staré mapy
+   + proběhlo uvolnění nejméně jedné staré sady  [{"hits":0,"misses":12,"evictions":6}]
+   + bez chyby zdrojů  [[]]
+PASS d5 Každý pruh čeká na skutečné dokončení předchozího
+   + aspoň 4 pruhy a mezi každými >= 110 ms  [[132.89999999850988,133.40000000037253,132.5]]
+   + zbytek starého pečení se zrušil  [4]
+PASS d6 Pruh visící na GPU zastaví další pečení po limitu
+   + odeslán pouze jeden pruh, lupa nezačala  [{"room":1,"detail":0}]
+
+6/6 testů prošlo (final-batch-6)

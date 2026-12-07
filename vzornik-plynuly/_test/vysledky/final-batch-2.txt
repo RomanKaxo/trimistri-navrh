@@ -1,0 +1,24 @@
+PASS b3 Pohyb nad travertinem nekreslí lupu; zoom posouvá; jiná technika má pohyblivé světlo
+   + počet vykreslení lupy při pohybu nad travertinem = 0 (dnes desítky)  [0]
+   + při zoomu se výřez posouvá s ukazatelem (transform-origin)  [["20% 25%","80% 70%"]]
+   + po přepnutí na marmorino se lupa při pohybu překresluje (pohyblivé světlo)  [71]
+   + opětovné travertino: pohyb opět nekreslí
+PASS b4a Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny
+   + místnost: 32 pruhů zapisuje 3 mapy  [{"roomBake":32,"roomTargets":96,"detBake":32,"detTargets":96,"allocs":["room:1024x512","room:1024x512","room:1024x512","detail:512x512","detail:512x512","detail:512x512"],"errors":[]}]
+   + detail: 32 pruhů zapisuje 3 mapy  [{"roomBake":32,"roomTargets":96,"detBake":32,"detTargets":96,"allocs":["room:1024x512","room:1024x512","room:1024x512","detail:512x512","detail:512x512","detail:512x512"],"errors":[]}]
+   + mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)  [["room:1024x512","room:1024x512","room:1024x512","detail:512x512","detail:512x512","detail:512x512"]]
+   + bez chyb jednotek a zdrojů  [[]]
+PASS b4b Pečení map: bez rozšíření původní tři průchody
+   + místnost 3 × 32 pruhů, detail 3 × 32 pruhů  [{"roomBake":96,"detBake":96,"allocs":["room:1024x512","room:1024x512","room:1024x512","detail:512x512","detail:512x512","detail:512x512"]}]
+   + mapy mají stejné rozměry  [["room:1024x512","room:1024x512","room:1024x512","detail:512x512","detail:512x512","detail:512x512"]]
+PASS b4c Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody
+   + náhradní cesta: 3 × 32 pruhů v místnosti i v detailu  [{"roomBake":96,"detBake":96}]
+   + marmorino je vykreslené, není statická náhrada  [false]
+PASS b5 Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední volbou
+   + po ztrátě se ukáže statická náhrada  [true]
+   + po obnově zmizí statická náhrada a vzorník je živý  [{"tech":"stuk","room":"obyvak","light":"","view":"","mixCol":["#2b2e30","#6b6e70","#c79e54"],"reveal":1,"live":true,"loading":false,"zoom":false,"stat":false,"cw":876,"ch":616,"dw":384,"summary":"Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj","hasCur":true}]
+   + vykreslená je poslední volba (štuk)  [stuk]
+   + po obnově se kreslí do nových zdrojů (žádné zdroje ze staré epochy)  [{"p":1,"err":[]}]
+   + další volba po obnově funguje
+
+5/5 testů prošlo (final-batch-2)

@@ -1,0 +1,441 @@
+{
+ "time": "2026-12-07T11:28:19.593Z",
+ "ref": "http://127.0.0.1:8850",
+ "nova": "http://127.0.0.1:8851",
+ "cfgs": {
+  "1440x900@1": {
+   "rows": [
+    {
+     "stav": "00-beton",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 180,
+      "h": 180,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "180/180"
+     ]
+    },
+    {
+     "stav": "01-stuk",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "02-marmorino",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "03-travertino",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "04-seta",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "05-encanto",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "06-magictouch",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "07-travertino-svisle",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "08-travertino-vodorovne",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "09-travertino-hladke",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "10-travertino-jemne",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "11-travertino-kov",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "12-marmorino-tyrkys",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "13-stuk-loznice-vecer",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "14-seta-pohled-noc",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "15-encanto-koupelna",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 180,
+      "h": 180,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "180/180"
+     ]
+    },
+    {
+     "stav": "16-beton-zpet",
+     "room": {
+      "w": 876,
+      "h": 616,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 180,
+      "h": 180,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "876/876",
+      "180/180"
+     ]
+    }
+   ],
+   "errors": {
+    "ref": [],
+    "nova": []
+   }
+  }
+ },
+ "worstMax": 0
+}

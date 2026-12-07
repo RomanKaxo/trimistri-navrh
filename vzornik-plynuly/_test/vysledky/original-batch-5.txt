@@ -1,0 +1,18 @@
+PASS c6 Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá
+   + překlady proběhly (aspoň 3)  [6]
+   + žádné dva překlady se nepřekrývají  [{"over":0,"sp":[[2400,2753,"room:bake"],[2754,3107,"room:light"],[3107,3460,"room:bake"],[3912,4265,"room:bake"],[4730,5084,"detail:bake"],[5084,5436,"detail:light"]]}]
+   + nakonec je vykreslená poslední volba (štuk)  [{"tech":"stuk","room":"obyvak","light":"","view":"","mixCol":["#2b2e30","#6b6e70","#c79e54"],"reveal":1,"live":true,"loading":false,"zoom":false,"stat":false,"cw":876,"ch":616,"dw":384,"summary":"Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj","hasCur":true}]
+PASS c7 Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne
+   + lupa zůstala zapnutá  [{"hidden":false,"draws":1,"err":[]}]
+   + lupa se vykreslila  [{"hidden":false,"draws":1,"err":[]}]
+PASS c8 Dotaz grafiky, který nedodá výsledek: uvolní se po limitu a zapne se lehký režim
+   + druhé vykreslení počkalo na limit (aspoň 2,8 s po prvním)  [{"lite":true,"qDel":2,"draws":[3382,6421]}]
+   + nedokončený dotaz se smazal  [{"lite":true,"qDel":2,"draws":[3382,6421]}]
+   + zapnul se lehký režim  [{"lite":true,"qDel":2,"draws":[3382,6421]}]
+PASS c9 Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká
+   + zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první  [1]
+   + překreslení po zoomu nakonec proběhlo  [{"n":2,"zoom":true}]
+PASS c10 Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)
+   + encanto se nepřeložilo (jediné pečení v místnosti je štuk)  [["room:bake","room:light","detail:bake","detail:light"]]
+
+5/5 testů prošlo (original-batch-5)

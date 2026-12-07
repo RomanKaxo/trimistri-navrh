@@ -1,0 +1,3203 @@
+{
+  "runs": 3,
+  "cpu": 4,
+  "rows": [
+    {
+      "group": "První volby technik",
+      "before": {
+        "max": 41.7,
+        "over33": 3,
+        "over50": 0,
+        "longTasks": 0
+      },
+      "after": {
+        "max": 19.7,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Návrat k technice",
+      "before": {
+        "max": 17.4,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      },
+      "after": {
+        "max": 17.3,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Nový odstín",
+      "before": {
+        "max": 17.3,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      },
+      "after": {
+        "max": 17.5,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Místnost",
+      "before": {
+        "max": 60.3,
+        "over33": 3,
+        "over50": 3,
+        "longTasks": 3
+      },
+      "after": {
+        "max": 18.7,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Světlo",
+      "before": {
+        "max": 40.2,
+        "over33": 3,
+        "over50": 0,
+        "longTasks": 0
+      },
+      "after": {
+        "max": 19.9,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Pohled",
+      "before": {
+        "max": 59.2,
+        "over33": 3,
+        "over50": 3,
+        "longTasks": 1
+      },
+      "after": {
+        "max": 19.6,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    },
+    {
+      "group": "Celkem",
+      "before": {
+        "max": 60.3,
+        "over33": 12,
+        "over50": 6,
+        "longTasks": 4
+      },
+      "after": {
+        "max": 19.9,
+        "over33": 0,
+        "over50": 0,
+        "longTasks": 0
+      }
+    }
+  ],
+  "beforeFiles": [
+    "hitches-final-before-4x-1.json",
+    "hitches-final-before-4x-2.json",
+    "hitches-final-before-4x-3.json"
+  ],
+  "afterFiles": [
+    "hitches-final-guard-4x-2.json",
+    "hitches-final-guard-4x-3.json",
+    "hitches-final-guard-4x-4.json"
+  ],
+  "cpu1": {
+    "actions": {
+      "max": 17.5,
+      "over33": 0,
+      "over50": 0,
+      "longTasks": 0
+    },
+    "startup": {
+      "max": 281,
+      "over33": 2,
+      "longTasks": [],
+      "first": 1747,
+      "warmMs": 1696
+    },
+    "perf": {
+      "cache": {
+        "hits": 0,
+        "misses": 25,
+        "evictions": 19
+      },
+      "init": 336.5,
+      "first": 1747,
+      "bake": 694,
+      "light": 0,
+      "gpu": 0.817952,
+      "gpuLog": [
+        0.18,
+        0.01,
+        0.01,
+        0.21,
+        0.01,
+        0.01,
+        0.01,
+        1.85,
+        16.27,
+        0.66,
+        5.38,
+        1.91,
+        1.03,
+        17.53,
+        2.45,
+        1.53,
+        1.97,
+        0.82
+      ],
+      "compile": {
+        "beton0": 3,
+        "blit0": 1,
+        "beton1": 1,
+        "mrt-stuk0": 5,
+        "light0": 4,
+        "mrt-stuk1": 1,
+        "light1": 2,
+        "mrt-marmorino0": 4,
+        "mrt-marmorino1": 1,
+        "trav0": 5,
+        "trav1": 5,
+        "mrt-seta0": 3,
+        "mrt-seta1": 0,
+        "mrt-encanto0": 3,
+        "mrt-encanto1": 0,
+        "mrt-magictouch0": 3,
+        "mrt-magictouch1": 0
+      },
+      "frames": 0,
+      "frameMs": 0,
+      "glInfo": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4060 Ti (0x00002803)), NVIDIA)",
+        "ext": [
+          "ANGLE_instanced_arrays",
+          "EXT_blend_minmax",
+          "EXT_clip_control",
+          "EXT_color_buffer_half_float",
+          "EXT_depth_clamp",
+          "EXT_disjoint_timer_query",
+          "EXT_float_blend",
+          "EXT_frag_depth",
+          "EXT_polygon_offset_clamp",
+          "EXT_shader_texture_lod",
+          "EXT_texture_compression_bptc",
+          "EXT_texture_compression_rgtc",
+          "EXT_texture_filter_anisotropic",
+          "EXT_texture_mirror_clamp_to_edge",
+          "EXT_sRGB",
+          "OES_element_index_uint",
+          "OES_fbo_render_mipmap",
+          "OES_standard_derivatives",
+          "OES_texture_float",
+          "OES_texture_float_linear",
+          "OES_texture_half_float",
+          "OES_texture_half_float_linear",
+          "OES_vertex_array_object",
+          "WEBGL_blend_func_extended",
+          "WEBGL_color_buffer_float",
+          "WEBGL_compressed_texture_s3tc",
+          "WEBGL_compressed_texture_s3tc_srgb",
+          "WEBGL_debug_renderer_info",
+          "WEBGL_debug_shaders",
+          "WEBGL_depth_texture",
+          "WEBGL_draw_buffers",
+          "WEBGL_lose_context",
+          "WEBGL_multi_draw",
+          "WEBGL_polygon_mode"
+        ],
+        "w": 300,
+        "h": 300
+      },
+      "bakeGpu": 41.721855999999995,
+      "warmMs": 1696
+    }
+  },
+  "cold": {
+    "actions": {
+      "max": 19.3,
+      "over33": 0,
+      "over50": 0,
+      "longTasks": 0
+    },
+    "startup": {
+      "max": 743.3999999985099,
+      "over33": 3,
+      "longTasks": [],
+      "first": 5212,
+      "warmMs": 5153
+    },
+    "perf": {
+      "cache": {
+        "hits": 0,
+        "misses": 12,
+        "evictions": 0
+      },
+      "init": 653.5999999996275,
+      "first": 5212,
+      "bake": 634,
+      "light": 0,
+      "gpu": 0.825344,
+      "gpuLog": [
+        0.18,
+        0.01,
+        0.01,
+        0.19,
+        0.03,
+        0.03,
+        0.04,
+        7.17,
+        0.83
+      ],
+      "compile": {
+        "beton0": 3,
+        "blit0": 1,
+        "beton1": 1,
+        "mrt-stuk0": 5,
+        "light0": 6,
+        "mrt-stuk1": 1,
+        "light1": 2,
+        "mrt-marmorino0": 4,
+        "mrt-marmorino1": 1,
+        "trav0": 6,
+        "trav1": 7,
+        "mrt-seta0": 3,
+        "mrt-seta1": 0,
+        "mrt-encanto0": 3,
+        "mrt-encanto1": 0,
+        "mrt-magictouch0": 3,
+        "mrt-magictouch1": 0
+      },
+      "frames": 0,
+      "frameMs": 0,
+      "glInfo": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4060 Ti (0x00002803)), NVIDIA)",
+        "ext": [
+          "ANGLE_instanced_arrays",
+          "EXT_blend_minmax",
+          "EXT_clip_control",
+          "EXT_color_buffer_half_float",
+          "EXT_depth_clamp",
+          "EXT_disjoint_timer_query",
+          "EXT_float_blend",
+          "EXT_frag_depth",
+          "EXT_polygon_offset_clamp",
+          "EXT_shader_texture_lod",
+          "EXT_texture_compression_bptc",
+          "EXT_texture_compression_rgtc",
+          "EXT_texture_filter_anisotropic",
+          "EXT_texture_mirror_clamp_to_edge",
+          "EXT_sRGB",
+          "OES_element_index_uint",
+          "OES_fbo_render_mipmap",
+          "OES_standard_derivatives",
+          "OES_texture_float",
+          "OES_texture_float_linear",
+          "OES_texture_half_float",
+          "OES_texture_half_float_linear",
+          "OES_vertex_array_object",
+          "WEBGL_blend_func_extended",
+          "WEBGL_color_buffer_float",
+          "WEBGL_compressed_texture_s3tc",
+          "WEBGL_compressed_texture_s3tc_srgb",
+          "WEBGL_debug_renderer_info",
+          "WEBGL_debug_shaders",
+          "WEBGL_depth_texture",
+          "WEBGL_draw_buffers",
+          "WEBGL_lose_context",
+          "WEBGL_multi_draw",
+          "WEBGL_polygon_mode"
+        ],
+        "w": 300,
+        "h": 300
+      },
+      "bakeGpu": 22.167552000000004,
+      "warmMs": 5153
+    }
+  },
+  "dpr2": {
+    "actions": {
+      "max": 19.7,
+      "over33": 0,
+      "over50": 0,
+      "longTasks": 0
+    },
+    "startup": {
+      "max": 598.6999999992549,
+      "over33": 2,
+      "longTasks": [],
+      "first": 1781,
+      "warmMs": 1723
+    },
+    "perf": {
+      "cache": {
+        "hits": 0,
+        "misses": 25,
+        "evictions": 22
+      },
+      "init": 577.7999999988824,
+      "first": 1781,
+      "bake": 1342,
+      "light": 0,
+      "gpu": 5.806208,
+      "gpuLog": [
+        0.18,
+        0.01,
+        0.01,
+        0.19,
+        0.01,
+        0.01,
+        0.01,
+        16.17,
+        0.71,
+        2.48,
+        15.43,
+        5.22,
+        4.91,
+        4.85,
+        20.37,
+        4.35,
+        9.52,
+        5.81
+      ],
+      "compile": {
+        "beton0": 3,
+        "blit0": 1,
+        "beton1": 0,
+        "mrt-stuk0": 5,
+        "light0": 4,
+        "mrt-stuk1": 1,
+        "light1": 2,
+        "mrt-marmorino0": 4,
+        "mrt-marmorino1": 1,
+        "trav0": 5,
+        "trav1": 4,
+        "mrt-seta0": 3,
+        "mrt-seta1": 0,
+        "mrt-encanto0": 3,
+        "mrt-encanto1": 0,
+        "mrt-magictouch0": 3,
+        "mrt-magictouch1": 1
+      },
+      "frames": 0,
+      "frameMs": 0,
+      "glInfo": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4060 Ti (0x00002803)), NVIDIA)",
+        "ext": [
+          "ANGLE_instanced_arrays",
+          "EXT_blend_minmax",
+          "EXT_clip_control",
+          "EXT_color_buffer_half_float",
+          "EXT_depth_clamp",
+          "EXT_disjoint_timer_query",
+          "EXT_float_blend",
+          "EXT_frag_depth",
+          "EXT_polygon_offset_clamp",
+          "EXT_shader_texture_lod",
+          "EXT_texture_compression_bptc",
+          "EXT_texture_compression_rgtc",
+          "EXT_texture_filter_anisotropic",
+          "EXT_texture_mirror_clamp_to_edge",
+          "EXT_sRGB",
+          "OES_element_index_uint",
+          "OES_fbo_render_mipmap",
+          "OES_standard_derivatives",
+          "OES_texture_float",
+          "OES_texture_float_linear",
+          "OES_texture_half_float",
+          "OES_texture_half_float_linear",
+          "OES_vertex_array_object",
+          "WEBGL_blend_func_extended",
+          "WEBGL_color_buffer_float",
+          "WEBGL_compressed_texture_s3tc",
+          "WEBGL_compressed_texture_s3tc_srgb",
+          "WEBGL_debug_renderer_info",
+          "WEBGL_debug_shaders",
+          "WEBGL_depth_texture",
+          "WEBGL_draw_buffers",
+          "WEBGL_lose_context",
+          "WEBGL_multi_draw",
+          "WEBGL_polygon_mode"
+        ],
+        "w": 300,
+        "h": 300
+      },
+      "bakeGpu": 153.18323200000017,
+      "warmMs": 1723
+    }
+  },
+  "originalTests": [
+    {
+      "id": "b1a",
+      "title": "Start bez souběhu: 1x draw a 1x present při stálých rozměrech",
+      "ok": true,
+      "ms": 2308,
+      "checks": [
+        {
+          "n": "plátno je odkryté (is-live)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "vybraný beton",
+          "ok": true,
+          "info": "beton"
+        },
+        {
+          "n": "room.draw přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1,
+            "b": 0
+          }
+        },
+        {
+          "n": "room.present přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1,
+            "b": 0
+          }
+        },
+        {
+          "n": "rozměry plátna při všech voláních stejné (stálé rozměry)",
+          "ok": true,
+          "info": [
+            "876x616"
+          ]
+        },
+        {
+          "n": "žádný požadovaný soubor nechybí (404)",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b1b",
+      "title": "Štuk vybraný během načítání betonu: plátno odkryté, popis souhlasí, 1x draw a 1x present",
+      "ok": true,
+      "ms": 2633,
+      "checks": [
+        {
+          "n": "aktuální volba je štuk",
+          "ok": true,
+          "info": "stuk"
+        },
+        {
+          "n": "plátno odkryté (is-live)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "popis souhlasí s výběrem (Benátský štuk)",
+          "ok": true,
+          "info": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj"
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "není statická náhrada",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "room.draw přesně 1x (stálé rozměry)",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1
+          }
+        },
+        {
+          "n": "room.present přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1
+          }
+        },
+        {
+          "n": "v konzoli žádná chyba, žádný soubor nechybí",
+          "ok": true,
+          "info": [
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1c",
+      "title": "Vlastní barvy Marmorina: zastaralý výsledek starší volby je zahozen",
+      "ok": true,
+      "ms": 6085,
+      "checks": [
+        {
+          "n": "poslední vybraná barva je vykreslená (#112233)",
+          "ok": true,
+          "info": [
+            "#112233",
+            "#d1e8ed",
+            "#a88564"
+          ]
+        },
+        {
+          "n": "místnost je ložnice",
+          "ok": true,
+          "info": "loznice"
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "není statická náhrada",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b1d",
+      "title": "Opožděná chyba starší volby neshodí vzorník do statické náhrady",
+      "ok": true,
+      "ms": 2677,
+      "checks": [
+        {
+          "n": "zůstává krb a živé plátno",
+          "ok": true,
+          "info": "krb"
+        },
+        {
+          "n": "není statická náhrada (vzornik--static)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b2a",
+      "title": "Texturová jednotka 8 a sdílení načtených obrázků (limit 8 jednotek)",
+      "ok": true,
+      "ms": 6022,
+      "checks": [
+        {
+          "n": "tři přípravy travertina: 1 načtení obrázku (dnes 6)",
+          "ok": true,
+          "info": 1
+        },
+        {
+          "n": "nahrání: 1x do místnosti a 1x do detailu (dnes 6)",
+          "ok": true,
+          "info": [
+            1,
+            1
+          ]
+        },
+        {
+          "n": "limit 8 jednotek: žádná chyba jednotek textur",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "title": "Beton, travertino, beton: správná fotografie na jednotce (limit 8)",
+      "ok": true,
+      "ms": 6414,
+      "checks": [
+        {
+          "n": "po návratu na beton kreslí beton s fotografií betonu (místnost i detail)",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "beton",
+              "ph": "beton-foto.webp"
+            },
+            {
+              "ctx": "detail",
+              "cls": "beton",
+              "ph": "beton-foto.webp"
+            }
+          ]
+        },
+        {
+          "n": "limit 8 jednotek: žádná chyba jednotek textur",
+          "ok": true,
+          "info": []
+        },
+        {
+          "n": "travertino kreslí s fotografií travertina",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "sm": "travertino-foto.webp",
+              "ph": "travertino-foto.webp"
+            },
+            {
+              "ctx": "detail",
+              "sm": "travertino-foto.webp",
+              "ph": "travertino-foto.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2c",
+      "title": "Změna světla ponechá masku stejného pohledu; maska se při změně pohledu vymění",
+      "ok": true,
+      "ms": 4906,
+      "checks": [
+        {
+          "n": "maska stejného pohledu se při změně světla nenačítá znovu (dnes 2x)",
+          "ok": true,
+          "info": {
+            "maskLoads": 0,
+            "maskUp": 0,
+            "plateUp": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "n": "maska se nenahrává znovu",
+          "ok": true,
+          "info": {
+            "maskLoads": 0,
+            "maskUp": 0,
+            "plateUp": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "n": "snímek světla se nahrál pro každé světlo",
+          "ok": true,
+          "info": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "n": "po změně pohledu je na jednotce nová maska a nový snímek",
+          "ok": true,
+          "info": [
+            "obyvak-zprava-maska.webp|obyvak-zprava.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Pohyb nad travertinem nekreslí lupu; zoom posouvá; jiná technika má pohyblivé světlo",
+      "ok": true,
+      "ms": 11736,
+      "checks": [
+        {
+          "n": "počet vykreslení lupy při pohybu nad travertinem = 0 (dnes desítky)",
+          "ok": true,
+          "info": 0
+        },
+        {
+          "n": "při zoomu se výřez posouvá s ukazatelem (transform-origin)",
+          "ok": true,
+          "info": [
+            "20% 25%",
+            "80% 70%"
+          ]
+        },
+        {
+          "n": "po přepnutí na marmorino se lupa při pohybu překresluje (pohyblivé světlo)",
+          "ok": true,
+          "info": 97
+        },
+        {
+          "n": "opětovné travertino: pohyb opět nekreslí",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b4a",
+      "title": "Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny",
+      "ok": true,
+      "ms": 2805,
+      "checks": [
+        {
+          "n": "místnost: 1 průchod pečení zapisuje 3 mapy",
+          "ok": true,
+          "info": {
+            "roomBake": 1,
+            "roomTargets": 3,
+            "detBake": 1,
+            "detTargets": 3,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "n": "detail: 1 průchod pečení zapisuje 3 mapy",
+          "ok": true,
+          "info": {
+            "roomBake": 1,
+            "roomTargets": 3,
+            "detBake": 1,
+            "detTargets": 3,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "n": "mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)",
+          "ok": true,
+          "info": [
+            "room:1024x512",
+            "room:1024x512",
+            "room:1024x512",
+            "detail:512x512",
+            "detail:512x512",
+            "detail:512x512"
+          ]
+        },
+        {
+          "n": "bez chyb jednotek a zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b4b",
+      "title": "Pečení map: bez rozšíření původní tři průchody",
+      "ok": true,
+      "ms": 2859,
+      "checks": [
+        {
+          "n": "místnost 3 průchody, detail 3 průchody",
+          "ok": true,
+          "info": {
+            "roomBake": 3,
+            "detBake": 3,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ]
+          }
+        },
+        {
+          "n": "mapy mají stejné rozměry",
+          "ok": true,
+          "info": [
+            "room:1024x512",
+            "room:1024x512",
+            "room:1024x512",
+            "detail:512x512",
+            "detail:512x512",
+            "detail:512x512"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4c",
+      "title": "Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody",
+      "ok": true,
+      "ms": 2971,
+      "checks": [
+        {
+          "n": "náhradní cesta: 3 průchody v místnosti i v detailu",
+          "ok": true,
+          "info": {
+            "roomBake": 3,
+            "detBake": 3
+          }
+        },
+        {
+          "n": "marmorino je vykreslené, není statická náhrada",
+          "ok": true,
+          "info": false
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední volbou",
+      "ok": true,
+      "ms": 4194,
+      "checks": [
+        {
+          "n": "po ztrátě se ukáže statická náhrada",
+          "ok": true,
+          "info": true
+        },
+        {
+          "n": "po obnově zmizí statická náhrada a vzorník je živý",
+          "ok": true,
+          "info": {
+            "tech": "stuk",
+            "room": "obyvak",
+            "light": "",
+            "view": "",
+            "mixCol": [
+              "#2b2e30",
+              "#6b6e70",
+              "#c79e54"
+            ],
+            "reveal": 1,
+            "live": true,
+            "loading": false,
+            "zoom": false,
+            "stat": false,
+            "cw": 876,
+            "ch": 616,
+            "dw": 384,
+            "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+            "hasCur": true
+          }
+        },
+        {
+          "n": "vykreslená je poslední volba (štuk)",
+          "ok": true,
+          "info": "stuk"
+        },
+        {
+          "n": "po obnově se kreslí do nových zdrojů (žádné zdroje ze staré epochy)",
+          "ok": true,
+          "info": {
+            "p": 1,
+            "err": []
+          }
+        },
+        {
+          "n": "další volba po obnově funguje",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+      "ok": true,
+      "ms": 3150,
+      "checks": [
+        {
+          "n": "vykreslená je poslední volba (seta)",
+          "ok": true,
+          "info": "seta"
+        },
+        {
+          "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+          "ok": true,
+          "info": {
+            "bakes": 3,
+            "draws": 3,
+            "links": 3,
+            "linksAll": 8,
+            "trav": 0,
+            "err": []
+          }
+        },
+        {
+          "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+          "ok": true,
+          "info": {
+            "bakes": 3,
+            "draws": 3,
+            "links": 3,
+            "linksAll": 8,
+            "trav": 0,
+            "err": []
+          }
+        },
+        {
+          "n": "bez chyb zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)",
+      "ok": true,
+      "ms": 3512,
+      "checks": [
+        {
+          "n": "24 kliknutí za 1464 ms se vykreslí jen několikrát",
+          "ok": true,
+          "info": {
+            "n": 9
+          }
+        },
+        {
+          "n": "mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)",
+          "ok": true,
+          "info": [
+            447,
+            450,
+            450,
+            416
+          ]
+        },
+        {
+          "n": "nakonec je vykreslená poslední volba (beton)",
+          "ok": true,
+          "info": "beton"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti",
+      "ok": true,
+      "ms": 5872,
+      "checks": [
+        {
+          "n": "přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo",
+          "ok": true,
+          "info": 0
+        },
+        {
+          "n": "po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)",
+          "ok": true,
+          "info": [
+            "room:bake",
+            "room:light"
+          ]
+        },
+        {
+          "n": "žádné další překlady",
+          "ok": true,
+          "info": 2
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)",
+      "ok": true,
+      "ms": 2826,
+      "checks": [
+        {
+          "n": "travertino se přeložilo v místnosti i v lupě",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "trav",
+              "t": 1004.2999999988824,
+              "travConst": true,
+              "modeConst": "0",
+              "len": 7747
+            },
+            {
+              "ctx": "detail",
+              "cls": "trav",
+              "t": 1009.2999999988824,
+              "travConst": true,
+              "modeConst": "1",
+              "len": 7747
+            }
+          ]
+        },
+        {
+          "n": "technika, přejezd jsou konstanty",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "trav",
+              "t": 1004.2999999988824,
+              "travConst": true,
+              "modeConst": "0",
+              "len": 7747
+            },
+            {
+              "ctx": "detail",
+              "cls": "trav",
+              "t": 1009.2999999988824,
+              "travConst": true,
+              "modeConst": "1",
+              "len": 7747
+            }
+          ]
+        },
+        {
+          "n": "místnost má režim 0, lupa režim 1",
+          "ok": true,
+          "info": [
+            "room0",
+            "detail1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+      "ok": true,
+      "ms": 30581,
+      "checks": [
+        {
+          "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+          "ok": true,
+          "info": {
+            "cw": 1280,
+            "bake": "room:2048x1024"
+          }
+        },
+        {
+          "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+          "ok": true,
+          "info": {
+            "cw": 1024,
+            "lite": true,
+            "bake": "room:1024x512"
+          }
+        },
+        {
+          "n": "po opakovaně pomalém vykreslení se zapne lehký režim",
+          "ok": true,
+          "info": {
+            "lite": true,
+            "cls": true,
+            "cw": 1024,
+            "gpu": [
+              400,
+              400,
+              400,
+              400,
+              400,
+              400,
+              400,
+              400
+            ],
+            "errs": []
+          }
+        },
+        {
+          "n": "plátno se zmenšilo na 1024 px",
+          "ok": true,
+          "info": 1024
+        },
+        {
+          "n": "bez chyb zdrojů",
+          "ok": true,
+          "info": []
+        },
+        {
+          "n": "rychlá grafika lehký režim nezapne",
+          "ok": true,
+          "info": false
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+      "ok": true,
+      "ms": 6858,
+      "checks": [
+        {
+          "n": "překlady proběhly (aspoň 3)",
+          "ok": true,
+          "info": 6
+        },
+        {
+          "n": "žádné dva překlady se nepřekrývají",
+          "ok": true,
+          "info": {
+            "over": 0,
+            "sp": [
+              [
+                2400,
+                2753,
+                "room:bake"
+              ],
+              [
+                2754,
+                3107,
+                "room:light"
+              ],
+              [
+                3107,
+                3460,
+                "room:bake"
+              ],
+              [
+                3912,
+                4265,
+                "room:bake"
+              ],
+              [
+                4730,
+                5084,
+                "detail:bake"
+              ],
+              [
+                5084,
+                5436,
+                "detail:light"
+              ]
+            ]
+          }
+        },
+        {
+          "n": "nakonec je vykreslená poslední volba (štuk)",
+          "ok": true,
+          "info": {
+            "tech": "stuk",
+            "room": "obyvak",
+            "light": "",
+            "view": "",
+            "mixCol": [
+              "#2b2e30",
+              "#6b6e70",
+              "#c79e54"
+            ],
+            "reveal": 1,
+            "live": true,
+            "loading": false,
+            "zoom": false,
+            "stat": false,
+            "cw": 876,
+            "ch": 616,
+            "dw": 384,
+            "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+            "hasCur": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne",
+      "ok": true,
+      "ms": 6304,
+      "checks": [
+        {
+          "n": "lupa zůstala zapnutá",
+          "ok": true,
+          "info": {
+            "hidden": false,
+            "draws": 1,
+            "err": []
+          }
+        },
+        {
+          "n": "lupa se vykreslila",
+          "ok": true,
+          "info": {
+            "hidden": false,
+            "draws": 1,
+            "err": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Dotaz grafiky, který nedodá výsledek: uvolní se po limitu a zapne se lehký režim",
+      "ok": true,
+      "ms": 6474,
+      "checks": [
+        {
+          "n": "druhé vykreslení počkalo na limit (aspoň 2,8 s po prvním)",
+          "ok": true,
+          "info": {
+            "lite": true,
+            "qDel": 2,
+            "draws": [
+              3382,
+              6421
+            ]
+          }
+        },
+        {
+          "n": "nedokončený dotaz se smazal",
+          "ok": true,
+          "info": {
+            "lite": true,
+            "qDel": 2,
+            "draws": [
+              3382,
+              6421
+            ]
+          }
+        },
+        {
+          "n": "zapnul se lehký režim",
+          "ok": true,
+          "info": {
+            "lite": true,
+            "qDel": 2,
+            "draws": [
+              3382,
+              6421
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká",
+      "ok": true,
+      "ms": 3435,
+      "checks": [
+        {
+          "n": "zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první",
+          "ok": true,
+          "info": 1
+        },
+        {
+          "n": "překreslení po zoomu nakonec proběhlo",
+          "ok": true,
+          "info": {
+            "n": 2,
+            "zoom": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)",
+      "ok": true,
+      "ms": 11549,
+      "checks": [
+        {
+          "n": "encanto se nepřeložilo (jediné pečení v místnosti je štuk)",
+          "ok": true,
+          "info": [
+            "room:bake",
+            "room:light",
+            "detail:bake",
+            "detail:light"
+          ]
+        }
+      ]
+    }
+  ],
+  "finalTests": [
+    {
+      "id": "b1a",
+      "title": "Start bez souběhu: 1x draw a 1x present při stálých rozměrech",
+      "ok": true,
+      "ms": 2280,
+      "checks": [
+        {
+          "n": "plátno je odkryté (is-live)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "vybraný beton",
+          "ok": true,
+          "info": "beton"
+        },
+        {
+          "n": "room.draw přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1,
+            "b": 0
+          }
+        },
+        {
+          "n": "room.present přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1,
+            "b": 0
+          }
+        },
+        {
+          "n": "rozměry plátna při všech voláních stejné (stálé rozměry)",
+          "ok": true,
+          "info": [
+            "876x616"
+          ]
+        },
+        {
+          "n": "žádný požadovaný soubor nechybí (404)",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b1b",
+      "title": "Štuk vybraný během načítání betonu: plátno odkryté, popis souhlasí, 1x draw a 1x present",
+      "ok": true,
+      "ms": 4735,
+      "checks": [
+        {
+          "n": "aktuální volba je štuk",
+          "ok": true,
+          "info": "stuk"
+        },
+        {
+          "n": "plátno odkryté (is-live)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "popis souhlasí s výběrem (Benátský štuk)",
+          "ok": true,
+          "info": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj"
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "není statická náhrada",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "room.draw přesně 1x (stálé rozměry)",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1
+          }
+        },
+        {
+          "n": "room.present přesně 1x",
+          "ok": true,
+          "info": {
+            "d": 1,
+            "p": 1
+          }
+        },
+        {
+          "n": "v konzoli žádná chyba, žádný soubor nechybí",
+          "ok": true,
+          "info": [
+            [],
+            []
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1c",
+      "title": "Vlastní barvy Marmorina: zastaralý výsledek starší volby je zahozen",
+      "ok": true,
+      "ms": 12786,
+      "checks": [
+        {
+          "n": "poslední vybraná barva je vykreslená (#112233)",
+          "ok": true,
+          "info": [
+            "#112233",
+            "#d1e8ed",
+            "#a88564"
+          ]
+        },
+        {
+          "n": "místnost je ložnice",
+          "ok": true,
+          "info": "loznice"
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "není statická náhrada",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b1d",
+      "title": "Opožděná chyba starší volby neshodí vzorník do statické náhrady",
+      "ok": true,
+      "ms": 2761,
+      "checks": [
+        {
+          "n": "zůstává krb a živé plátno",
+          "ok": true,
+          "info": "krb"
+        },
+        {
+          "n": "není statická náhrada (vzornik--static)",
+          "ok": true,
+          "info": ""
+        },
+        {
+          "n": "nezůstalo načítání",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b2a",
+      "title": "Texturová jednotka 8 a sdílení načtených obrázků (limit 8 jednotek)",
+      "ok": true,
+      "ms": 6155,
+      "checks": [
+        {
+          "n": "tři přípravy travertina: 1 načtení obrázku (dnes 6)",
+          "ok": true,
+          "info": 1
+        },
+        {
+          "n": "nahrání: 1x do místnosti a 1x do detailu (dnes 6)",
+          "ok": true,
+          "info": [
+            1,
+            1
+          ]
+        },
+        {
+          "n": "limit 8 jednotek: žádná chyba jednotek textur",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b2b",
+      "title": "Beton, travertino, beton: správná fotografie na jednotce (limit 8)",
+      "ok": true,
+      "ms": 6505,
+      "checks": [
+        {
+          "n": "po návratu na beton kreslí beton s fotografií betonu (místnost i detail)",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "beton",
+              "ph": "beton-foto.webp"
+            },
+            {
+              "ctx": "detail",
+              "cls": "beton",
+              "ph": "beton-foto.webp"
+            }
+          ]
+        },
+        {
+          "n": "limit 8 jednotek: žádná chyba jednotek textur",
+          "ok": true,
+          "info": []
+        },
+        {
+          "n": "travertino kreslí s fotografií travertina",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "sm": "travertino-foto.webp",
+              "ph": "travertino-foto.webp"
+            },
+            {
+              "ctx": "detail",
+              "sm": "travertino-foto.webp",
+              "ph": "travertino-foto.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2c",
+      "title": "Změna světla ponechá masku stejného pohledu; maska se při změně pohledu vymění",
+      "ok": true,
+      "ms": 7037,
+      "checks": [
+        {
+          "n": "maska stejného pohledu se při změně světla nenačítá znovu (dnes 2x)",
+          "ok": true,
+          "info": {
+            "maskLoads": 0,
+            "maskUp": 0,
+            "plateUp": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "n": "maska se nenahrává znovu",
+          "ok": true,
+          "info": {
+            "maskLoads": 0,
+            "maskUp": 0,
+            "plateUp": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "n": "snímek světla se nahrál pro každé světlo",
+          "ok": true,
+          "info": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "n": "po změně pohledu je na jednotce nová maska a nový snímek",
+          "ok": true,
+          "info": [
+            "obyvak-zprava-maska.webp|obyvak-zprava.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Pohyb nad travertinem nekreslí lupu; zoom posouvá; jiná technika má pohyblivé světlo",
+      "ok": true,
+      "ms": 13517,
+      "checks": [
+        {
+          "n": "počet vykreslení lupy při pohybu nad travertinem = 0 (dnes desítky)",
+          "ok": true,
+          "info": 0
+        },
+        {
+          "n": "při zoomu se výřez posouvá s ukazatelem (transform-origin)",
+          "ok": true,
+          "info": [
+            "20% 25%",
+            "80% 70%"
+          ]
+        },
+        {
+          "n": "po přepnutí na marmorino se lupa při pohybu překresluje (pohyblivé světlo)",
+          "ok": true,
+          "info": 71
+        },
+        {
+          "n": "opětovné travertino: pohyb opět nekreslí",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "b4a",
+      "title": "Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny",
+      "ok": true,
+      "ms": 3511,
+      "checks": [
+        {
+          "n": "místnost: 32 pruhů zapisuje 3 mapy",
+          "ok": true,
+          "info": {
+            "roomBake": 32,
+            "roomTargets": 96,
+            "detBake": 32,
+            "detTargets": 96,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "n": "detail: 32 pruhů zapisuje 3 mapy",
+          "ok": true,
+          "info": {
+            "roomBake": 32,
+            "roomTargets": 96,
+            "detBake": 32,
+            "detTargets": 96,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "n": "mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)",
+          "ok": true,
+          "info": [
+            "room:1024x512",
+            "room:1024x512",
+            "room:1024x512",
+            "detail:512x512",
+            "detail:512x512",
+            "detail:512x512"
+          ]
+        },
+        {
+          "n": "bez chyb jednotek a zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "b4b",
+      "title": "Pečení map: bez rozšíření původní tři průchody",
+      "ok": true,
+      "ms": 4975,
+      "checks": [
+        {
+          "n": "místnost 3 × 32 pruhů, detail 3 × 32 pruhů",
+          "ok": true,
+          "info": {
+            "roomBake": 96,
+            "detBake": 96,
+            "allocs": [
+              "room:1024x512",
+              "room:1024x512",
+              "room:1024x512",
+              "detail:512x512",
+              "detail:512x512",
+              "detail:512x512"
+            ]
+          }
+        },
+        {
+          "n": "mapy mají stejné rozměry",
+          "ok": true,
+          "info": [
+            "room:1024x512",
+            "room:1024x512",
+            "room:1024x512",
+            "detail:512x512",
+            "detail:512x512",
+            "detail:512x512"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4c",
+      "title": "Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody",
+      "ok": true,
+      "ms": 5210,
+      "checks": [
+        {
+          "n": "náhradní cesta: 3 × 32 pruhů v místnosti i v detailu",
+          "ok": true,
+          "info": {
+            "roomBake": 96,
+            "detBake": 96
+          }
+        },
+        {
+          "n": "marmorino je vykreslené, není statická náhrada",
+          "ok": true,
+          "info": false
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední volbou",
+      "ok": true,
+      "ms": 10626,
+      "checks": [
+        {
+          "n": "po ztrátě se ukáže statická náhrada",
+          "ok": true,
+          "info": true
+        },
+        {
+          "n": "po obnově zmizí statická náhrada a vzorník je živý",
+          "ok": true,
+          "info": {
+            "tech": "stuk",
+            "room": "obyvak",
+            "light": "",
+            "view": "",
+            "mixCol": [
+              "#2b2e30",
+              "#6b6e70",
+              "#c79e54"
+            ],
+            "reveal": 1,
+            "live": true,
+            "loading": false,
+            "zoom": false,
+            "stat": false,
+            "cw": 876,
+            "ch": 616,
+            "dw": 384,
+            "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+            "hasCur": true
+          }
+        },
+        {
+          "n": "vykreslená je poslední volba (štuk)",
+          "ok": true,
+          "info": "stuk"
+        },
+        {
+          "n": "po obnově se kreslí do nových zdrojů (žádné zdroje ze staré epochy)",
+          "ok": true,
+          "info": {
+            "p": 1,
+            "err": []
+          }
+        },
+        {
+          "n": "další volba po obnově funguje",
+          "ok": true,
+          "info": ""
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+      "ok": true,
+      "ms": 3913,
+      "checks": [
+        {
+          "n": "vykreslená je poslední volba (seta)",
+          "ok": true,
+          "info": "seta"
+        },
+        {
+          "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+          "ok": true,
+          "info": {
+            "bakes": 34,
+            "draws": 1,
+            "links": 2,
+            "linksAll": 5,
+            "trav": 0,
+            "err": []
+          }
+        },
+        {
+          "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+          "ok": true,
+          "info": {
+            "bakes": 34,
+            "draws": 1,
+            "links": 2,
+            "linksAll": 5,
+            "trav": 0,
+            "err": []
+          }
+        },
+        {
+          "n": "bez chyb zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "title": "Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)",
+      "ok": true,
+      "ms": 6236,
+      "checks": [
+        {
+          "n": "24 kliknutí za 1464 ms se vykreslí jen několikrát",
+          "ok": true,
+          "info": {
+            "n": 2
+          }
+        },
+        {
+          "n": "mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)",
+          "ok": true,
+          "info": [
+            2367
+          ]
+        },
+        {
+          "n": "nakonec je vykreslená poslední volba (beton)",
+          "ok": true,
+          "info": "beton"
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "title": "Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti",
+      "ok": true,
+      "ms": 5917,
+      "checks": [
+        {
+          "n": "přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo",
+          "ok": true,
+          "info": 0
+        },
+        {
+          "n": "po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)",
+          "ok": true,
+          "info": [
+            "room:bake",
+            "room:light"
+          ]
+        },
+        {
+          "n": "žádné další překlady",
+          "ok": true,
+          "info": 2
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "title": "Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)",
+      "ok": true,
+      "ms": 2821,
+      "checks": [
+        {
+          "n": "travertino se přeložilo v místnosti i v lupě",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "trav",
+              "t": 1010,
+              "travConst": true,
+              "modeConst": "0",
+              "len": 7757
+            },
+            {
+              "ctx": "detail",
+              "cls": "trav",
+              "t": 1019.5999999996275,
+              "travConst": true,
+              "modeConst": "1",
+              "len": 7757
+            }
+          ]
+        },
+        {
+          "n": "technika, přejezd jsou konstanty",
+          "ok": true,
+          "info": [
+            {
+              "ctx": "room",
+              "cls": "trav",
+              "t": 1010,
+              "travConst": true,
+              "modeConst": "0",
+              "len": 7757
+            },
+            {
+              "ctx": "detail",
+              "cls": "trav",
+              "t": 1019.5999999996275,
+              "travConst": true,
+              "modeConst": "1",
+              "len": 7757
+            }
+          ]
+        },
+        {
+          "n": "místnost má režim 0, lupa režim 1",
+          "ok": true,
+          "info": [
+            "room0",
+            "detail1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+      "ok": true,
+      "ms": 36701,
+      "checks": [
+        {
+          "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+          "ok": true,
+          "info": {
+            "cw": 1280,
+            "bake": "room:2048x1024"
+          }
+        },
+        {
+          "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+          "ok": true,
+          "info": {
+            "cw": 1024,
+            "lite": true,
+            "bake": "room:1024x512"
+          }
+        },
+        {
+          "n": "po opakovaně pomalém vykreslení se zapne lehký režim",
+          "ok": true,
+          "info": {
+            "lite": true,
+            "cls": true,
+            "cw": 1024,
+            "gpu": [
+              400,
+              400,
+              400,
+              400,
+              400,
+              400,
+              400
+            ],
+            "errs": []
+          }
+        },
+        {
+          "n": "plátno se zmenšilo na 1024 px",
+          "ok": true,
+          "info": 1024
+        },
+        {
+          "n": "bez chyb zdrojů",
+          "ok": true,
+          "info": []
+        },
+        {
+          "n": "rychlá grafika lehký režim nezapne",
+          "ok": true,
+          "info": false
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+      "ok": true,
+      "ms": 7508,
+      "checks": [
+        {
+          "n": "překlady proběhly (aspoň 3)",
+          "ok": true,
+          "info": 6
+        },
+        {
+          "n": "žádné dva překlady se nepřekrývají",
+          "ok": true,
+          "info": {
+            "over": 0,
+            "sp": [
+              [
+                2406,
+                2758,
+                "room:bake"
+              ],
+              [
+                2758,
+                3109,
+                "room:light"
+              ],
+              [
+                3109,
+                3460,
+                "room:bake"
+              ],
+              [
+                3912,
+                4263,
+                "room:bake"
+              ],
+              [
+                5296,
+                5648,
+                "detail:bake"
+              ],
+              [
+                5648,
+                5999,
+                "detail:light"
+              ]
+            ]
+          }
+        },
+        {
+          "n": "nakonec je vykreslená poslední volba (štuk)",
+          "ok": true,
+          "info": {
+            "tech": "stuk",
+            "room": "obyvak",
+            "light": "",
+            "view": "",
+            "mixCol": [
+              "#2b2e30",
+              "#6b6e70",
+              "#c79e54"
+            ],
+            "reveal": 1,
+            "live": true,
+            "loading": false,
+            "zoom": false,
+            "stat": false,
+            "cw": 876,
+            "ch": 616,
+            "dw": 384,
+            "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+            "hasCur": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "title": "Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne",
+      "ok": true,
+      "ms": 7563,
+      "checks": [
+        {
+          "n": "lupa zůstala zapnutá",
+          "ok": true,
+          "info": {
+            "hidden": false,
+            "draws": 1,
+            "err": []
+          }
+        },
+        {
+          "n": "lupa se vykreslila",
+          "ok": true,
+          "info": {
+            "hidden": false,
+            "draws": 1,
+            "err": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "title": "Nedokončená GPU práce: po 3 s zastaví další kreslení",
+      "ok": true,
+      "ms": 4913,
+      "checks": [
+        {
+          "n": "jen první světelný průchod, žádná práce navíc na zaneprázdněné GPU",
+          "ok": true,
+          "info": {
+            "draws": 1,
+            "del": 36
+          }
+        },
+        {
+          "n": "dotaz uvolněn",
+          "ok": true,
+          "info": {
+            "draws": 1,
+            "del": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "title": "Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká",
+      "ok": true,
+      "ms": 4515,
+      "checks": [
+        {
+          "n": "zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první",
+          "ok": true,
+          "info": 1
+        },
+        {
+          "n": "překreslení po zoomu nakonec proběhlo",
+          "ok": true,
+          "info": {
+            "n": 2,
+            "zoom": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "title": "Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)",
+      "ok": true,
+      "ms": 12076,
+      "checks": [
+        {
+          "n": "encanto se nepřeložilo (jediné pečení v místnosti je štuk)",
+          "ok": true,
+          "info": [
+            "room:bake",
+            "room:light",
+            "detail:bake",
+            "detail:light"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "title": "Návrat k technice a odstínu použije cache bez pečení",
+      "ok": true,
+      "ms": 7454,
+      "checks": [
+        {
+          "n": "0 nových pruhů v místnosti i detailu",
+          "ok": true,
+          "info": {
+            "room": 0,
+            "detail": 0,
+            "cache": {
+              "hits": 4,
+              "misses": 4,
+              "evictions": 0
+            },
+            "err": []
+          }
+        },
+        {
+          "n": "alespoň 4 cache hity",
+          "ok": true,
+          "info": {
+            "hits": 4,
+            "misses": 4,
+            "evictions": 0
+          }
+        },
+        {
+          "n": "bez chyby zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "title": "Změna světla a pohledu nepeče mapy",
+      "ok": true,
+      "ms": 3099,
+      "checks": [
+        {
+          "n": "žádné pečení ani readPixels",
+          "ok": true,
+          "info": {
+            "bake": 0,
+            "rp": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "title": "Nedokončené mapy se při nové volbě zahodí",
+      "ok": true,
+      "ms": 2517,
+      "checks": [
+        {
+          "n": "pečení skončilo před 32. pruhem",
+          "ok": true,
+          "info": {
+            "bake": 4,
+            "err": [],
+            "stat": false
+          }
+        },
+        {
+          "n": "bez chyby a statické náhrady",
+          "ok": true,
+          "info": {
+            "bake": 4,
+            "err": [],
+            "stat": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "title": "Cache průběžně uvolňuje staré mapy",
+      "ok": true,
+      "ms": 12377,
+      "checks": [
+        {
+          "n": "proběhlo uvolnění nejméně jedné staré sady",
+          "ok": true,
+          "info": {
+            "hits": 0,
+            "misses": 12,
+            "evictions": 6
+          }
+        },
+        {
+          "n": "bez chyby zdrojů",
+          "ok": true,
+          "info": []
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "title": "Každý pruh čeká na skutečné dokončení předchozího",
+      "ok": true,
+      "ms": 2594,
+      "checks": [
+        {
+          "n": "aspoň 4 pruhy a mezi každými >= 110 ms",
+          "ok": true,
+          "info": [
+            132.89999999850988,
+            133.40000000037253,
+            132.5
+          ]
+        },
+        {
+          "n": "zbytek starého pečení se zrušil",
+          "ok": true,
+          "info": 4
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "title": "Pruh visící na GPU zastaví další pečení po limitu",
+      "ok": true,
+      "ms": 3795,
+      "checks": [
+        {
+          "n": "odeslán pouze jeden pruh, lupa nezačala",
+          "ok": true,
+          "info": {
+            "room": 1,
+            "detail": 0
+          }
+        }
+      ]
+    }
+  ],
+  "pixelFiles": {
+    "pixely-final-dpr1.json": {
+      "time": "2026-12-07T11:57:42.642Z",
+      "ref": "http://127.0.0.1:8850",
+      "nova": "http://127.0.0.1:8851",
+      "cfgs": {
+        "1440x900@1": {
+          "rows": [
+            {
+              "stav": "00-beton",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 180,
+                "h": 180,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "180/180"
+              ]
+            },
+            {
+              "stav": "01-stuk",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "02-marmorino",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "03-travertino",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "04-seta",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "05-encanto",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "06-magictouch",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "07-travertino-svisle",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 1,
+                "diffPct": 0.001,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "08-travertino-vodorovne",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 1,
+                "diffPct": 0.001,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "09-travertino-hladke",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "10-travertino-jemne",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "11-travertino-kov",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "12-marmorino-tyrkys",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "13-stuk-loznice-vecer",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "14-seta-pohled-noc",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "15-encanto-koupelna",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 180,
+                "h": 180,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "180/180"
+              ]
+            },
+            {
+              "stav": "16-beton-zpet",
+              "room": {
+                "w": 876,
+                "h": 616,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 180,
+                "h": 180,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "876/876",
+                "180/180"
+              ]
+            }
+          ],
+          "errors": {
+            "ref": [],
+            "nova": []
+          }
+        }
+      },
+      "worstMax": 1
+    },
+    "pixely-final-dpr2.json": {
+      "time": "2026-12-07T11:59:00.566Z",
+      "ref": "http://127.0.0.1:8850",
+      "nova": "http://127.0.0.1:8851",
+      "cfgs": {
+        "1440x900@2": {
+          "rows": [
+            {
+              "stav": "00-beton",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 360,
+                "h": 360,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "360/360"
+              ]
+            },
+            {
+              "stav": "01-stuk",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "02-marmorino",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "03-travertino",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "04-seta",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "05-encanto",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "06-magictouch",
+              "room": {
+                "w": 1280,
+                "h": 900,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "1280/1280",
+                "384/384"
+              ]
+            }
+          ],
+          "errors": {
+            "ref": [],
+            "nova": []
+          }
+        }
+      },
+      "worstMax": 0
+    },
+    "pixely-final-mobile.json": {
+      "time": "2026-12-07T11:59:39.374Z",
+      "ref": "http://127.0.0.1:8850",
+      "nova": "http://127.0.0.1:8851",
+      "cfgs": {
+        "390x844@2": {
+          "rows": [
+            {
+              "stav": "00-beton",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 240,
+                "h": 240,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "240/240"
+              ]
+            },
+            {
+              "stav": "01-stuk",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "02-marmorino",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "03-travertino",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "04-seta",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "05-encanto",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            },
+            {
+              "stav": "06-magictouch",
+              "room": {
+                "w": 696,
+                "h": 489,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "loupe": {
+                "w": 384,
+                "h": 384,
+                "max": 0,
+                "diffPct": 0,
+                "over2Pct": 0,
+                "over8Pct": 0,
+                "mean": 0
+              },
+              "rozmery": [
+                "696/696",
+                "384/384"
+              ]
+            }
+          ],
+          "errors": {
+            "ref": [],
+            "nova": []
+          }
+        }
+      },
+      "worstMax": 0
+    }
+  },
+  "smoke": {
+    "checks": [
+      {
+        "name": "worker renderer active",
+        "ok": true
+      },
+      {
+        "name": "burst kept last selection",
+        "ok": true
+      },
+      {
+        "name": "only two renderers after export",
+        "ok": true
+      },
+      {
+        "name": "texture exported",
+        "ok": true,
+        "filename": "textura-trimistri-ottocento-tm-g76pt.jpg"
+      },
+      {
+        "name": "inquiry card rendered",
+        "ok": true
+      },
+      {
+        "name": "renderer usable after export",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "missing": []
+  }
+}

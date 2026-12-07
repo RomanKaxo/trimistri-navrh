@@ -1,0 +1,193 @@
+{
+ "label": "original-batch-5",
+ "base": "http://127.0.0.1:8850",
+ "time": "2026-12-07T12:03:22.181Z",
+ "results": [
+  {
+   "id": "c6",
+   "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+   "ok": true,
+   "ms": 6858,
+   "checks": [
+    {
+     "n": "překlady proběhly (aspoň 3)",
+     "ok": true,
+     "info": 6
+    },
+    {
+     "n": "žádné dva překlady se nepřekrývají",
+     "ok": true,
+     "info": {
+      "over": 0,
+      "sp": [
+       [
+        2400,
+        2753,
+        "room:bake"
+       ],
+       [
+        2754,
+        3107,
+        "room:light"
+       ],
+       [
+        3107,
+        3460,
+        "room:bake"
+       ],
+       [
+        3912,
+        4265,
+        "room:bake"
+       ],
+       [
+        4730,
+        5084,
+        "detail:bake"
+       ],
+       [
+        5084,
+        5436,
+        "detail:light"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (štuk)",
+     "ok": true,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": false,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "title": "Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne",
+   "ok": true,
+   "ms": 6304,
+   "checks": [
+    {
+     "n": "lupa zůstala zapnutá",
+     "ok": true,
+     "info": {
+      "hidden": false,
+      "draws": 1,
+      "err": []
+     }
+    },
+    {
+     "n": "lupa se vykreslila",
+     "ok": true,
+     "info": {
+      "hidden": false,
+      "draws": 1,
+      "err": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": "Dotaz grafiky, který nedodá výsledek: uvolní se po limitu a zapne se lehký režim",
+   "ok": true,
+   "ms": 6474,
+   "checks": [
+    {
+     "n": "druhé vykreslení počkalo na limit (aspoň 2,8 s po prvním)",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3382,
+       6421
+      ]
+     }
+    },
+    {
+     "n": "nedokončený dotaz se smazal",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3382,
+       6421
+      ]
+     }
+    },
+    {
+     "n": "zapnul se lehký režim",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "qDel": 2,
+      "draws": [
+       3382,
+       6421
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "title": "Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká",
+   "ok": true,
+   "ms": 3435,
+   "checks": [
+    {
+     "n": "zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první",
+     "ok": true,
+     "info": 1
+    },
+    {
+     "n": "překreslení po zoomu nakonec proběhlo",
+     "ok": true,
+     "info": {
+      "n": 2,
+      "zoom": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "title": "Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)",
+   "ok": true,
+   "ms": 11549,
+   "checks": [
+    {
+     "n": "encanto se nepřeložilo (jediné pečení v místnosti je štuk)",
+     "ok": true,
+     "info": [
+      "room:bake",
+      "room:light",
+      "detail:bake",
+      "detail:light"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+PASS c1 Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají
+   + vykreslená je poslední volba (seta)  [seta]
+   + 9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)  [{"bakes":34,"draws":1,"links":2,"linksAll":5,"trav":0,"err":[]}]
+   + nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)  [{"bakes":34,"draws":1,"links":2,"linksAll":5,"trav":0,"err":[]}]
+   + bez chyb zdrojů  [[]]
+PASS c2 Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)
+   + 24 kliknutí za 1464 ms se vykreslí jen několikrát  [{"n":2}]
+   + mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)  [[2367]]
+   + nakonec je vykreslená poslední volba (beton)  [beton]
+PASS c3 Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti
+   + přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo  [0]
+   + po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)  [["room:bake","room:light"]]
+   + žádné další překlady  [2]
+PASS c4 Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)
+   + travertino se přeložilo v místnosti i v lupě  [[{"ctx":"room","cls":"trav","t":1010,"travConst":true,"modeConst":"0","len":7757},{"ctx":"detail","cls":"trav","t":1019.5999999996275,"travConst":true,"modeConst":"1","len":7757}]]
+   + technika, přejezd jsou konstanty  [[{"ctx":"room","cls":"trav","t":1010,"travConst":true,"modeConst":"0","len":7757},{"ctx":"detail","cls":"trav","t":1019.5999999996275,"travConst":true,"modeConst":"1","len":7757}]]
+   + místnost má režim 0, lupa režim 1  [["room0","detail1"]]
+
+4/4 testů prošlo (final-batch-3)

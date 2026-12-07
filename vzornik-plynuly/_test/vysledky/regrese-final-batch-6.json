@@ -1,0 +1,145 @@
+{
+ "label": "final-batch-6",
+ "base": "http://127.0.0.1:8851",
+ "time": "2026-12-07T12:06:48.005Z",
+ "results": [
+  {
+   "id": "d1",
+   "title": "Návrat k technice a odstínu použije cache bez pečení",
+   "ok": true,
+   "ms": 7454,
+   "checks": [
+    {
+     "n": "0 nových pruhů v místnosti i detailu",
+     "ok": true,
+     "info": {
+      "room": 0,
+      "detail": 0,
+      "cache": {
+       "hits": 4,
+       "misses": 4,
+       "evictions": 0
+      },
+      "err": []
+     }
+    },
+    {
+     "n": "alespoň 4 cache hity",
+     "ok": true,
+     "info": {
+      "hits": 4,
+      "misses": 4,
+      "evictions": 0
+     }
+    },
+    {
+     "n": "bez chyby zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "title": "Změna světla a pohledu nepeče mapy",
+   "ok": true,
+   "ms": 3099,
+   "checks": [
+    {
+     "n": "žádné pečení ani readPixels",
+     "ok": true,
+     "info": {
+      "bake": 0,
+      "rp": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Nedokončené mapy se při nové volbě zahodí",
+   "ok": true,
+   "ms": 2517,
+   "checks": [
+    {
+     "n": "pečení skončilo před 32. pruhem",
+     "ok": true,
+     "info": {
+      "bake": 4,
+      "err": [],
+      "stat": false
+     }
+    },
+    {
+     "n": "bez chyby a statické náhrady",
+     "ok": true,
+     "info": {
+      "bake": 4,
+      "err": [],
+      "stat": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "Cache průběžně uvolňuje staré mapy",
+   "ok": true,
+   "ms": 12377,
+   "checks": [
+    {
+     "n": "proběhlo uvolnění nejméně jedné staré sady",
+     "ok": true,
+     "info": {
+      "hits": 0,
+      "misses": 12,
+      "evictions": 6
+     }
+    },
+    {
+     "n": "bez chyby zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "title": "Každý pruh čeká na skutečné dokončení předchozího",
+   "ok": true,
+   "ms": 2594,
+   "checks": [
+    {
+     "n": "aspoň 4 pruhy a mezi každými >= 110 ms",
+     "ok": true,
+     "info": [
+      132.89999999850988,
+      133.40000000037253,
+      132.5
+     ]
+    },
+    {
+     "n": "zbytek starého pečení se zrušil",
+     "ok": true,
+     "info": 4
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "title": "Pruh visící na GPU zastaví další pečení po limitu",
+   "ok": true,
+   "ms": 3795,
+   "checks": [
+    {
+     "n": "odeslán pouze jeden pruh, lupa nezačala",
+     "ok": true,
+     "info": {
+      "room": 1,
+      "detail": 0
+     }
+    }
+   ]
+  }
+ ]
+}

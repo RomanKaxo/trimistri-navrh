@@ -1,0 +1,9 @@
+{
+  "base": "http://127.0.0.1:8851",
+  "label": "prewarmed4",
+  "cpu": 4,
+  "time": "2026-12-07T11:48:09.633Z",
+  "actions": [],
+  "dpr": 1,
+  "cold": false
+}

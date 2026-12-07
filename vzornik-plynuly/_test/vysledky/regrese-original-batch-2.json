@@ -1,0 +1,214 @@
+{
+ "label": "original-batch-2",
+ "base": "http://127.0.0.1:8850",
+ "time": "2026-12-07T12:02:00.731Z",
+ "results": [
+  {
+   "id": "b3",
+   "title": "Pohyb nad travertinem nekreslí lupu; zoom posouvá; jiná technika má pohyblivé světlo",
+   "ok": true,
+   "ms": 11736,
+   "checks": [
+    {
+     "n": "počet vykreslení lupy při pohybu nad travertinem = 0 (dnes desítky)",
+     "ok": true,
+     "info": 0
+    },
+    {
+     "n": "při zoomu se výřez posouvá s ukazatelem (transform-origin)",
+     "ok": true,
+     "info": [
+      "20% 25%",
+      "80% 70%"
+     ]
+    },
+    {
+     "n": "po přepnutí na marmorino se lupa při pohybu překresluje (pohyblivé světlo)",
+     "ok": true,
+     "info": 97
+    },
+    {
+     "n": "opětovné travertino: pohyb opět nekreslí",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b4a",
+   "title": "Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny",
+   "ok": true,
+   "ms": 2805,
+   "checks": [
+    {
+     "n": "místnost: 1 průchod pečení zapisuje 3 mapy",
+     "ok": true,
+     "info": {
+      "roomBake": 1,
+      "roomTargets": 3,
+      "detBake": 1,
+      "detTargets": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "detail: 1 průchod pečení zapisuje 3 mapy",
+     "ok": true,
+     "info": {
+      "roomBake": 1,
+      "roomTargets": 3,
+      "detBake": 1,
+      "detTargets": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    },
+    {
+     "n": "bez chyb jednotek a zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b4b",
+   "title": "Pečení map: bez rozšíření původní tři průchody",
+   "ok": true,
+   "ms": 2859,
+   "checks": [
+    {
+     "n": "místnost 3 průchody, detail 3 průchody",
+     "ok": true,
+     "info": {
+      "roomBake": 3,
+      "detBake": 3,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ]
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4c",
+   "title": "Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody",
+   "ok": true,
+   "ms": 2971,
+   "checks": [
+    {
+     "n": "náhradní cesta: 3 průchody v místnosti i v detailu",
+     "ok": true,
+     "info": {
+      "roomBake": 3,
+      "detBake": 3
+     }
+    },
+    {
+     "n": "marmorino je vykreslené, není statická náhrada",
+     "ok": true,
+     "info": false
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "title": "Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední volbou",
+   "ok": true,
+   "ms": 4194,
+   "checks": [
+    {
+     "n": "po ztrátě se ukáže statická náhrada",
+     "ok": true,
+     "info": true
+    },
+    {
+     "n": "po obnově zmizí statická náhrada a vzorník je živý",
+     "ok": true,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": false,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    },
+    {
+     "n": "vykreslená je poslední volba (štuk)",
+     "ok": true,
+     "info": "stuk"
+    },
+    {
+     "n": "po obnově se kreslí do nových zdrojů (žádné zdroje ze staré epochy)",
+     "ok": true,
+     "info": {
+      "p": 1,
+      "err": []
+     }
+    },
+    {
+     "n": "další volba po obnově funguje",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  }
+ ]
+}

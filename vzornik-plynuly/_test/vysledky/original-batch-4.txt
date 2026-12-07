@@ -1,0 +1,9 @@
+PASS c5 Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení
+   + bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024  [{"cw":1280,"bake":"room:2048x1024"}]
+   + ?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý  [{"cw":1024,"lite":true,"bake":"room:1024x512"}]
+   + po opakovaně pomalém vykreslení se zapne lehký režim  [{"lite":true,"cls":true,"cw":1024,"gpu":[400,400,400,400,400,400,400,400],"errs":[]}]
+   + plátno se zmenšilo na 1024 px  [1024]
+   + bez chyb zdrojů  [[]]
+   + rychlá grafika lehký režim nezapne  [false]
+
+1/1 testů prošlo (original-batch-4)

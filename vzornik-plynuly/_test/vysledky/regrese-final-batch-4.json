@@ -1,0 +1,66 @@
+{
+ "label": "final-batch-4",
+ "base": "http://127.0.0.1:8851",
+ "time": "2026-12-07T12:05:38.997Z",
+ "results": [
+  {
+   "id": "c5",
+   "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+   "ok": true,
+   "ms": 36701,
+   "checks": [
+    {
+     "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+     "ok": true,
+     "info": {
+      "cw": 1280,
+      "bake": "room:2048x1024"
+     }
+    },
+    {
+     "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+     "ok": true,
+     "info": {
+      "cw": 1024,
+      "lite": true,
+      "bake": "room:1024x512"
+     }
+    },
+    {
+     "n": "po opakovaně pomalém vykreslení se zapne lehký režim",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "cls": true,
+      "cw": 1024,
+      "gpu": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "errs": []
+     }
+    },
+    {
+     "n": "plátno se zmenšilo na 1024 px",
+     "ok": true,
+     "info": 1024
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    },
+    {
+     "n": "rychlá grafika lehký režim nezapne",
+     "ok": true,
+     "info": false
+    }
+   ]
+  }
+ ]
+}

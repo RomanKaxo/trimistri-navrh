@@ -1,0 +1,165 @@
+{
+ "label": "original-batch-3",
+ "base": "http://127.0.0.1:8850",
+ "time": "2026-12-07T12:02:16.413Z",
+ "results": [
+  {
+   "id": "c1",
+   "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+   "ok": true,
+   "ms": 3150,
+   "checks": [
+    {
+     "n": "vykreslená je poslední volba (seta)",
+     "ok": true,
+     "info": "seta"
+    },
+    {
+     "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)",
+   "ok": true,
+   "ms": 3512,
+   "checks": [
+    {
+     "n": "24 kliknutí za 1464 ms se vykreslí jen několikrát",
+     "ok": true,
+     "info": {
+      "n": 9
+     }
+    },
+    {
+     "n": "mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)",
+     "ok": true,
+     "info": [
+      447,
+      450,
+      450,
+      416
+     ]
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (beton)",
+     "ok": true,
+     "info": "beton"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti",
+   "ok": true,
+   "ms": 5872,
+   "checks": [
+    {
+     "n": "přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo",
+     "ok": true,
+     "info": 0
+    },
+    {
+     "n": "po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)",
+     "ok": true,
+     "info": [
+      "room:bake",
+      "room:light"
+     ]
+    },
+    {
+     "n": "žádné další překlady",
+     "ok": true,
+     "info": 2
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)",
+   "ok": true,
+   "ms": 2826,
+   "checks": [
+    {
+     "n": "travertino se přeložilo v místnosti i v lupě",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "trav",
+       "t": 1004.2999999988824,
+       "travConst": true,
+       "modeConst": "0",
+       "len": 7747
+      },
+      {
+       "ctx": "detail",
+       "cls": "trav",
+       "t": 1009.2999999988824,
+       "travConst": true,
+       "modeConst": "1",
+       "len": 7747
+      }
+     ]
+    },
+    {
+     "n": "technika, přejezd jsou konstanty",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "trav",
+       "t": 1004.2999999988824,
+       "travConst": true,
+       "modeConst": "0",
+       "len": 7747
+      },
+      {
+       "ctx": "detail",
+       "cls": "trav",
+       "t": 1009.2999999988824,
+       "travConst": true,
+       "modeConst": "1",
+       "len": 7747
+      }
+     ]
+    },
+    {
+     "n": "místnost má režim 0, lupa režim 1",
+     "ok": true,
+     "info": [
+      "room0",
+      "detail1"
+     ]
+    }
+   ]
+  }
+ ]
+}

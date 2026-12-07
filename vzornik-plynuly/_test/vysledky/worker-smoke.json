@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "name": "worker renderer active",
+      "ok": true
+    },
+    {
+      "name": "burst kept last selection",
+      "ok": true
+    },
+    {
+      "name": "only two renderers after export",
+      "ok": true
+    },
+    {
+      "name": "texture exported",
+      "ok": true,
+      "filename": "textura-trimistri-ottocento-tm-g76pt.jpg"
+    },
+    {
+      "name": "inquiry card rendered",
+      "ok": true
+    },
+    {
+      "name": "renderer usable after export",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

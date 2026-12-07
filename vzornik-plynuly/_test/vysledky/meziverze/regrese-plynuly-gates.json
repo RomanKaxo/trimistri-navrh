@@ -1,0 +1,58 @@
+{
+ "label": "plynuly-gates",
+ "base": "http://127.0.0.1:8851",
+ "time": "2026-12-07T11:42:54.420Z",
+ "results": [
+  {
+   "id": "c2",
+   "title": "Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)",
+   "ok": true,
+   "ms": 6279,
+   "checks": [
+    {
+     "n": "24 kliknutí za 1465 ms se vykreslí jen několikrát",
+     "ok": true,
+     "info": {
+      "n": 2
+     }
+    },
+    {
+     "n": "mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)",
+     "ok": true,
+     "info": [
+      2350
+     ]
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (beton)",
+     "ok": true,
+     "info": "beton"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "title": "Nedokončená GPU práce: po 3 s zastaví další kreslení",
+   "ok": true,
+   "ms": 4924,
+   "checks": [
+    {
+     "n": "jen první světelný průchod, žádná práce navíc na zaneprázdněné GPU",
+     "ok": true,
+     "info": {
+      "draws": 1,
+      "del": 2
+     }
+    },
+    {
+     "n": "dotaz uvolněn",
+     "ok": true,
+     "info": {
+      "draws": 1,
+      "del": 2
+     }
+    }
+   ]
+  }
+ ]
+}

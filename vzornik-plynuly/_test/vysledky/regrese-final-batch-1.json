@@ -1,0 +1,288 @@
+{
+ "label": "final-batch-1",
+ "base": "http://127.0.0.1:8851",
+ "time": "2026-12-07T12:04:04.751Z",
+ "results": [
+  {
+   "id": "b1a",
+   "title": "Start bez souběhu: 1x draw a 1x present při stálých rozměrech",
+   "ok": true,
+   "ms": 2280,
+   "checks": [
+    {
+     "n": "plátno je odkryté (is-live)",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "vybraný beton",
+     "ok": true,
+     "info": "beton"
+    },
+    {
+     "n": "room.draw přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1,
+      "b": 0
+     }
+    },
+    {
+     "n": "room.present přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1,
+      "b": 0
+     }
+    },
+    {
+     "n": "rozměry plátna při všech voláních stejné (stálé rozměry)",
+     "ok": true,
+     "info": [
+      "876x616"
+     ]
+    },
+    {
+     "n": "žádný požadovaný soubor nechybí (404)",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b1b",
+   "title": "Štuk vybraný během načítání betonu: plátno odkryté, popis souhlasí, 1x draw a 1x present",
+   "ok": true,
+   "ms": 4735,
+   "checks": [
+    {
+     "n": "aktuální volba je štuk",
+     "ok": true,
+     "info": "stuk"
+    },
+    {
+     "n": "plátno odkryté (is-live)",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "popis souhlasí s výběrem (Benátský štuk)",
+     "ok": true,
+     "info": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj"
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "není statická náhrada",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "room.draw přesně 1x (stálé rozměry)",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1
+     }
+    },
+    {
+     "n": "room.present přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1
+     }
+    },
+    {
+     "n": "v konzoli žádná chyba, žádný soubor nechybí",
+     "ok": true,
+     "info": [
+      [],
+      []
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1c",
+   "title": "Vlastní barvy Marmorina: zastaralý výsledek starší volby je zahozen",
+   "ok": true,
+   "ms": 12786,
+   "checks": [
+    {
+     "n": "poslední vybraná barva je vykreslená (#112233)",
+     "ok": true,
+     "info": [
+      "#112233",
+      "#d1e8ed",
+      "#a88564"
+     ]
+    },
+    {
+     "n": "místnost je ložnice",
+     "ok": true,
+     "info": "loznice"
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "není statická náhrada",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b1d",
+   "title": "Opožděná chyba starší volby neshodí vzorník do statické náhrady",
+   "ok": true,
+   "ms": 2761,
+   "checks": [
+    {
+     "n": "zůstává krb a živé plátno",
+     "ok": true,
+     "info": "krb"
+    },
+    {
+     "n": "není statická náhrada (vzornik--static)",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "nezůstalo načítání",
+     "ok": true,
+     "info": ""
+    }
+   ]
+  },
+  {
+   "id": "b2a",
+   "title": "Texturová jednotka 8 a sdílení načtených obrázků (limit 8 jednotek)",
+   "ok": true,
+   "ms": 6155,
+   "checks": [
+    {
+     "n": "tři přípravy travertina: 1 načtení obrázku (dnes 6)",
+     "ok": true,
+     "info": 1
+    },
+    {
+     "n": "nahrání: 1x do místnosti a 1x do detailu (dnes 6)",
+     "ok": true,
+     "info": [
+      1,
+      1
+     ]
+    },
+    {
+     "n": "limit 8 jednotek: žádná chyba jednotek textur",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b2b",
+   "title": "Beton, travertino, beton: správná fotografie na jednotce (limit 8)",
+   "ok": true,
+   "ms": 6505,
+   "checks": [
+    {
+     "n": "po návratu na beton kreslí beton s fotografií betonu (místnost i detail)",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "beton",
+       "ph": "beton-foto.webp"
+      },
+      {
+       "ctx": "detail",
+       "cls": "beton",
+       "ph": "beton-foto.webp"
+      }
+     ]
+    },
+    {
+     "n": "limit 8 jednotek: žádná chyba jednotek textur",
+     "ok": true,
+     "info": []
+    },
+    {
+     "n": "travertino kreslí s fotografií travertina",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "sm": "travertino-foto.webp",
+       "ph": "travertino-foto.webp"
+      },
+      {
+       "ctx": "detail",
+       "sm": "travertino-foto.webp",
+       "ph": "travertino-foto.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2c",
+   "title": "Změna světla ponechá masku stejného pohledu; maska se při změně pohledu vymění",
+   "ok": true,
+   "ms": 7037,
+   "checks": [
+    {
+     "n": "maska stejného pohledu se při změně světla nenačítá znovu (dnes 2x)",
+     "ok": true,
+     "info": {
+      "maskLoads": 0,
+      "maskUp": 0,
+      "plateUp": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "n": "maska se nenahrává znovu",
+     "ok": true,
+     "info": {
+      "maskLoads": 0,
+      "maskUp": 0,
+      "plateUp": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "n": "snímek světla se nahrál pro každé světlo",
+     "ok": true,
+     "info": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "n": "po změně pohledu je na jednotce nová maska a nový snímek",
+     "ok": true,
+     "info": [
+      "obyvak-zprava-maska.webp|obyvak-zprava.webp"
+     ]
+    }
+   ]
+  }
+ ]
+}

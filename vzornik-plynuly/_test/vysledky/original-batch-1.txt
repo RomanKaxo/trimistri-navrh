@@ -1,0 +1,40 @@
+PASS b1a Start bez souběhu: 1x draw a 1x present při stálých rozměrech
+   + plátno je odkryté (is-live)
+   + vybraný beton  [beton]
+   + room.draw přesně 1x  [{"d":1,"p":1,"b":0}]
+   + room.present přesně 1x  [{"d":1,"p":1,"b":0}]
+   + rozměry plátna při všech voláních stejné (stálé rozměry)  [["876x616"]]
+   + žádný požadovaný soubor nechybí (404)  [[]]
+PASS b1b Štuk vybraný během načítání betonu: plátno odkryté, popis souhlasí, 1x draw a 1x present
+   + aktuální volba je štuk  [stuk]
+   + plátno odkryté (is-live)
+   + popis souhlasí s výběrem (Benátský štuk)  [Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj]
+   + nezůstalo načítání
+   + není statická náhrada
+   + room.draw přesně 1x (stálé rozměry)  [{"d":1,"p":1}]
+   + room.present přesně 1x  [{"d":1,"p":1}]
+   + v konzoli žádná chyba, žádný soubor nechybí  [[[],[]]]
+PASS b1c Vlastní barvy Marmorina: zastaralý výsledek starší volby je zahozen
+   + poslední vybraná barva je vykreslená (#112233)  [["#112233","#d1e8ed","#a88564"]]
+   + místnost je ložnice  [loznice]
+   + nezůstalo načítání
+   + není statická náhrada
+PASS b1d Opožděná chyba starší volby neshodí vzorník do statické náhrady
+   + zůstává krb a živé plátno  [krb]
+   + není statická náhrada (vzornik--static)
+   + nezůstalo načítání
+PASS b2a Texturová jednotka 8 a sdílení načtených obrázků (limit 8 jednotek)
+   + tři přípravy travertina: 1 načtení obrázku (dnes 6)  [1]
+   + nahrání: 1x do místnosti a 1x do detailu (dnes 6)  [[1,1]]
+   + limit 8 jednotek: žádná chyba jednotek textur  [[]]
+PASS b2b Beton, travertino, beton: správná fotografie na jednotce (limit 8)
+   + po návratu na beton kreslí beton s fotografií betonu (místnost i detail)  [[{"ctx":"room","cls":"beton","ph":"beton-foto.webp"},{"ctx":"detail","cls":"beton","ph":"beton-foto.webp"}]]
+   + limit 8 jednotek: žádná chyba jednotek textur  [[]]
+   + travertino kreslí s fotografií travertina  [[{"ctx":"room","sm":"travertino-foto.webp","ph":"travertino-foto.webp"},{"ctx":"detail","sm":"travertino-foto.webp","ph":"travertino-foto.webp"}]]
+PASS b2c Změna světla ponechá masku stejného pohledu; maska se při změně pohledu vymění
+   + maska stejného pohledu se při změně světla nenačítá znovu (dnes 2x)  [{"maskLoads":0,"maskUp":0,"plateUp":[1,1,1]}]
+   + maska se nenahrává znovu  [{"maskLoads":0,"maskUp":0,"plateUp":[1,1,1]}]
+   + snímek světla se nahrál pro každé světlo  [[1,1,1]]
+   + po změně pohledu je na jednotce nová maska a nový snímek  [["obyvak-zprava-maska.webp|obyvak-zprava.webp"]]
+
+7/7 testů prošlo (original-batch-1)

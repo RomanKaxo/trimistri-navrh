@@ -1,0 +1,17 @@
+PASS c6 Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá
+   + překlady proběhly (aspoň 3)  [6]
+   + žádné dva překlady se nepřekrývají  [{"over":0,"sp":[[2406,2758,"room:bake"],[2758,3109,"room:light"],[3109,3460,"room:bake"],[3912,4263,"room:bake"],[5296,5648,"detail:bake"],[5648,5999,"detail:light"]]}]
+   + nakonec je vykreslená poslední volba (štuk)  [{"tech":"stuk","room":"obyvak","light":"","view":"","mixCol":["#2b2e30","#6b6e70","#c79e54"],"reveal":1,"live":true,"loading":false,"zoom":false,"stat":false,"cw":876,"ch":616,"dw":384,"summary":"Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj","hasCur":true}]
+PASS c7 Zastaralá příprava lupy (štuk, hned seta při překladu) lupu nevypne
+   + lupa zůstala zapnutá  [{"hidden":false,"draws":1,"err":[]}]
+   + lupa se vykreslila  [{"hidden":false,"draws":1,"err":[]}]
+PASS c8 Nedokončená GPU práce: po 3 s zastaví další kreslení
+   + jen první světelný průchod, žádná práce navíc na zaneprázdněné GPU  [{"draws":1,"del":36}]
+   + dotaz uvolněn  [{"draws":1,"del":36}]
+PASS c9 Zoom a změna velikosti nejdou mimo plán: když grafika pracuje, překreslení počká
+   + zoom hned po pečení nespustil druhý průchod, dokud grafika nedokončila první  [1]
+   + překreslení po zoomu nakonec proběhlo  [{"n":2,"zoom":true}]
+PASS c10 Předběžný překlad opuštěné položky se vynechá (čeká za překladem lupy)
+   + encanto se nepřeložilo (jediné pečení v místnosti je štuk)  [["room:bake","room:light","detail:bake","detail:light"]]
+
+5/5 testů prošlo (final-batch-5)

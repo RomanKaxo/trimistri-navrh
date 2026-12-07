@@ -1,0 +1,127 @@
+{
+ "label": "plynuly-bake",
+ "base": "http://127.0.0.1:8851",
+ "time": "2026-12-07T11:31:59.877Z",
+ "results": [
+  {
+   "id": "b4a",
+   "title": "Pečení map: s WEBGL_draw_buffers 1 průchod, rozměry map beze změny",
+   "ok": true,
+   "ms": 3490,
+   "checks": [
+    {
+     "n": "místnost: 32 pruhů zapisuje 3 mapy",
+     "ok": true,
+     "info": {
+      "roomBake": 32,
+      "roomTargets": 96,
+      "detBake": 32,
+      "detTargets": 96,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "detail: 32 pruhů zapisuje 3 mapy",
+     "ok": true,
+     "info": {
+      "roomBake": 32,
+      "roomTargets": 96,
+      "detBake": 32,
+      "detTargets": 96,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ],
+      "errors": []
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry jako dřív (1024x512 místnost při tomto plátně, 512x512 detail)",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    },
+    {
+     "n": "bez chyb jednotek a zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "b4b",
+   "title": "Pečení map: bez rozšíření původní tři průchody",
+   "ok": true,
+   "ms": 4965,
+   "checks": [
+    {
+     "n": "místnost 3 × 32 pruhů, detail 3 × 32 pruhů",
+     "ok": true,
+     "info": {
+      "roomBake": 96,
+      "detBake": 96,
+      "allocs": [
+       "room:1024x512",
+       "room:1024x512",
+       "room:1024x512",
+       "detail:512x512",
+       "detail:512x512",
+       "detail:512x512"
+      ]
+     }
+    },
+    {
+     "n": "mapy mají stejné rozměry",
+     "ok": true,
+     "info": [
+      "room:1024x512",
+      "room:1024x512",
+      "room:1024x512",
+      "detail:512x512",
+      "detail:512x512",
+      "detail:512x512"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b4c",
+   "title": "Pečení map: když se program s více cíli nepřeloží, použijí se tři průchody",
+   "ok": true,
+   "ms": 5170,
+   "checks": [
+    {
+     "n": "náhradní cesta: 3 × 32 pruhů v místnosti i v detailu",
+     "ok": true,
+     "info": {
+      "roomBake": 96,
+      "detBake": 96
+     }
+    },
+    {
+     "n": "marmorino je vykreslené, není statická náhrada",
+     "ok": true,
+     "info": false
+    }
+   ]
+  }
+ ]
+}

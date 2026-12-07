@@ -1,0 +1,191 @@
+{
+ "time": "2026-12-07T11:59:00.566Z",
+ "ref": "http://127.0.0.1:8850",
+ "nova": "http://127.0.0.1:8851",
+ "cfgs": {
+  "1440x900@2": {
+   "rows": [
+    {
+     "stav": "00-beton",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 360,
+      "h": 360,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "360/360"
+     ]
+    },
+    {
+     "stav": "01-stuk",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "02-marmorino",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "03-travertino",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "04-seta",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "05-encanto",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    },
+    {
+     "stav": "06-magictouch",
+     "room": {
+      "w": 1280,
+      "h": 900,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "loupe": {
+      "w": 384,
+      "h": 384,
+      "max": 0,
+      "diffPct": 0,
+      "over2Pct": 0,
+      "over8Pct": 0,
+      "mean": 0
+     },
+     "rozmery": [
+      "1280/1280",
+      "384/384"
+     ]
+    }
+   ],
+   "errors": {
+    "ref": [],
+    "nova": []
+   }
+  }
+ },
+ "worstMax": 0
+}

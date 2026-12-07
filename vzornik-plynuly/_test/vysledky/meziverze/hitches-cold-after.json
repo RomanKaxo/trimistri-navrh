@@ -1,0 +1,119 @@
+{
+  "base": "http://127.0.0.1:8851",
+  "label": "cold-after",
+  "cpu": 4,
+  "time": "2026-12-07T11:33:00.009Z",
+  "actions": [
+    {
+      "name": "tech:stuk",
+      "frames": [
+        33.70000000111759,
+        0.5,
+        4.699999999254942,
+        744.5,
+        5.700000001117587,
+        16.899999998509884,
+        16.200000001117587,
+        16.59999999962747,
+        17.09999999962747,
+        16.40000000037253,
+        16.59999999962747,
+        16.59999999962747,
+        16.90000000037253,
+        16.5,
+        16.5,
+        17,
+        16.40000000037253,
+        16.699999999254942
+      ],
+      "max": 744.5,
+      "over33": 2,
+      "over50": 1,
+      "longTasks": [],
+      "calls": [
+        {
+          "n": "getProgramParameter",
+          "t": 1445.8999999985099,
+          "ms": 6
+        },
+        {
+          "n": "getProgramParameter",
+          "t": 1451.8999999985099,
+          "ms": 6
+        }
+      ],
+      "bakes": 27
+    }
+  ],
+  "dpr": 1,
+  "cold": true,
+  "gpu": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 4060 Ti (0x00002803)), NVIDIA)",
+    "ext": [
+      "ANGLE_instanced_arrays",
+      "EXT_blend_minmax",
+      "EXT_clip_control",
+      "EXT_color_buffer_half_float",
+      "EXT_depth_clamp",
+      "EXT_disjoint_timer_query",
+      "EXT_float_blend",
+      "EXT_frag_depth",
+      "EXT_polygon_offset_clamp",
+      "EXT_shader_texture_lod",
+      "EXT_texture_compression_bptc",
+      "EXT_texture_compression_rgtc",
+      "EXT_texture_filter_anisotropic",
+      "EXT_texture_mirror_clamp_to_edge",
+      "EXT_sRGB",
+      "OES_element_index_uint",
+      "OES_fbo_render_mipmap",
+      "OES_standard_derivatives",
+      "OES_texture_float",
+      "OES_texture_float_linear",
+      "OES_texture_half_float",
+      "OES_texture_half_float_linear",
+      "OES_vertex_array_object",
+      "WEBGL_blend_func_extended",
+      "WEBGL_color_buffer_float",
+      "WEBGL_compressed_texture_s3tc",
+      "WEBGL_compressed_texture_s3tc_srgb",
+      "WEBGL_debug_renderer_info",
+      "WEBGL_debug_shaders",
+      "WEBGL_depth_texture",
+      "WEBGL_draw_buffers",
+      "WEBGL_lose_context",
+      "WEBGL_multi_draw",
+      "WEBGL_polygon_mode"
+    ],
+    "w": 876,
+    "h": 616
+  },
+  "perf": {
+    "cache": {
+      "hits": 0,
+      "misses": 2,
+      "evictions": 0
+    },
+    "init": 655.3999999985099,
+    "first": 168,
+    "bake": 529,
+    "light": 0,
+    "gpu": 2.015232,
+    "gpuLog": [
+      2.02
+    ],
+    "compile": {
+      "beton0": 4,
+      "blit0": 1,
+      "beton1": 2,
+      "mrt-stuk0": 7,
+      "light0": 6,
+      "mrt-stuk1": 2,
+      "light1": 3
+    },
+    "frames": 0,
+    "frameMs": 0
+  },
+  "errors": [],
+  "miss": []
+}
