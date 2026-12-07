@@ -16,7 +16,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
 async function open(cfg = {}, vp = { width: 1440, height: 900 }) {
-  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
+  const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.dpr || 1 });
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); return u.hostname === '127.0.0.1' ? r.continue() : r.abort(); });
   const page = await ctx.newPage();
   const logs = []; page.on('console', c => { if (c.type() === 'error' && !/Failed to load resource/.test(c.text())) logs.push(c.text().slice(0, 160)); }); page.on('pageerror', e => logs.push('PAGEERR ' + e.message.slice(0, 160)));
@@ -260,6 +260,99 @@ await T('b5', 'Ztráta a obnova WebGL kontextu: vzorník se vrátí s poslední 
   await o.pick('technika', 'seta'); let sw = true; try { await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'seta'`, 8000); } catch (e) { sw = false; }
   chk('další volba po obnově funguje', sw);
   await o.close();
+});
+
+
+/* ===== Lehká verze: plán vykreslování, předběžný překlad, konstanty v shaderu travertina, lehký režim ===== */
+const burst = (o, techs, gap) => o.page.evaluate(([techs, gap]) => new Promise(res => { let i = 0; const f = () => { if (i >= techs.length) return res(); document.querySelector(`input[name="technika"][value="${techs[i++]}"]`).click(); setTimeout(f, gap); }; f(); }), [techs, gap]);
+const idleState = o => o.waitFor(`window.__vzornik.state.current && !window.__vzornik.state.pending && window.__vzornik.state.reveal >= 1`, 20000);
+
+await T('c1', 'Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají', async chk => {
+  const o = await open({ mrt: true }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o.quiet(600); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  await burst(o, ['stuk', 'marmorino', 'travertino', 'seta', 'encanto', 'magictouch', 'stuk', 'marmorino', 'seta'], 25);
+  await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'seta'`, 15000); await idleState(o); await o.quiet(600);
+  const c = await o.mk(() => ({ bakes: window.__mk.count('room', 'bake'), draws: window.__mk.count('room', 'draw'), links: window.__mk.links.filter(l => l.ctx === 'room' && l.cls === 'bake').length, linksAll: window.__mk.links.length, trav: window.__mk.links.filter(l => l.cls === 'trav').length, err: window.__mk.errors.slice(0, 3) }));
+  const s = await o.st();
+  chk('vykreslená je poslední volba (seta)', s.tech === 'seta', s.tech);
+  chk('9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)', c.bakes <= 3, c);
+  chk('nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)', c.links <= 3 && c.trav === 0, c);
+  chk('bez chyb zdrojů', c.err.length === 0, c.err);
+  await o.close();
+});
+
+await T('c2', 'Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)', async chk => {
+  const o = await open({ mrt: true, timer: true, gpuMs: 400 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o.quiet(600); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  const techs = []; for (let i = 0; i < 24; i++) techs.push(['stuk', 'seta', 'encanto', 'magictouch', 'marmorino', 'beton'][i % 6]);
+  const t0 = Date.now(); await burst(o, techs, 60); const dt = Date.now() - t0;
+  await idleState(o); await o.quiet(700);
+  const d = await o.mk(() => window.__mk.events.filter(e => e.ctx === 'room' && e.fbo && (e.cls === 'bake' || e.cls === 'light' || e.cls === 'beton')).map(e => Math.round(e.t)));
+  const gaps = d.slice(1).map((t, i) => t - d[i]).filter(g => g > 20);
+  chk('24 kliknutí za ' + dt + ' ms se vykreslí jen několikrát', d.length > 0 && d.length <= 4 * 3 + 3, { n: d.length });
+  chk('mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)', gaps.length >= 1 && Math.min(...gaps) >= 340, gaps);
+  const s = await o.st(); chk('nakonec je vykreslená poslední volba (beton)', s.tech === 'beton', s.tech);
+  await o.close();
+});
+
+await T('c3', 'Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti', async chk => {
+  const o = await open({ mrt: true }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o.quiet(600); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  await o.mk(() => new Promise(res => { const l = [...document.querySelectorAll('input[name="technika"]')].map(i => i.closest('label')); let k = 0; const f = () => { if (k >= l.length) return res(); l[k].dispatchEvent(new PointerEvent('pointerenter', { bubbles: false })); setTimeout(() => { l[k].dispatchEvent(new PointerEvent('pointerleave')); k++; f(); }, 80); }; f(); }));
+  await sleep(1800);
+  const sweep = await o.mk(() => window.__mk.links.length);
+  chk('přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo', sweep === 0, sweep);
+  await o.mk(() => { document.querySelector('input[name="technika"][value="encanto"]').closest('label').dispatchEvent(new PointerEvent('pointerenter')); });
+  await sleep(2200);
+  const stop = await o.mk(() => window.__mk.links.map(l => l.ctx + ':' + l.cls));
+  chk('po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)', stop.length === 2 && stop.every(x => x.startsWith('room:')) && stop.includes('room:bake'), stop);
+  await sleep(300); const again = await o.mk(() => window.__mk.links.length);
+  chk('žádné další překlady', again === 2, again);
+  await o.close();
+});
+
+await T('c4', 'Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)', async chk => {
+  const o = await open({ mrt: true }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o.quiet(600);
+  await o.mk(() => window.__mk.reset());
+  await o.pick('technika', 'travertino'); await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'travertino'`, 15000); await idleState(o); await o.quiet(600);
+  const l = await o.mk(() => window.__mk.links.filter(x => x.cls === 'trav'));
+  chk('travertino se přeložilo v místnosti i v lupě', l.length === 2, l);
+  chk('technika, přejezd jsou konstanty', l.every(x => x.travConst), l);
+  chk('místnost má režim 0, lupa režim 1', l.find(x => x.ctx === 'room') && l.find(x => x.ctx === 'room').modeConst === '0' && l.find(x => x.ctx === 'detail').modeConst === '1', l.map(x => x.ctx + x.modeConst));
+  await o.close();
+});
+
+await T('c5', 'Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení', async chk => {
+  const base0 = base; /* vynucený */
+  const o0 = await open({ mrt: true }, { width: 1440, height: 900, dpr: 2 }); await o0.goto(); await o0.toView(); await o0.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o0.quiet(600);
+  await o0.pick('technika', 'stuk'); await o0.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk'`); await o0.quiet(600);
+  const n0 = await o0.mk(() => ({ cw: document.querySelector('[data-vzornik-canvas]').width, bake: (window.__mk.allocs.filter(a => a.ctx === 'room' && a.unit >= 3 && a.unit <= 5).slice(-1).map(a => a.ctx + ':' + a.w + 'x' + a.h)[0]) }));
+  chk('bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024', n0.cw === 1280 && n0.bake === 'room:2048x1024', n0);
+  await o0.close();
+  const o = await open({ mrt: true }, { width: 1440, height: 900, dpr: 2 }); await o.page.goto(base0 + '/?vzlite=1&t=' + Math.random().toString(36).slice(2), { waitUntil: 'load' }); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o.quiet(600);
+  await o.pick('technika', 'stuk'); await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk'`); await o.quiet(600);
+  const a = await o.mk(() => ({ cw: document.querySelector('[data-vzornik-canvas]').width, lite: window.__vzornik.state.lite, bake: (window.__mk.allocs.filter(a => a.ctx === 'room' && a.unit >= 3 && a.unit <= 5).slice(-1).map(a => a.ctx + ':' + a.w + 'x' + a.h)[0]) }));
+  chk('?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý', a.cw === 1024 && a.lite && a.bake === 'room:1024x512', a);
+  await o.close();
+  /* samočinný: časovací dotaz hlásí 400 ms (nad 150 ms) */
+  const o2 = await open({ mrt: true, timer: true, gpuMs: 400 }, { width: 1440, height: 900, dpr: 2 });
+  await o2.goto(); await o2.toView(); await o2.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o2.quiet(600); await idleState(o2);
+  for (const t of ['stuk', 'seta', 'encanto', 'magictouch', 'marmorino', 'stuk', 'seta']) { await o2.pick('technika', t); await sleep(120); try { await idleState(o2); } catch (e) { } await sleep(500); }
+  await sleep(800); await o2.quiet(600);
+  const b2 = await o2.mk(() => ({ lite: window.__vzornik.state.lite, cls: document.querySelector('.tm-vz-stage').classList.contains('is-lite'), cw: document.querySelector('[data-vzornik-canvas]').width, gpu: window.__vzornik.perf.gpuLog.slice(0, 8), errs: window.__mk.errors.slice(0, 3) }));
+  chk('po opakovaně pomalém vykreslení se zapne lehký režim', b2.lite && b2.cls, b2);
+  chk('plátno se zmenšilo na 1024 px', b2.cw === 1024, b2.cw);
+  chk('bez chyb zdrojů', b2.errs.length === 0, b2.errs);
+  /* rychlá grafika: nezapne se */
+  const o3 = await open({ mrt: true, timer: true, gpuMs: 8 }); await o3.goto(); await o3.toView(); await o3.waitFor(`document.querySelector('.tm-vz-stage.is-live')`); await o3.quiet(600); await idleState(o3);
+  for (const t of ['stuk', 'seta', 'encanto', 'magictouch', 'marmorino', 'stuk', 'seta']) { await o3.pick('technika', t); await sleep(120); try { await idleState(o3); } catch (e) { } await sleep(300); }
+  const c3 = await o3.mk(() => window.__vzornik.state.lite); chk('rychlá grafika lehký režim nezapne', c3 === false, c3);
+  await o2.close(); await o3.close();
 });
 
 await browser.close();

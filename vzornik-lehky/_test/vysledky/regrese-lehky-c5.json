@@ -1,0 +1,108 @@
+{
+ "label": "lehky-c5",
+ "base": "http://127.0.0.1:8843",
+ "time": "2026-12-07T10:04:05.748Z",
+ "results": [
+  {
+   "id": "c1",
+   "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+   "ok": true,
+   "ms": 3123,
+   "checks": [
+    {
+     "n": "vykreslená je poslední volba (seta)",
+     "ok": true,
+     "info": "seta"
+    },
+    {
+     "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+   "ok": true,
+   "ms": 30218,
+   "checks": [
+    {
+     "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+     "ok": true,
+     "info": {
+      "cw": 1280,
+      "bake": "room:2048x1024"
+     }
+    },
+    {
+     "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+     "ok": true,
+     "info": {
+      "cw": 1024,
+      "lite": true,
+      "bake": "room:1024x512"
+     }
+    },
+    {
+     "n": "po opakovaně pomalém vykreslení se zapne lehký režim",
+     "ok": true,
+     "info": {
+      "lite": true,
+      "cls": true,
+      "cw": 1024,
+      "gpu": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "errs": []
+     }
+    },
+    {
+     "n": "plátno se zmenšilo na 1024 px",
+     "ok": true,
+     "info": 1024
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    },
+    {
+     "n": "rychlá grafika lehký režim nezapne",
+     "ok": true,
+     "info": false
+    }
+   ]
+  }
+ ]
+}

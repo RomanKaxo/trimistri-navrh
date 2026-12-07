@@ -8,10 +8,10 @@
 (() => {
   const CFG = Object.assign({ units: 8, mrt: false, mrtFail: false, drawBuffers: 4 }, window.__MK || {});
   const mk = window.__mk = {
-    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [],
+    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [], links: [],
     n: { room: {}, detail: {}, other: {} },
     count(ctx, cls) { return (this.n[ctx] || {})[cls] || 0; },
-    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.n = { room: {}, detail: {}, other: {} }; },
+    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.links = []; this.n = { room: {}, detail: {}, other: {} }; },
     uploadsOf(name, ctx) { return this.uploads.filter(u => u.name === name && (!ctx || u.ctx === ctx)).length; },
     loadsOf(name) { return Object.entries(this.imgLoads).filter(([u]) => u.split('?')[0].endsWith(name)).reduce((s, [, n]) => s + n, 0); }
   };
@@ -38,6 +38,9 @@
     const ext = {
       OES_standard_derivatives: {}, KHR_parallel_shader_compile: { COMPLETION_STATUS_KHR: 0x91B1 },
       WEBGL_draw_buffers: CFG.mrt ? { COLOR_ATTACHMENT0_WEBGL: 0x8CE0, COLOR_ATTACHMENT1_WEBGL: 0x8CE1, COLOR_ATTACHMENT2_WEBGL: 0x8CE2, COLOR_ATTACHMENT3_WEBGL: 0x8CE3, MAX_DRAW_BUFFERS_WEBGL: 0x8824, drawBuffersWEBGL() { S.drawBuffers = true; } } : null,
+      EXT_disjoint_timer_query: CFG.timer ? { TIME_ELAPSED_EXT: 0x88BF, QUERY_RESULT_EXT: 0x8866, QUERY_RESULT_AVAILABLE_EXT: 0x8867, GPU_DISJOINT_EXT: 0x8FBB,
+        createQueryEXT: () => ({ t0: 0, t1: 0 }), beginQueryEXT(t, q) { q.t0 = performance.now(); S.q = q; }, endQueryEXT() { if (S.q) S.q.t1 = performance.now(); mk.queries = (mk.queries || 0) + 1; },
+        getQueryObjectEXT(q, p) { return p === 0x8867 ? performance.now() >= q.t1 + CFG.gpuMs : CFG.gpuMs * 1e6; }, deleteQueryEXT() { } } : null,
       WEBGL_lose_context: {
         loseContext() { if (lost) return; lost = true; const e = new Event('webglcontextlost', { cancelable: true }); cv.dispatchEvent(e); },
         restoreContext() { if (!lost) return; setTimeout(() => { lost = false; epoch++; S.unit = 0; S.units = {}; S.fbo = null; S.prog = null; cv.dispatchEvent(new Event('webglcontextrestored')); }, 0); }
@@ -53,7 +56,7 @@
       createShader: type => ({ type, src: '', epoch }), shaderSource: (s, src) => { s.src = src; }, compileShader() { }, getShaderInfoLog: () => '',
       createProgram: () => ({ id: ++ids, vs: null, fs: null, uni: {}, epoch }),
       attachShader: (p, s) => { if (s.type === GLC.FRAGMENT_SHADER) p.fs = s; else p.vs = s; },
-      bindAttribLocation() { }, linkProgram(p) { p.cls = cls(p.fs ? p.fs.src : ''); }, getProgramInfoLog: () => '',
+      bindAttribLocation() { }, linkProgram(p) { p.cls = cls(p.fs ? p.fs.src : ''); const f = p.fs ? p.fs.src : ''; mk.links.push({ ctx: name, cls: p.cls, t: performance.now(), travConst: /const float uTech=3\./.test(f), modeConst: (/const float uMode=([01])\./.exec(f) || [])[1] || null, len: f.length }); }, getProgramInfoLog: () => '',
       getProgramParameter(p, q) {
         if (q === GLC.LINK_STATUS) return !(CFG.mrtFail && p.fs && /GL_EXT_draw_buffers/.test(p.fs.src));
         if (q === 0x91B1) return true;

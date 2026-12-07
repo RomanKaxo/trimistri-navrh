@@ -93,6 +93,7 @@ try {
     }
   }
   out.errors = o.errors; out.finalState = await state(p).catch(() => null);
+  out.lite = await p.evaluate(() => ({ lite: window.__vzornik && window.__vzornik.state.lite, gpuLog: (window.__vzornik.perf.gpuLog || []).slice(0, 120) })).catch(() => null);
   await o.close();
 } catch (e) { out.exception = String(e && e.message || e).slice(0, 400); console.log('CHYBA', out.exception); }
 out.aborted = abortWhy; out.guard = mon.aborted;
