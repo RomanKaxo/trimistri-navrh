@@ -387,12 +387,12 @@ void main(){
       if (progs[name]) { if (reqs[name]) reqs[name].push(stale || (() => false)); return progs[name]; }
       reqs[name] = [stale || (() => false)];
       return (progs[name] = new Promise((res, rej) => {
-        /* řetěz nesmí zůstat viset: výjimka nebo zamčený kontext uvolní bránu a řetěz pokračuje */
+        /* brána se uvolní jen skutečným koncem překladu (hotovo, chyba, ztráta kontextu); časový limit by pustil druhý překlad vedle dosud běžícího,
+           a zaseknutý ovladač by stejně zastavil všechnu práci grafiky */
         compileGate = compileGate.then(() => new Promise(next => {
           let freed = false; const free = () => { if (!freed) { freed = true; next(); } };
           try {
             if (reqs[name].every(f => f())) { delete progs[name]; delete reqs[name]; const e = new Error('zastaralé'); e.stale = true; free(); rej(e); return; }
-            setTimeout(free, GATE_MAX); /* zaseknutý překlad nesmí zablokovat ostatní */
             const t0 = performance.now();
             const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
             const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
@@ -410,7 +410,7 @@ void main(){
                 res({ pr, U });
               } catch (e) { rej(e); }
             };
-            if (par) { const poll = () => { try { if (gl.isContextLost()) { free(); delete reqs[name]; rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); } catch (e) { free(); delete reqs[name]; rej(e); } }; poll(); } else done();
+            if (par) { const poll = () => { try { if (gl.isContextLost()) { free(); delete reqs[name]; rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 12); } catch (e) { free(); delete reqs[name]; rej(e); } }; poll(); } else done();
           } catch (e) { delete reqs[name]; free(); rej(e); }
         })).catch(() => { });
       }));
@@ -1000,7 +1000,7 @@ void main(){
      Dál platí jedna práce naráz: další pečení začne, až grafika dokončí předchozí (časovací dotaz EXT_disjoint_timer_query, kde je,
      bez čekání na výsledek), jinak po odstupu podle času předchozí práce. První volba a volba po klidu se vykreslí hned v nejbližším snímku. */
   let want = null, running = 0, runT0 = 0, tRaf = 0, tTime = 0, busyUntil = 0;
-  const GAP_MIN = 110, GAP_QUICK = 50, GAP_MAX = 450, GPU_WAIT_MAX = 3000, SUPERSEDE = 400, GATE_MAX = 20000;
+  const GAP_MIN = 110, GAP_QUICK = 50, GAP_MAX = 450, GPU_WAIT_MAX = 3000, SUPERSEDE = 400;
   function schedule() {
     if (tRaf || tTime || !want) return;
     const now = performance.now();
