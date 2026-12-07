@@ -488,11 +488,26 @@ void main(){
       m.mix.forEach((c, i) => gl.uniform3fv(P.U('uM' + i), c));
       gl.uniform4fv(P.U('uA'), m.A); gl.uniform4fv(P.U('uB'), m.B);
       let bakeGpu = 0;
+      // Ve workeru: pruhy po dávkách, readPixels počká na grafiku (blokuje jen worker, ne stránku) a dávka se přizpůsobí jejímu výkonu.
+      // Čekání na snímek po každém pruhu přidávalo kolem 0,7 s ke každému odstínu i na rychlé grafice.
+      const worker = typeof importScripts === 'function', px = new Uint8Array(4); let rows = 16;
       const tiled = async draw => {
         // Keep full viewport/coordinates: identical noise, derivatives and texel footprint.
-        for (let y = 0; y < h; y += 16) {
+        for (let y = 0; y < h; y += rows) {
           if (stale() || gl.isContextLost()) { const e = new Error('zastaralé'); e.stale = true; throw e; }
-          gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, w, Math.min(16, h - y));
+          gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, w, rows);
+          if (worker) {
+            const started = performance.now();
+            draw();
+            gl.readPixels(0, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+            gl.disable(gl.SCISSOR_TEST);
+            const ms = performance.now() - started; bakeGpu += ms;
+            await new Promise(r => setTimeout(r, 0));
+            /* nová dávka platí až od dalšího pruhu, y se posune o tu právě vykreslenou */
+            const next = ms < 4 ? Math.min(rows * 2, 256) : ms > 12 ? Math.max(rows >> 1, 16) : rows;
+            y += rows - next; rows = next;
+            continue;
+          }
           const query = tileTq ? tileTq.createQueryEXT() : null;
           if (query) tileTq.beginQueryEXT(tileTq.TIME_ELAPSED_EXT, query);
           draw();
