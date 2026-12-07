@@ -41,9 +41,9 @@
   const techDesc = root.querySelector('[data-vzornik-tech-desc]');
   const cta = root.querySelector('[data-vzornik-cta]');
   if (!form || !canvas || !stage) return;
-  const perf = { init: 0, first: 0, bake: 0, light: 0, compile: {}, frames: 0, frameMs: 0 };
+  const perf = { init: 0, first: 0, bake: 0, light: 0, gpu: 0, gpuLog: [], compile: {}, frames: 0, frameMs: 0 };
   /* pro testy a měření: stav, časy a nastavení směru světla v detailu */
-  window.__vzornik = { perf, get state() { return { current, mat, env, reveal, lightBusy: !!lraf }; }, light(x, y) { Lc = [x, y]; Lt = [x, y]; drawDetail(); } };
+  window.__vzornik = { perf, get state() { return { current, mat, env, reveal, lightBusy: !!lraf, pending: !!(want || running || tRaf || tTime) }; }, light(x, y) { Lc = [x, y]; Lt = [x, y]; drawDetail(); } };
 
   const VERT = 'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   const NOISE = `
@@ -418,6 +418,23 @@ void main(){
     const px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
 
     const afterPaint = () => new Promise(r => { let d = false; const go = () => { if (!d) { d = true; setTimeout(r, 0); } }; requestAnimationFrame(go); setTimeout(go, 120); });
+    /* Práce grafiky pro plán vykreslování: jeden časovací dotaz (EXT_disjoint_timer_query) na celé pečení a světlo místnosti. Výsledek se jen zjišťuje
+       při dalším plánování, nikdy se na něj nečeká (žádný readPixels ani finish); bez rozšíření plán jede podle času. */
+    const tq = mode ? null : gl.getExtension('EXT_disjoint_timer_query');
+    let tqq = null, tqT = 0;
+    const gpuBegin = () => { if (!tq || tqq) return false; try { tqq = tq.createQueryEXT(); tq.beginQueryEXT(tq.TIME_ELAPSED_EXT, tqq); return true; } catch (e) { tqq = null; return false; } };
+    const gpuEnd = on => { if (on) { try { tq.endQueryEXT(tq.TIME_ELAPSED_EXT); tqT = performance.now(); } catch (e) { tqq = null; } } };
+    const gpuIdle = () => {
+      if (!tqq) return true;
+      try {
+        if (gl.isContextLost()) { tqq = null; return true; }
+        if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) { if (performance.now() - tqT < GPU_WAIT_MAX) return false; tqq = null; return true; }
+        const dis = gl.getParameter(tq.GPU_DISJOINT_EXT), ns = tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_EXT);
+        tq.deleteQueryEXT(tqq); tqq = null;
+        if (!dis) { perf.gpu = ns / 1e6; if (perf.gpuLog.length < 400) perf.gpuLog.push(+perf.gpu.toFixed(2)); }
+      } catch (e) { tqq = null; }
+      return true;
+    };
     const matName = m => (useMrt(m) ? 'mrt-' : 'mat-') + m.id;
     /* Shader travertina vznikl z jednoho shaderu všech technik (11 větví vzhledu, povrch vložený 4x). Pro vzorník se technika, přejezd a režim
        zadají jako konstanty, takže se překládá jen travertino: na studené mezipaměti ovladače 15 s procesoru na všech jádrech klesne zhruba na 1 s.
@@ -514,7 +531,8 @@ void main(){
         tri();
         if (perfSync) sync();
       },
-      relight(L) { if (lastMat) this.draw(lastMat, L); }
+      relight(L) { if (lastMat) this.draw(lastMat, L); },
+      gpuIdle: () => true
     };
 
     return { /* ----- místnost ----- */
@@ -523,7 +541,7 @@ void main(){
       /* nakreslí aktuální volbu do snímku; keep = ponechat předchozí snímek pro přejezd */
       draw(m, env, keep) {
         if (!isReady(m) || !env) return false;
-        const t0 = performance.now();
+        const t0 = performance.now(), qOn = gpuBegin();
         let ok = keep;
         if (fw !== cv.width || fh !== cv.height) { fw = cv.width; fh = cv.height; [6, 7].forEach(u => alloc(u, fw, fh)); ok = false; }
         if (keep) cur = 1 - cur;
@@ -544,8 +562,10 @@ void main(){
         }
         if (perfSync) sync();
         target(null); perf.light = Math.round(performance.now() - t0);
+        gpuEnd(qOn);
         return ok;
       },
+      gpuIdle,
       present(reveal, env) {
         const P = ready.blit; if (!P) return;
         target(null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(P.pr);
@@ -943,15 +963,51 @@ void main(){
     room.draw(mat, env, false); room.present(1, env); drawDetail();
   }
 
-  /* Pořadí požadavků hlídá seq: výsledek starší volby se po dokončení zahodí, včetně pozdní chyby (jinak by zastaralý požadavek
-     mohl vzorník shodit do statické náhrady). Plátno se odkryje při prvním platně prezentovaném výsledku, ať pochází z výchozí
+  /* Plán vykreslování. Každá volba hned změní text, výběr a poptávku, ale na grafiku se pošle jen POSLEDNÍ volba: při rychlém klikání se
+     mezistavy nepečou ani nepřekládají (dřív každé kliknutí = pečení map, světlo, lupa a případně překlad shaderu techniky).
+     Dál platí jedna práce naráz: další pečení začne, až grafika dokončí předchozí (časovací dotaz EXT_disjoint_timer_query, kde je,
+     bez čekání na výsledek), jinak po odstupu podle času předchozí práce. První volba a volba po klidu se vykreslí hned v nejbližším snímku. */
+  let want = null, running = 0, runT0 = 0, tRaf = 0, tTime = 0, busyUntil = 0;
+  const GAP_MIN = 110, GAP_QUICK = 50, GAP_MAX = 450, GPU_WAIT_MAX = 3000, SUPERSEDE = 400;
+  function schedule() {
+    if (tRaf || tTime || !want) return;
+    const now = performance.now();
+    /* předchozí práce ještě čeká (překlad shaderu, stahování obrázku): novější volba ji předběhne, až čeká déle než SUPERSEDE ms;
+       její výsledek se po dokončení zahodí podle seq. Na pomalé síti nebo při překladu tak jedna volba nezdrží ostatní. */
+    if (running && !want.first) { const w = runT0 + SUPERSEDE - now; if (w > 0) { tTime = setTimeout(() => { tTime = 0; schedule(); }, w); return; } }
+    const wait = want.first ? 0 : busyUntil - now;
+    if (wait > 4) tTime = setTimeout(() => { tTime = 0; schedule(); }, wait);
+    else if (!want.first && room && !room.gpuIdle() && now - want.t < GPU_WAIT_MAX) tRaf = requestAnimationFrame(() => { tRaf = 0; schedule(); }); /* grafika ještě dělá předchozí volbu */
+    else tRaf = requestAnimationFrame(() => { tRaf = 0; go(); });
+  }
+  async function go() {
+    const w = want; if (!w) return;
+    want = null; running++; runT0 = performance.now();
+    const t0 = runT0;
+    try { await run(w); } catch (e) { fail(e); }
+    finally {
+      running--;
+      /* odstup bez zpětné vazby od grafiky: dvojnásobek času práce (překlad a nahrání obrázků se počítají), nejvýš GAP_MAX */
+      busyUntil = Math.max(busyUntil, performance.now() + Math.min(GAP_MAX, Math.max(w.quick ? GAP_QUICK : GAP_MIN, 2 * (performance.now() - t0))));
+      schedule();
+    }
+  }
+  /* Pořadí požadavků hlídá seq: apply() ho zvýší při každé volbě, výsledek starší volby se po dokončení zahodí, včetně pozdní chyby (jinak by
+     zastaralý požadavek mohl vzorník shodit do statické náhrady). Plátno se odkryje při prvním platně prezentovaném výsledku, ať pochází z výchozí
      nebo z rychlé novější volby. quick = volba z posuvníku barev (bez přejezdu hladítka). */
   let live = false;
-  async function apply(first, quick) {
+  function apply(first, quick) {
     const sel = read();
     updateText(sel);
-    if (!room || lost) { buildCard(); return; } /* bez WebGL zůstává statická náhrada, texty a poptávka (s obrázkem odstínu) fungují dál */
-    const my = ++seq, prev = current;
+    if (!room || lost) { buildCard(); return Promise.resolve(); } /* bez WebGL zůstává statická náhrada, texty a poptávka (s obrázkem odstínu) fungují dál */
+    seq++;
+    want = { sel, first: !!(first || (want && want.first)), quick: !!quick, t: performance.now() };
+    schedule();
+    return Promise.resolve();
+  }
+  async function run(w) {
+    const sel = w.sel, quick = w.quick, first = w.first;
+    const my = seq, prev = current;
     try {
       const roomChanged = !prev || prev.room !== sel.room || prev.light !== sel.light || prev.view !== sel.view;
       const m = matState(sel);

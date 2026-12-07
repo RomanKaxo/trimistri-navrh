@@ -95,13 +95,24 @@ export const INIT_Z = (timers) => {
   w('bindFramebuffer', function (o, a) { fboOf.set(this, a[1]); return o.apply(this, a); });
   w('linkProgram', function (o, a) { Z.compiles++; a[0].__t = performance.now(); return o.apply(this, a); });
   w('getProgramParameter', function (o, a) { const t = performance.now(); const r = o.apply(this, a); if (a[1] === this.LINK_STATUS && a[0].__t) { const d = performance.now() - a[0].__t; Z.compileMs += d; Z.linkWait += performance.now() - t; a[0].__t = 0; (Z.compileList = Z.compileList || []).push([Math.round(d), cls.get(a[0]) || '?', kind(this.canvas)]); } return r; });
+  /* Stránka (lehká verze) měří vlastním časovacím dotazem celé pečení místnosti; dva aktivní dotazy naráz nejsou dovolené, proto se
+     průchody stránkou již měřené přeskočí (jejich čas je ve vzornik.perf.gpuLog). */
+  w('getExtension', function (o, a) {
+    const e = o.apply(this, a);
+    if (e && a[0] === 'EXT_disjoint_timer_query' && !e.__zp) {
+      e.__zp = 1; const gl = this, b = e.beginQueryEXT.bind(e), en = e.endQueryEXT.bind(e); e.__b = b; e.__e = en;
+      e.beginQueryEXT = (t, q) => { gl.__appQ = (gl.__appQ || 0) + 1; return b(t, q); };
+      e.endQueryEXT = t => { gl.__appQ = Math.max(0, (gl.__appQ || 0) - 1); return en(t); };
+    }
+    return e;
+  });
   /* GPU čas průchodů */
   w('drawArrays', function (o, a) {
     const k = kind(this.canvas) + ':' + (cur.get(this) || '?') + (fboOf.get(this) ? '>t' : '>c'); Z.draws[k] = (Z.draws[k] || 0) + 1;
     if (!timers) return o.apply(this, a);
     let ext = this.__tq; if (ext === undefined) ext = this.__tq = this.getExtension('EXT_disjoint_timer_query') || null;
-    if (!ext || Z.pend > 400) return o.apply(this, a);
-    Z.timerOk = true; const q = ext.createQueryEXT(); ext.beginQueryEXT(ext.TIME_ELAPSED_EXT, q); const r = o.apply(this, a); ext.endQueryEXT(ext.TIME_ELAPSED_EXT);
+    if (!ext || Z.pend > 400 || this.__appQ) return o.apply(this, a);
+    Z.timerOk = true; const q = ext.createQueryEXT(); ext.__b(ext.TIME_ELAPSED_EXT, q); const r = o.apply(this, a); ext.__e(ext.TIME_ELAPSED_EXT);
     Z.q.push({ q, ext, gl: this, k, ts: performance.now() }); Z.pend++; if (Z.pend > Z.maxPend) Z.maxPend = Z.pend; return r;
   });
   const poll = () => {

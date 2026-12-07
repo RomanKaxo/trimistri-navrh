@@ -69,6 +69,7 @@ try {
     for (let k = 0; k < REP && okRun(); k++) {
       await settle(p, 700, 90000);
       const plan = makePlan(N, 11 + k);
+      const g0 = await p.evaluate(() => (window.__vzornik.perf.gpuLog || []).length);
       await p.evaluate(() => window.__z.reset()); const s0 = await state(p); const pre = mon.sum(T() - 1500, T()); const v0 = vram();
       const t0 = T(); const burst = await p.evaluate(BURST, [plan, GAP]);
       const tb = T(); let drainMs = 0;
@@ -79,7 +80,7 @@ try {
       const draws = {}; for (const [kk, v] of Object.entries(s1.draws)) draws[kk] = v;
       R.rychle.push({ rep: k, clicks: burst.n, skipped: burst.skipped, burstMs: Math.round(burst.t1 - burst.t0), handlerMsMax: Math.max(...burst.handlerMs), handlerMsAvg: +(burst.handlerMs.reduce((a, c) => a + c, 0) / burst.handlerMs.length).toFixed(1),
         gpuMonBurst: mon.sum(t0, tb), cpuBurst: mon.cpuSum(t0, t2), gpuMonDrain: mon.sum(tb, t2), gpuMonPre: pre, vramBefore: v0, vramAfter: vram(), draws, gpu: g.gpu, latP95: g.latP95, latMax: g.latMax, maxPend: s1.maxPend,
-        drainMs, settleMs: t2 - tb, compiles: s1.compiles - s0.compiles, compileMs: s1.compileMs - s0.compileMs, long: s1.long, res: s1.res, del: s1.del, rssMB: proc(), errors: o.errors.slice(), ctx: s1.ctx });
+        drainMs, settleMs: t2 - tb, appGpu: await p.evaluate(g => { const l = (window.__vzornik.perf.gpuLog || []).slice(g); return { n: l.length, sum: +l.reduce((a, c) => a + c, 0).toFixed(1), max: Math.max(0, ...l), list: l.slice(0, 80) }; }, g0), compiles: s1.compiles - s0.compiles, compileMs: s1.compileMs - s0.compileMs, long: s1.long, res: s1.res, del: s1.del, rssMB: proc(), errors: o.errors.slice(), ctx: s1.ctx });
       await sleep(3500);
     }
   }
