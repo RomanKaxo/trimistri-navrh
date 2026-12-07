@@ -1,0 +1,332 @@
+{
+ "label": "opravena-nove-testy",
+ "base": "http://127.0.0.1:8841",
+ "time": "2026-12-07T10:11:05.037Z",
+ "results": [
+  {
+   "id": "c1",
+   "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+   "ok": false,
+   "ms": 3021,
+   "checks": [
+    {
+     "n": "vykreslená je poslední volba (seta)",
+     "ok": true,
+     "info": "seta"
+    },
+    {
+     "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+     "ok": false,
+     "info": {
+      "bakes": 8,
+      "draws": 9,
+      "links": 5,
+      "linksAll": 14,
+      "trav": 2,
+      "err": []
+     }
+    },
+    {
+     "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+     "ok": false,
+     "info": {
+      "bakes": 8,
+      "draws": 9,
+      "links": 5,
+      "linksAll": 14,
+      "trav": 2,
+      "err": []
+     }
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Jedna práce naráz: další pečení čeká na dokončení předchozího na grafice (časovací dotaz)",
+   "ok": false,
+   "ms": 4281,
+   "checks": [
+    {
+     "n": "24 kliknutí za 1466 ms se vykreslí jen několikrát",
+     "ok": false,
+     "info": {
+      "n": 44
+     }
+    },
+    {
+     "n": "mezi dvěma vykresleními je aspoň 350 ms (grafika dělala předchozí)",
+     "ok": false,
+     "info": [
+      60,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      60,
+      61,
+      60
+     ]
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (beton)",
+     "ok": true,
+     "info": "beton"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Předběžný překlad: přejetí myší přes seznam technik nic nepřekládá, zastavení překládá jen tu jednu a jen v místnosti",
+   "ok": false,
+   "ms": 5864,
+   "checks": [
+    {
+     "n": "přejetí přes všechny techniky (80 ms na každé) nic nepřeložilo",
+     "ok": false,
+     "info": 14
+    },
+    {
+     "n": "po zastavení se přeložilo jen pečení a světlo v místnosti (lupa až při výběru)",
+     "ok": false,
+     "info": [
+      "room:bake",
+      "room:light",
+      "detail:bake",
+      "detail:light",
+      "room:bake",
+      "detail:bake",
+      "room:trav",
+      "detail:trav",
+      "room:bake",
+      "detail:bake",
+      "room:bake",
+      "detail:bake",
+      "room:bake",
+      "detail:bake"
+     ]
+    },
+    {
+     "n": "žádné další překlady",
+     "ok": false,
+     "info": 14
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Shader travertina: technika, přejezd a režim jsou konstanty (místnost 0, lupa 1)",
+   "ok": false,
+   "ms": 2777,
+   "checks": [
+    {
+     "n": "travertino se přeložilo v místnosti i v lupě",
+     "ok": true,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "trav",
+       "t": 956.4000000003725,
+       "travConst": false,
+       "modeConst": null,
+       "len": 24340
+      },
+      {
+       "ctx": "detail",
+       "cls": "trav",
+       "t": 962.2000000001863,
+       "travConst": false,
+       "modeConst": null,
+       "len": 24340
+      }
+     ]
+    },
+    {
+     "n": "technika, přejezd jsou konstanty",
+     "ok": false,
+     "info": [
+      {
+       "ctx": "room",
+       "cls": "trav",
+       "t": 956.4000000003725,
+       "travConst": false,
+       "modeConst": null,
+       "len": 24340
+      },
+      {
+       "ctx": "detail",
+       "cls": "trav",
+       "t": 962.2000000001863,
+       "travConst": false,
+       "modeConst": null,
+       "len": 24340
+      }
+     ]
+    },
+    {
+     "n": "místnost má režim 0, lupa režim 1",
+     "ok": false,
+     "info": [
+      "roomnull",
+      "detailnull"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Lehký režim: vynucený i samočinný při pomalé grafice, menší plátno a pečení",
+   "ok": false,
+   "ms": 19718,
+   "checks": [
+    {
+     "n": "bez lehkého režimu na DPR 2: plátno 1280 a pečení místnosti 2048x1024",
+     "ok": true,
+     "info": {
+      "cw": 1280,
+      "bake": "room:2048x1024"
+     }
+    },
+    {
+     "n": "?vzlite=1: plátno 1024 px, pečení 1024x512, lehký režim zapnutý",
+     "ok": false,
+     "info": {
+      "cw": 1280,
+      "bake": "room:2048x1024"
+     }
+    },
+    {
+     "n": "test doběhl",
+     "ok": false,
+     "info": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'slice')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:213)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+   "ok": false,
+   "ms": 6389,
+   "checks": [
+    {
+     "n": "překlady proběhly (aspoň 3)",
+     "ok": true,
+     "info": 12
+    },
+    {
+     "n": "žádné dva překlady se nepřekrývají",
+     "ok": false,
+     "info": {
+      "over": 6,
+      "sp": [
+       [
+        1992,
+        2343,
+        "room:bake"
+       ],
+       [
+        1992,
+        2343,
+        "room:light"
+       ],
+       [
+        2345,
+        2699,
+        "detail:bake"
+       ],
+       [
+        2345,
+        2699,
+        "detail:light"
+       ],
+       [
+        2444,
+        2797,
+        "room:bake"
+       ],
+       [
+        2797,
+        3148,
+        "detail:bake"
+       ],
+       [
+        2896,
+        3246,
+        "room:bake"
+       ],
+       [
+        3247,
+        3600,
+        "detail:bake"
+       ],
+       [
+        3349,
+        3703,
+        "room:bake"
+       ],
+       [
+        3703,
+        4054,
+        "detail:bake"
+       ],
+       [
+        3801,
+        4152,
+        "room:bake"
+       ],
+       [
+        4155,
+        4507,
+        "detail:bake"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (štuk)",
+     "ok": true,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": false,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    }
+   ]
+  }
+ ]
+}

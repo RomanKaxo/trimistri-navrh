@@ -1,0 +1,7 @@
+beh 1/3 zive: start 270 ms, akcí 30
+beh 1/3 opravena: start 279 ms, akcí 30
+beh 2/3 opravena: start 281 ms, akcí 30
+beh 2/3 zive: start 259 ms, akcí 30
+beh 3/3 zive: start 263 ms, akcí 30
+beh 3/3 opravena: start 262 ms, akcí 30
+OK merit-lehky-gpu.json

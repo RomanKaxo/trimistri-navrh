@@ -355,6 +355,21 @@ await T('c5', 'Lehký režim: vynucený i samočinný při pomalé grafice, men�
   await o2.close(); await o3.close();
 });
 
+
+await T('c6', 'Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá', async chk => {
+  const o = await open({ mrt: true, compileMs: 350 }); await o.goto(); await o.toView();
+  await o.waitFor(`document.querySelector('.tm-vz-stage.is-live')`, 20000); await o.quiet(900); await idleState(o);
+  await o.mk(() => window.__mk.reset());
+  await burst(o, ['stuk', 'marmorino', 'seta', 'encanto', 'magictouch', 'stuk'], 450);
+  await o.waitFor(`window.__vzornik.state.current && window.__vzornik.state.current.tech === 'stuk' && !window.__vzornik.state.pending`, 30000); await o.quiet(900);
+  const sp = await o.mk(() => window.__mk.spans.slice().sort((a, b) => a.a - b.a).map(x => [Math.round(x.a), Math.round(x.b), x.ctx + ':' + x.cls]));
+  let over = 0; for (let i = 1; i < sp.length; i++) if (sp[i][0] < sp[i - 1][1] - 15) over++;
+  chk('překlady proběhly (aspoň 3)', sp.length >= 3, sp.length);
+  chk('žádné dva překlady se nepřekrývají', over === 0, { over, sp });
+  const s = await o.st(); chk('nakonec je vykreslená poslední volba (štuk)', s.tech === 'stuk' && s.live && !s.stat, s);
+  await o.close();
+});
+
 await browser.close();
 const outDir = path.join(HERE, 'vysledky'); fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, `regrese-${label}.json`), JSON.stringify({ label, base, time: new Date().toISOString(), results }, null, 1));

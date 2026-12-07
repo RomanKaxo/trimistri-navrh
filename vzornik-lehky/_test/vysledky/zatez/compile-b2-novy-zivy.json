@@ -1,0 +1,68 @@
+{
+ "trav-puvodni": {
+  "link": 10,
+  "firstDraw": 693,
+  "total": 704,
+  "len": 7762,
+  "err": 0,
+  "cpu": {
+   "avg": 12.5,
+   "max": 15.2
+  }
+ },
+ "trav-const-tech": {
+  "link": 5,
+  "firstDraw": 649,
+  "total": 654,
+  "len": 7784,
+  "err": 0,
+  "cpu": {
+   "avg": 7.8,
+   "max": 9.1
+  }
+ },
+ "trav-const-tech-mode1": {
+  "link": 7,
+  "firstDraw": 634,
+  "total": 641,
+  "len": 7790,
+  "err": 0,
+  "cpu": {
+   "avg": 6.6,
+   "max": 9.4
+  }
+ },
+ "trav-const-tech-mode0": {
+  "link": 5,
+  "firstDraw": 311,
+  "total": 316,
+  "len": 7791,
+  "err": 0,
+  "cpu": {
+   "avg": 6.8,
+   "max": 6.8
+  }
+ },
+ "stuk-mrt": {
+  "link": 9,
+  "firstDraw": 735,
+  "total": 744,
+  "len": 9507,
+  "err": 0,
+  "cpu": {
+   "avg": 8.5,
+   "max": 9.5
+  }
+ },
+ "marmorino-mrt": {
+  "link": 5,
+  "firstDraw": 1485,
+  "total": 1490,
+  "len": 8635,
+  "err": 0,
+  "cpu": {
+   "avg": 9.8,
+   "max": 13.8
+  }
+ }
+}

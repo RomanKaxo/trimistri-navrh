@@ -6,12 +6,12 @@
    - načítání obrázků podle URL (Image.src).
    Nastavení se předává před načtením stránky: window.__MK = { units: 8, mrt: false, mrtFail: false }. Výsledky v window.__mk. */
 (() => {
-  const CFG = Object.assign({ units: 8, mrt: false, mrtFail: false, drawBuffers: 4 }, window.__MK || {});
+  const CFG = Object.assign({ units: 8, mrt: false, mrtFail: false, drawBuffers: 4, compileMs: 0 }, window.__MK || {});
   const mk = window.__mk = {
-    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [], links: [],
+    cfg: CFG, errors: [], events: [], uploads: [], imgLoads: {}, allocs: [], ctxs: [], links: [], spans: [], spans: [],
     n: { room: {}, detail: {}, other: {} },
     count(ctx, cls) { return (this.n[ctx] || {})[cls] || 0; },
-    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.links = []; this.n = { room: {}, detail: {}, other: {} }; },
+    reset() { this.errors = []; this.events = []; this.uploads = []; this.imgLoads = {}; this.allocs = []; this.links = []; this.spans = []; this.n = { room: {}, detail: {}, other: {} }; },
     uploadsOf(name, ctx) { return this.uploads.filter(u => u.name === name && (!ctx || u.ctx === ctx)).length; },
     loadsOf(name) { return Object.entries(this.imgLoads).filter(([u]) => u.split('?')[0].endsWith(name)).reduce((s, [, n]) => s + n, 0); }
   };
@@ -56,10 +56,10 @@
       createShader: type => ({ type, src: '', epoch }), shaderSource: (s, src) => { s.src = src; }, compileShader() { }, getShaderInfoLog: () => '',
       createProgram: () => ({ id: ++ids, vs: null, fs: null, uni: {}, epoch }),
       attachShader: (p, s) => { if (s.type === GLC.FRAGMENT_SHADER) p.fs = s; else p.vs = s; },
-      bindAttribLocation() { }, linkProgram(p) { p.cls = cls(p.fs ? p.fs.src : ''); const f = p.fs ? p.fs.src : ''; mk.links.push({ ctx: name, cls: p.cls, t: performance.now(), travConst: /const float uTech=3\./.test(f), modeConst: (/const float uMode=([01])\./.exec(f) || [])[1] || null, len: f.length }); }, getProgramInfoLog: () => '',
+      bindAttribLocation() { }, linkProgram(p) { p.tl = performance.now(); p.cls = cls(p.fs ? p.fs.src : ''); const f = p.fs ? p.fs.src : ''; mk.links.push({ ctx: name, cls: p.cls, t: performance.now(), travConst: /const float uTech=3\./.test(f), modeConst: (/const float uMode=([01])\./.exec(f) || [])[1] || null, len: f.length }); }, getProgramInfoLog: () => '',
       getProgramParameter(p, q) {
         if (q === GLC.LINK_STATUS) return !(CFG.mrtFail && p.fs && /GL_EXT_draw_buffers/.test(p.fs.src));
-        if (q === 0x91B1) return true;
+        if (q === 0x91B1) { const ok = performance.now() - p.tl >= CFG.compileMs; if (ok && !p.tc) { p.tc = performance.now(); mk.spans.push({ ctx: name, cls: p.cls, a: p.tl, b: p.tc }); } return ok; }
         return 1;
       },
       useProgram(p) { alive(p, 'program'); S.prog = p; },

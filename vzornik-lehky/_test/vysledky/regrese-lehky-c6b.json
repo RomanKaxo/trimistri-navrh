@@ -1,0 +1,174 @@
+{
+ "label": "lehky-c6b",
+ "base": "http://127.0.0.1:8843",
+ "time": "2026-12-07T10:10:13.702Z",
+ "results": [
+  {
+   "id": "b1a",
+   "title": "Start bez souběhu: 1x draw a 1x present při stálých rozměrech",
+   "ok": true,
+   "ms": 2258,
+   "checks": [
+    {
+     "n": "plátno je odkryté (is-live)",
+     "ok": true,
+     "info": ""
+    },
+    {
+     "n": "vybraný beton",
+     "ok": true,
+     "info": "beton"
+    },
+    {
+     "n": "room.draw přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1,
+      "b": 0
+     }
+    },
+    {
+     "n": "room.present přesně 1x",
+     "ok": true,
+     "info": {
+      "d": 1,
+      "p": 1,
+      "b": 0
+     }
+    },
+    {
+     "n": "rozměry plátna při všech voláních stejné (stálé rozměry)",
+     "ok": true,
+     "info": [
+      "876x616"
+     ]
+    },
+    {
+     "n": "žádný požadovaný soubor nechybí (404)",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Rychlé přepínání: vykreslí se jen poslední volba, mezistavy se nepečou ani nepřekládají",
+   "ok": true,
+   "ms": 3058,
+   "checks": [
+    {
+     "n": "vykreslená je poslední volba (seta)",
+     "ok": true,
+     "info": "seta"
+    },
+    {
+     "n": "9 kliknutí do 250 ms vyrobí nejvýš 3 pečení místnosti (dřív 9; nejvýš jedno za 110 ms)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "nepřeložily se programy všech mezistavů (nejvýš 3 programy pečení z 5 různých technik, travertino nic)",
+     "ok": true,
+     "info": {
+      "bakes": 3,
+      "draws": 3,
+      "links": 3,
+      "linksAll": 8,
+      "trav": 0,
+      "err": []
+     }
+    },
+    {
+     "n": "bez chyb zdrojů",
+     "ok": true,
+     "info": []
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "Překlady po jednom: dva shadery se nepřekládají zároveň a překlad zastaralé volby se vynechá",
+   "ok": true,
+   "ms": 6796,
+   "checks": [
+    {
+     "n": "překlady proběhly (aspoň 3)",
+     "ok": true,
+     "info": 6
+    },
+    {
+     "n": "žádné dva překlady se nepřekrývají",
+     "ok": true,
+     "info": {
+      "over": 0,
+      "sp": [
+       [
+        2343,
+        2696,
+        "room:bake"
+       ],
+       [
+        2696,
+        3048,
+        "room:light"
+       ],
+       [
+        3048,
+        3399,
+        "room:bake"
+       ],
+       [
+        3853,
+        4204,
+        "room:bake"
+       ],
+       [
+        4672,
+        5023,
+        "detail:bake"
+       ],
+       [
+        5023,
+        5374,
+        "detail:light"
+       ]
+      ]
+     }
+    },
+    {
+     "n": "nakonec je vykreslená poslední volba (štuk)",
+     "ok": true,
+     "info": {
+      "tech": "stuk",
+      "room": "obyvak",
+      "light": "",
+      "view": "",
+      "mixCol": [
+       "#2b2e30",
+       "#6b6e70",
+       "#c79e54"
+      ],
+      "reveal": 1,
+      "live": true,
+      "loading": false,
+      "zoom": false,
+      "stat": false,
+      "cw": 876,
+      "ch": 616,
+      "dw": 384,
+      "summary": "Benátský štuk · vzorek TM-G8EQJ · efekt Venezia, lesklý povrch s voskem · Obývací pokoj",
+      "hasCur": true
+     }
+    }
+   ]
+  }
+ ]
+}
