@@ -1055,7 +1055,8 @@ void main(){
       cancelAnimationFrame(raf);
       const instant = first || quick || (roomChanged && prev) || reduce.matches;
       const hasPrev = room.draw(mat, env, !instant);
-      detReady = det ? det.prepare(m, () => my !== seq).then(() => { if (my === seq) drawDetail(); }).catch(() => { detail.hidden = true; det = null; }) : Promise.resolve();
+      const d = det; /* zastaralá příprava (e.stale) ani chyba starší volby lupu nevypnou: rozhoduje jen aktuální volba a tentýž vykreslovač */
+      detReady = d ? d.prepare(m, () => my !== seq).then(() => { if (my === seq && det === d) drawDetail(); }).catch(e => { if (!e.stale && my === seq && det === d) { detail.hidden = true; det = null; } }) : Promise.resolve();
       const reveal1 = !live; /* první platně prezentovaný výsledek */
       if (reveal1) { live = true; stage.classList.add('is-live'); perf.first = Math.round(performance.now() - perf.init); }
       if (instant || !hasPrev) {
