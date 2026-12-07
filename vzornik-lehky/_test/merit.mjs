@@ -82,5 +82,5 @@ for (let i = 0; i < runs; i++) {
 }
 await b.close();
 fs.mkdirSync(path.join(HERE, 'vysledky'), { recursive: true });
-fs.writeFileSync(path.join(HERE, 'vysledky', `merit-${label}.json`), JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(HERE, "vysledky", `merit-${label}.json`), JSON.stringify(out, null, 1));
 console.log('OK merit-' + label + '.json');

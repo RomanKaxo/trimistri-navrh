@@ -1,0 +1,5 @@
+beh 1/2 zive: start 418 ms, akcí 21
+beh 1/2 opravena: start 467 ms, akcí 21
+beh 2/2 opravena: start 444 ms, akcí 21
+beh 2/2 zive: start 435 ms, akcí 21
+OK merit-lehky-gpu-cpu6.json

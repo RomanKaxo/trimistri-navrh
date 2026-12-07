@@ -382,31 +382,37 @@ void main(){
 
     /* programy se překládají až při první potřebě, po jednom napříč oběma kontexty (compileGate: dva překlady naráz vytíží všechna jádra ovladače)
        a bez blokování stránky (KHR_parallel_shader_compile, kde je). Překlad zastaralé volby, který ještě nezačal, se vynechá (stale). */
-    const progs = {}, reqs = {}; /* reqs: kdo program potřebuje; vynechá se jen když jsou zastaralí všichni */
+    const progs = {}, reqs = {}; /* reqs: kdo program ještě čekající na překlad potřebuje; vynechá se jen když jsou zastaralí všichni */
     const build = (name, src, stale) => {
-      (reqs[name] = reqs[name] || []).push(stale || (() => false));
-      return progs[name] || (progs[name] = new Promise((res, rej) => {
-      compileGate = compileGate.then(() => new Promise(next => {
-        if (reqs[name].every(f => f())) { delete progs[name]; delete reqs[name]; const e = new Error('zastaralé'); e.stale = true; rej(e); next(); return; }
-        let freed = false; const free = () => { if (!freed) { freed = true; next(); } };
-        setTimeout(free, GATE_MAX); /* zaseknutý překlad nesmí zablokovat ostatní */
-        const t0 = performance.now();
-        const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-        const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
-        const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
-        const done = () => {
-          free();
-          if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-            const msg = 'vzornik shader ' + name + ': ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(pr) || 'chyba');
-            if (!gl.isContextLost()) console.error(msg);
-            rej(new Error(msg)); return;
-          }
-          const loc = {}; const U = n => (n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(pr, n)));
-          perf.compile[name + mode] = Math.round(performance.now() - t0);
-          res({ pr, U });
-        };
-        if (par) { const poll = () => { if (gl.isContextLost()) { free(); rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); }; poll(); } else done();
-      }));
+      if (progs[name]) { if (reqs[name]) reqs[name].push(stale || (() => false)); return progs[name]; }
+      reqs[name] = [stale || (() => false)];
+      return (progs[name] = new Promise((res, rej) => {
+        /* řetěz nesmí zůstat viset: výjimka nebo zamčený kontext uvolní bránu a řetěz pokračuje */
+        compileGate = compileGate.then(() => new Promise(next => {
+          let freed = false; const free = () => { if (!freed) { freed = true; next(); } };
+          try {
+            if (reqs[name].every(f => f())) { delete progs[name]; delete reqs[name]; const e = new Error('zastaralé'); e.stale = true; free(); rej(e); return; }
+            setTimeout(free, GATE_MAX); /* zaseknutý překlad nesmí zablokovat ostatní */
+            const t0 = performance.now();
+            const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+            const vs = mk(gl.VERTEX_SHADER, VERT), fs = mk(gl.FRAGMENT_SHADER, hp ? src : src.replace('precision highp float;', 'precision mediump float;'));
+            const pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+            const done = () => {
+              try {
+                free(); delete reqs[name];
+                if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+                  const msg = 'vzornik shader ' + name + ': ' + (gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(pr) || 'chyba');
+                  if (!gl.isContextLost()) console.error(msg);
+                  rej(new Error(msg)); return;
+                }
+                const loc = {}; const U = n => (n in loc ? loc[n] : (loc[n] = gl.getUniformLocation(pr, n)));
+                perf.compile[name + mode] = Math.round(performance.now() - t0);
+                res({ pr, U });
+              } catch (e) { rej(e); }
+            };
+            if (par) { const poll = () => { try { if (gl.isContextLost()) { free(); delete reqs[name]; rej(new Error('lost')); } else if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) done(); else setTimeout(poll, 4); } catch (e) { free(); delete reqs[name]; rej(e); } }; poll(); } else done();
+          } catch (e) { delete reqs[name]; free(); rej(e); }
+        })).catch(() => { });
       }));
     };
     const ready = {};
@@ -1073,7 +1079,7 @@ void main(){
     apply(true).catch(fail);
     let t = 0;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { size(); redraw(); }, 150); });
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); dropCard(); buildCard(); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; want = null; seq++; cancelAnimationFrame(raf); cancelAnimationFrame(lraf); lraf = 0; det = null; stage.classList.remove('is-loading'); root.classList.add('vzornik--static'); dropCard(); buildCard(); });
     if (detail) detail.addEventListener('webglcontextlost', e => { e.preventDefault(); detail.hidden = true; det = null; });
     /* po obnově kontextu (reset ovladače grafiky, nedostatek paměti) se programy a textury vytvoří znovu a vzorník pokračuje s poslední volbou */
     canvas.addEventListener('webglcontextrestored', () => {

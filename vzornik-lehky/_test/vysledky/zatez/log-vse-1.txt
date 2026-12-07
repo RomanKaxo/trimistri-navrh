@@ -1,0 +1,46 @@
+== 11:12:30 nice -n 15 node zatez.mjs http://127.0.0.1:8842 final-A-zive klid,techniky,dlouhy --dpr 1 --long 100
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-A-zive.json 
+   konec 11:15:10 (0)
+== 11:15:14 nice -n 15 node zatez.mjs http://127.0.0.1:8841 final-A-opravena klid,techniky,dlouhy --dpr 1 --long 100
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-A-opravena.json 
+   konec 11:18:05 (0)
+== 11:18:09 nice -n 15 node zatez.mjs http://127.0.0.1:8843 final-A-lehky klid,techniky,dlouhy --dpr 1 --long 100
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-A-lehky.json 
+   konec 11:20:48 (0)
+== 11:20:52 nice -n 15 node zatez.mjs http://127.0.0.1:8842 final-B-zive techniky --dpr 2 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-B-zive.json 
+   konec 11:21:14 (0)
+== 11:21:18 nice -n 15 node zatez.mjs http://127.0.0.1:8841 final-B-opravena techniky --dpr 2 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-B-opravena.json 
+   konec 11:21:50 (0)
+== 11:21:54 nice -n 15 node zatez.mjs http://127.0.0.1:8843 final-B-lehky techniky --dpr 2 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-B-lehky.json 
+   konec 11:22:16 (0)
+== 11:22:20 nice -n 15 node zatez.mjs http://127.0.0.1:8842 final-C-zive klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 3
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-C-zive.json 
+   konec 11:23:17 (0)
+== 11:23:21 nice -n 15 node zatez.mjs http://127.0.0.1:8841 final-C-opravena klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 3
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-C-opravena.json 
+   konec 11:24:18 (0)
+== 11:24:22 nice -n 15 node zatez.mjs http://127.0.0.1:8843 final-C-lehky klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 3
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-C-lehky.json 
+   konec 11:25:19 (0)
+== 11:25:23 nice -n 15 node zatez.mjs http://127.0.0.1:8842 final-D-zive klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 1 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-D-zive.json 
+   konec 11:26:07 (0)
+== 11:26:11 nice -n 15 node zatez.mjs http://127.0.0.1:8841 final-D-opravena klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 1 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-D-opravena.json 
+   konec 11:27:05 (0)
+== 11:27:09 nice -n 15 node zatez.mjs http://127.0.0.1:8843 final-D-lehky klid-skip,rychle --dpr 2 --n 40 --gap 60 --rep 1 --cold
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-D-lehky.json 
+   konec 11:27:50 (0)
+== 11:27:54 nice -n 15 node zatez.mjs http://127.0.0.1:8842 final-E-zive lupa --dpr 1
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-E-zive.json 
+   konec 11:28:21 (0)
+== 11:28:25 nice -n 15 node zatez.mjs http://127.0.0.1:8841 final-E-opravena lupa --dpr 1
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-E-opravena.json 
+   konec 11:28:49 (0)
+== 11:28:53 nice -n 15 node zatez.mjs http://127.0.0.1:8843 final-E-lehky lupa --dpr 1
+OK /home/roman/Projects/trimistri-navrh-repo/vzornik-lehky/_test/vysledky/zatez/zatez-final-E-lehky.json 
+   konec 11:29:18 (0)
+VSE HOTOVO 11:29:22

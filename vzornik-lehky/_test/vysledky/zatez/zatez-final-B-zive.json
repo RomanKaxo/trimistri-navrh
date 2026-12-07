@@ -1,0 +1,679 @@
+{
+ "label": "final-B-zive",
+ "base": "http://127.0.0.1:8842",
+ "scen": "techniky",
+ "dpr": 2,
+ "w": 1440,
+ "h": 900,
+ "cpu": 1,
+ "timers": true,
+ "time": "2026-12-07T10:20:52.938Z",
+ "r": {
+  "techniky": {
+   "stuk": {
+    "gpu": {
+     "room:bake>t": {
+      "n": 3,
+      "avg": 29.68,
+      "max": 44.99,
+      "sum": 89
+     },
+     "room:light>t": {
+      "n": 1,
+      "avg": 0.95,
+      "max": 0.95,
+      "sum": 1
+     },
+     "detail:bake>t": {
+      "n": 3,
+      "avg": 3.75,
+      "max": 5.75,
+      "sum": 11.3
+     },
+     "detail:light>c": {
+      "n": 1,
+      "avg": 0.07,
+      "max": 0.07,
+      "sum": 0.1
+     },
+     "room:blit>c": {
+      "n": 30,
+      "avg": 0.11,
+      "max": 0.33,
+      "sum": 3.2
+     }
+    },
+    "latP95": 849.8,
+    "latMax": 849.9,
+    "gpuMon": {
+     "n": 12,
+     "utilAvg": 1.2,
+     "utilMed": 0,
+     "utilMax": 9,
+     "memMin": 977,
+     "memMax": 1017,
+     "memLast": 1017
+    },
+    "cpu": {
+     "avg": 4.5,
+     "max": 12.8
+    },
+    "compiles": 4,
+    "compileMs": 13,
+    "compileList": [
+     [
+      5,
+      "bake",
+      "room"
+     ],
+     [
+      5,
+      "light",
+      "room"
+     ],
+     [
+      1,
+      "bake",
+      "detail"
+     ],
+     [
+      2,
+      "light",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:bake>t": 3,
+     "room:light>t": 1,
+     "detail:bake>t": 3,
+     "detail:light>c": 1,
+     "room:blit>c": 30
+    }
+   },
+   "marmorino": {
+    "gpu": {
+     "room:bake>t": {
+      "n": 3,
+      "avg": 44.12,
+      "max": 66.17,
+      "sum": 132.4
+     },
+     "room:light>t": {
+      "n": 1,
+      "avg": 1.74,
+      "max": 1.74,
+      "sum": 1.7
+     },
+     "detail:bake>t": {
+      "n": 3,
+      "avg": 5.02,
+      "max": 7.23,
+      "sum": 15.1
+     },
+     "detail:light>c": {
+      "n": 1,
+      "avg": 0.2,
+      "max": 0.2,
+      "sum": 0.2
+     },
+     "room:blit>c": {
+      "n": 4,
+      "avg": 0.48,
+      "max": 1.34,
+      "sum": 1.9
+     }
+    },
+    "latP95": 1788.3,
+    "latMax": 1788.3,
+    "gpuMon": {
+     "n": 15,
+     "utilAvg": 6.1,
+     "utilMed": 0,
+     "utilMax": 73,
+     "memMin": 1005,
+     "memMax": 1048,
+     "memLast": 1048
+    },
+    "cpu": {
+     "avg": 5.6,
+     "max": 9.5
+    },
+    "compiles": 2,
+    "compileMs": 5,
+    "compileList": [
+     [
+      5,
+      "bake",
+      "room"
+     ],
+     [
+      1,
+      "bake",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:bake>t": 3,
+     "room:light>t": 1,
+     "detail:bake>t": 3,
+     "detail:light>c": 1,
+     "room:blit>c": 4
+    }
+   },
+   "travertino": {
+    "gpu": {
+     "room:trav>t": {
+      "n": 1,
+      "avg": 9.41,
+      "max": 9.41,
+      "sum": 9.4
+     },
+     "detail:trav>c": {
+      "n": 1,
+      "avg": 3.58,
+      "max": 3.58,
+      "sum": 3.6
+     },
+     "room:blit>c": {
+      "n": 34,
+      "avg": 0.4,
+      "max": 3.79,
+      "sum": 13.5
+     }
+    },
+    "latP95": 676.4,
+    "latMax": 683.7,
+    "gpuMon": {
+     "n": 12,
+     "utilAvg": 2.9,
+     "utilMed": 0,
+     "utilMax": 13,
+     "memMin": 1036,
+     "memMax": 1048,
+     "memLast": 1048
+    },
+    "cpu": {
+     "avg": 3,
+     "max": 9.4
+    },
+    "compiles": 2,
+    "compileMs": 8,
+    "compileList": [
+     [
+      7,
+      "trav",
+      "room"
+     ],
+     [
+      1,
+      "trav",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:trav>t": 1,
+     "detail:trav>c": 1,
+     "room:blit>c": 34
+    }
+   },
+   "seta": {
+    "gpu": {
+     "room:bake>t": {
+      "n": 3,
+      "avg": 36.75,
+      "max": 59.91,
+      "sum": 110.2
+     },
+     "room:light>t": {
+      "n": 1,
+      "avg": 4.26,
+      "max": 4.26,
+      "sum": 4.3
+     },
+     "detail:bake>t": {
+      "n": 3,
+      "avg": 47.26,
+      "max": 130.26,
+      "sum": 141.8
+     },
+     "detail:light>c": {
+      "n": 1,
+      "avg": 3.25,
+      "max": 3.25,
+      "sum": 3.3
+     },
+     "room:blit>c": {
+      "n": 56,
+      "avg": 0.28,
+      "max": 5.62,
+      "sum": 15.5
+     }
+    },
+    "latP95": 414.3,
+    "latMax": 417.3,
+    "gpuMon": {
+     "n": 12,
+     "utilAvg": 8.4,
+     "utilMed": 0,
+     "utilMax": 100,
+     "memMin": 1013,
+     "memMax": 1043,
+     "memLast": 1013
+    },
+    "cpu": {
+     "avg": 1.9,
+     "max": 7
+    },
+    "compiles": 2,
+    "compileMs": 4,
+    "compileList": [
+     [
+      4,
+      "bake",
+      "room"
+     ],
+     [
+      0,
+      "bake",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:bake>t": 3,
+     "room:light>t": 1,
+     "detail:bake>t": 3,
+     "detail:light>c": 1,
+     "room:blit>c": 56
+    }
+   },
+   "encanto": {
+    "gpu": {
+     "room:bake>t": {
+      "n": 3,
+      "avg": 8.41,
+      "max": 14.66,
+      "sum": 25.2
+     },
+     "room:light>t": {
+      "n": 1,
+      "avg": 0.77,
+      "max": 0.77,
+      "sum": 0.8
+     },
+     "detail:bake>t": {
+      "n": 3,
+      "avg": 10.39,
+      "max": 28.83,
+      "sum": 31.2
+     },
+     "detail:light>c": {
+      "n": 1,
+      "avg": 0.07,
+      "max": 0.07,
+      "sum": 0.1
+     },
+     "room:blit>c": {
+      "n": 55,
+      "avg": 0.15,
+      "max": 0.62,
+      "sum": 8
+     }
+    },
+    "latP95": 348.3,
+    "latMax": 350.3,
+    "gpuMon": {
+     "n": 12,
+     "utilAvg": 2.1,
+     "utilMed": 2,
+     "utilMax": 7,
+     "memMin": 1003,
+     "memMax": 1019,
+     "memLast": 1019
+    },
+    "cpu": {
+     "avg": 2.6,
+     "max": 10.8
+    },
+    "compiles": 2,
+    "compileMs": 3,
+    "compileList": [
+     [
+      3,
+      "bake",
+      "room"
+     ],
+     [
+      0,
+      "bake",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:bake>t": 3,
+     "room:light>t": 1,
+     "detail:bake>t": 3,
+     "detail:light>c": 1,
+     "room:blit>c": 55
+    }
+   },
+   "magictouch": {
+    "gpu": {
+     "room:bake>t": {
+      "n": 3,
+      "avg": 46.01,
+      "max": 68.72,
+      "sum": 138
+     },
+     "room:light>t": {
+      "n": 1,
+      "avg": 2.43,
+      "max": 2.43,
+      "sum": 2.4
+     },
+     "detail:bake>t": {
+      "n": 3,
+      "avg": 5.2,
+      "max": 8.74,
+      "sum": 15.6
+     },
+     "detail:light>c": {
+      "n": 1,
+      "avg": 0.16,
+      "max": 0.16,
+      "sum": 0.2
+     },
+     "room:blit>c": {
+      "n": 66,
+      "avg": 0.23,
+      "max": 1.78,
+      "sum": 15.1
+     }
+    },
+    "latP95": 412.2,
+    "latMax": 412.3,
+    "gpuMon": {
+     "n": 13,
+     "utilAvg": 17.2,
+     "utilMed": 4,
+     "utilMax": 97,
+     "memMin": 1003,
+     "memMax": 1019,
+     "memLast": 1019
+    },
+    "cpu": {
+     "avg": 2,
+     "max": 5.4
+    },
+    "compiles": 2,
+    "compileMs": 269,
+    "compileList": [
+     [
+      3,
+      "bake",
+      "room"
+     ],
+     [
+      266,
+      "bake",
+      "detail"
+     ]
+    ],
+    "draws": {
+     "room:bake>t": 3,
+     "room:light>t": 1,
+     "detail:bake>t": 3,
+     "detail:light>c": 1,
+     "room:blit>c": 66
+    }
+   },
+   "beton": {
+    "gpu": {
+     "room:beton>t": {
+      "n": 1,
+      "avg": 13.34,
+      "max": 13.34,
+      "sum": 13.3
+     },
+     "detail:beton>c": {
+      "n": 1,
+      "avg": 1.33,
+      "max": 1.33,
+      "sum": 1.3
+     },
+     "room:blit>c": {
+      "n": 71,
+      "avg": 0.33,
+      "max": 2.82,
+      "sum": 23.1
+     }
+    },
+    "latP95": 12.5,
+    "latMax": 24.1,
+    "gpuMon": {
+     "n": 12,
+     "utilAvg": 4,
+     "utilMed": 3,
+     "utilMax": 9,
+     "memMin": 1007,
+     "memMax": 1007,
+     "memLast": 1007
+    },
+    "cpu": {
+     "avg": 0.9,
+     "max": 2
+    },
+    "compiles": 0,
+    "compileMs": 0,
+    "compileList": [],
+    "draws": {
+     "room:beton>t": 1,
+     "detail:beton>c": 1,
+     "room:blit>c": 71
+    }
+   },
+   "vram": {
+    "1476111": 179
+   },
+   "res": {
+    "tex": 16,
+    "fbo": 2,
+    "prog": 17,
+    "shader": 34,
+    "buf": 2
+   }
+  }
+ },
+ "baseline": {
+  "n": 12,
+  "utilAvg": 1.6,
+  "utilMed": 0,
+  "utilMax": 13,
+  "memMin": 840,
+  "memMax": 840,
+  "memLast": 840
+ },
+ "afterStart": {
+  "rafReq": 0,
+  "rafRun": 0,
+  "ctx": 2,
+  "ctxList": [
+   "room",
+   "detail"
+  ],
+  "res": {
+   "tex": 16,
+   "fbo": 2,
+   "prog": 3,
+   "shader": 6,
+   "buf": 2
+  },
+  "del": {
+   "tex": 0,
+   "fbo": 0,
+   "prog": 0,
+   "shader": 0
+  },
+  "draws": {
+   "room:beton>t": 2,
+   "room:blit>c": 2,
+   "detail:beton>c": 1
+  },
+  "compiles": 3,
+  "compileMs": 6,
+  "compileList": [
+   [
+    3,
+    "beton",
+    "room"
+   ],
+   [
+    1,
+    "blit",
+    "room"
+   ],
+   [
+    2,
+    "beton",
+    "detail"
+   ]
+  ],
+  "mip": 0,
+  "rp": 0,
+  "allocMB": 9,
+  "pend": 0,
+  "maxPend": 5,
+  "disjoint": 0,
+  "long": 1,
+  "t": 1796638856708.2002
+ },
+ "errors": [],
+ "finalState": {
+  "rafReq": 71,
+  "rafRun": 71,
+  "ctx": 2,
+  "ctxList": [
+   "room",
+   "detail"
+  ],
+  "res": {
+   "tex": 16,
+   "fbo": 2,
+   "prog": 17,
+   "shader": 34,
+   "buf": 2
+  },
+  "del": {
+   "tex": 0,
+   "fbo": 0,
+   "prog": 0,
+   "shader": 0
+  },
+  "draws": {
+   "room:beton>t": 1,
+   "detail:beton>c": 1,
+   "room:blit>c": 71
+  },
+  "compiles": 17,
+  "compileMs": 308,
+  "compileList": [
+   [
+    3,
+    "beton",
+    "room"
+   ],
+   [
+    1,
+    "blit",
+    "room"
+   ],
+   [
+    2,
+    "beton",
+    "detail"
+   ],
+   [
+    5,
+    "bake",
+    "room"
+   ],
+   [
+    5,
+    "light",
+    "room"
+   ],
+   [
+    1,
+    "bake",
+    "detail"
+   ],
+   [
+    2,
+    "light",
+    "detail"
+   ],
+   [
+    5,
+    "bake",
+    "room"
+   ],
+   [
+    1,
+    "bake",
+    "detail"
+   ],
+   [
+    7,
+    "trav",
+    "room"
+   ],
+   [
+    1,
+    "trav",
+    "detail"
+   ],
+   [
+    4,
+    "bake",
+    "room"
+   ],
+   [
+    0,
+    "bake",
+    "detail"
+   ],
+   [
+    3,
+    "bake",
+    "room"
+   ],
+   [
+    0,
+    "bake",
+    "detail"
+   ],
+   [
+    3,
+    "bake",
+    "room"
+   ],
+   [
+    266,
+    "bake",
+    "detail"
+   ]
+  ],
+  "mip": 15,
+  "rp": 0,
+  "allocMB": 36,
+  "pend": 0,
+  "maxPend": 4,
+  "disjoint": 0,
+  "long": 0,
+  "t": 1796638874483.4001
+ },
+ "lite": {
+  "gpuLog": []
+ },
+ "aborted": null,
+ "guard": null
+}
