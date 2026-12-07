@@ -419,7 +419,15 @@ void main(){
 
     const afterPaint = () => new Promise(r => { let d = false; const go = () => { if (!d) { d = true; setTimeout(r, 0); } }; requestAnimationFrame(go); setTimeout(go, 120); });
     const matName = m => (useMrt(m) ? 'mrt-' : 'mat-') + m.id;
-    const srcOf = m => (m.trav ? ['trav', window.TM_TRAVERTIN] : m.legacy ? ['beton', FRAG_BETON] : useMrt(m) ? ['mrt-' + m.id, MAT.HEAD_MRT + MAT.T[m.id]] : ['mat-' + m.id, MAT.HEAD + MAT.T[m.id]]);
+    /* Shader travertina vznikl z jednoho shaderu všech technik (11 větví vzhledu, povrch vložený 4x). Pro vzorník se technika, přejezd a režim
+       zadají jako konstanty, takže se překládá jen travertino: na studené mezipaměti ovladače 15 s procesoru na všech jádrech klesne zhruba na 1 s.
+       Vzhled se nemění (stejné výpočty). Kdyby se zdroj lišil od očekávaného, použije se beze změny. */
+    const travSrc = () => {
+      const s = window.TM_TRAVERTIN || '', a = 'uniform float uTech, uTechP, uReveal, uSeed;', b = 'uniform vec2 uRes; uniform float uMode;';
+      if (!s.includes(a) || !s.includes(b)) return s;
+      return s.replace(a, 'uniform float uSeed; const float uTech=3.,uTechP=3.,uReveal=1.;').replace(b, 'uniform vec2 uRes; const float uMode=' + (mode ? '1.' : '0.') + ';');
+    };
+    const srcOf = m => (m.trav ? ['trav', travSrc()] : m.legacy ? ['beton', FRAG_BETON] : useMrt(m) ? ['mrt-' + m.id, MAT.HEAD_MRT + MAT.T[m.id]] : ['mat-' + m.id, MAT.HEAD + MAT.T[m.id]]);
     /* když ovladač variantu s více cíli nepřeloží, použije se původní pečení po jedné mapě */
     const needSrc = m => { const sr = srcOf(m); return need(...sr).catch(err => { if (sr[0].startsWith('mrt-')) { mrtBad[m.id] = true; return need(...srcOf(m)); } throw err; }); };
     let travOk = false;

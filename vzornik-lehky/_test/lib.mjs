@@ -52,8 +52,8 @@ export async function open(browser, base, o = {}) {
 export async function settle(page, ms = 600, timeout = 60000) {
   const t0 = Date.now(); let n = -1, since = Date.now();
   while (Date.now() - t0 < timeout) {
-    const c = await page.evaluate(() => { const s = window.__vzornik && window.__vzornik.state; return window.__ev.length + ':' + (s && s.reveal < 1 ? 'a' : '') + (s && s.lightBusy ? 'l' : ''); });
-    if (c !== n) { n = c; since = Date.now(); } else if (Date.now() - since >= ms && !/[al]$/.test(String(c))) return Date.now() - t0;
+    const c = await page.evaluate(() => { const s = window.__vzornik && window.__vzornik.state; return window.__ev.length + ':' + (s && s.reveal < 1 ? 'a' : '') + (s && s.lightBusy ? 'l' : '') + (s && s.pending ? 'p' : ''); });
+    if (c !== n) { n = c; since = Date.now(); } else if (Date.now() - since >= ms && !/[alp]$/.test(String(c))) return Date.now() - t0;
     await sleep(30);
   }
   throw new Error('klid nenastal');
