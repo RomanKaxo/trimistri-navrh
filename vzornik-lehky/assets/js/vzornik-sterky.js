@@ -43,7 +43,7 @@
   if (!form || !canvas || !stage) return;
   const perf = { init: 0, first: 0, bake: 0, light: 0, gpu: 0, gpuLog: [], compile: {}, frames: 0, frameMs: 0 };
   /* pro testy a měření: stav, časy a nastavení směru světla v detailu */
-  window.__vzornik = { perf, get state() { return { current, mat, env, reveal, lightBusy: !!lraf, pending: !!(want || running || tRaf || tTime) }; }, light(x, y) { Lc = [x, y]; Lt = [x, y]; drawDetail(); } };
+  window.__vzornik = { perf, get state() { return { current, mat, env, reveal, lightBusy: !!lraf, pending: !!(want || running || tRaf || tTime), lite: lite.on }; }, light(x, y) { Lc = [x, y]; Lt = [x, y]; drawDetail(); } };
 
   const VERT = 'attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   const NOISE = `
@@ -346,6 +346,10 @@ void main(){
   const dbgSrc = src => dbg === 10 ? src.replace('vec3 N=normalize(vec3(se*abs(se)*uNS,1.));', 'vec3 N=vec3(0.,0.,1.);').replace('float cav=a1.a,', 'float cav=0.,').replace('float shd=1.-clamp(occ,0.,1.)*.85;', 'float shd=1.;') : (DBG ? src.replace('o=mix(plate,srgb(shoulder(col)),m);', 'o=mix(plate,' + DBG + ',m);').replace('vec3 o=srgb(shoulder(col));', 'float fk=.62,ko=1.,ks=1.;vec3 sK=sp,cK=csp;vec3 o=' + DBG + ';') : src);
   /* měření výkonu (?vzperf=1): po pečení a po světle se počká na GPU, jinak se časy neměří */
   const perfSync = !!new URLSearchParams(location.search).get('vzperf');
+  /* Lehký režim pro slabou grafiku: když tři vykreslení po sobě (po dvou zahřívacích) trvají na grafice přes LITE_MS, pečou se mapy v poloviční šířce
+     a plátno se zmenší; návrat až při dalším otevření stránky. Čas dává časovací dotaz (bez čekání, bez readPixels). ?vzlite=1 ho vynutí, ?vzlite=0 zakáže. */
+  const LITE_MS = +(new URLSearchParams(location.search).get('vzlitems') || 150);
+  const lite = { on: /[?&]vzlite=1/.test(location.search), off: /[?&]vzlite=0/.test(location.search), n: 0, slow: 0, big: false };
 
   /* ---------- WebGL: jeden kontext pro místnost (mode 0) a jeden pro detail (mode 1) ---------- */
   function makeGL(cv, mode) {
@@ -431,7 +435,10 @@ void main(){
         if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) { if (performance.now() - tqT < GPU_WAIT_MAX) return false; tqq = null; return true; }
         const dis = gl.getParameter(tq.GPU_DISJOINT_EXT), ns = tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_EXT);
         tq.deleteQueryEXT(tqq); tqq = null;
-        if (!dis) { perf.gpu = ns / 1e6; if (perf.gpuLog.length < 400) perf.gpuLog.push(+perf.gpu.toFixed(2)); }
+        if (!dis) {
+          perf.gpu = ns / 1e6; if (perf.gpuLog.length < 400) perf.gpuLog.push(+perf.gpu.toFixed(2));
+          if (!lite.on && !lite.off && ++lite.n > 2) { lite.slow = perf.gpu > LITE_MS ? lite.slow + 1 : 0; if (lite.slow >= 3) setTimeout(enterLite, 0); }
+        }
       } catch (e) { tqq = null; }
       return true;
     };
@@ -546,7 +553,8 @@ void main(){
         if (fw !== cv.width || fh !== cv.height) { fw = cv.width; fh = cv.height; [6, 7].forEach(u => alloc(u, fw, fh)); ok = false; }
         if (keep) cur = 1 - cur;
         if (!m.legacy) {
-          const big = forceBake ? forceBake > 1024 : cv.width > 1150;
+          const big = forceBake ? forceBake > 1024 : cv.width > 1150 && !lite.on;
+          lite.big = big;
           bake(m, [0, 0], env.wall, big ? 2048 : 1024, big ? 1024 : 512);
         }
         target(frames[cur]); gl.viewport(0, 0, fw, fh);
@@ -889,7 +897,7 @@ void main(){
 
   /* vrací, co se změnilo: 1 = plátno místnosti, 2 = plátno detailu (změna rozměru plátno vymaže, musí se překreslit) */
   function size() {
-    const w = Math.round(Math.min(stage.classList.contains('is-zoom') ? 2048 : 1280, (stage.classList.contains('is-zoom') ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
+    const zm = stage.classList.contains('is-zoom'), w = Math.round(Math.min(lite.on ? (zm ? 1536 : 1024) : (zm ? 2048 : 1280), (zm ? 2.4 : 1) * stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2)));
     const h = Math.round(w * 900 / 1280);
     let ch = 0;
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; ch = 1; }
@@ -944,6 +952,11 @@ void main(){
   }
   document.querySelectorAll('[data-vz-tex]').forEach(b => b.addEventListener('click', () => downloadTexture(b)));
 
+  function enterLite() {
+    if (lite.on || lost) return;
+    lite.on = true; stage.classList.add('is-lite'); perf.lite = Math.round(performance.now() - perf.init);
+    if (room && current && env) { size(); redraw(); }
+  }
   function animate() {
     cancelAnimationFrame(raf);
     const t0 = performance.now(), dur = 1150;
