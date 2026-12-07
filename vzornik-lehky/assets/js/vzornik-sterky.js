@@ -1061,10 +1061,22 @@ void main(){
       det = makeGL(detail, 1); detail.hidden = !det;
       if (det && mat) detReady = det.prepare(mat).then(() => drawDetail()).catch(() => { detail.hidden = true; det = null; });
     });
-    /* překlad shaderu techniky předem při najetí nebo fokusu, přepnutí je pak okamžité */
+    /* Překlad shaderu techniky předem, ale jen když se na ni člověk zastaví (najetí nebo fokus aspoň 350 ms), nic jiného se zrovna nevykresluje
+       a od posledního předběžného překladu uplynulo aspoň 1,5 s. Dřív se překládalo při každém přejetí myší přes seznam, v obou kontextech
+       naráz; na studené mezipaměti ovladače to byly sekundy práce všech jader při pouhém pohybu myši. Do lupy se překládá až při výběru. */
+    let preLast = -1e9;
     form.querySelectorAll('input[name="technika"]').forEach(i => {
-      const pre = () => { const s = read(); if (!room) return; const m = matState(Object.assign({}, s, { tech: i.value })); room.prepare(m).catch(() => {}); if (det) det.prepare(m).catch(() => {}); };
-      i.addEventListener('focus', pre); i.closest('label')?.addEventListener('pointerenter', pre);
+      let t = 0, armed = false;
+      const go = () => {
+        t = 0;
+        if (!armed || !room || lost || document.hidden || want || running || performance.now() - preLast < 1500) return;
+        preLast = performance.now();
+        const m = matState(Object.assign({}, read(), { tech: i.value })); room.prepare(m).catch(() => {});
+      };
+      const pre = () => { clearTimeout(t); armed = true; t = setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : go()), 350); };
+      const stop = () => { clearTimeout(t); t = 0; armed = false; };
+      i.addEventListener('focus', pre); i.addEventListener('blur', stop);
+      const l = i.closest('label'); if (l) { l.addEventListener('pointerenter', pre); l.addEventListener('pointerleave', stop); }
     });
   }
 
