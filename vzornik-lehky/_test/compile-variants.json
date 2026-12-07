@@ -1,0 +1,11 @@
+{
+  "trav-puvodni": { "src": "trav", "mode": 1 },
+  "trav-const-tech": { "src": "trav", "mode": 1, "repl": [["uniform float uTech, uTechP, uReveal, uSeed;", "uniform float uSeed; const float uTech=3.,uTechP=3.,uReveal=1.;"]] },
+  "trav-const-tech-mode1": { "src": "trav", "mode": 1, "repl": [["uniform float uTech, uTechP, uReveal, uSeed;", "uniform float uSeed; const float uTech=3.,uTechP=3.,uReveal=1.;"], ["uniform vec2 uRes; uniform float uMode;", "uniform vec2 uRes; const float uMode=1.;"]] },
+  "trav-const-tech-mode0": { "src": "trav", "mode": 0, "repl": [["uniform float uTech, uTechP, uReveal, uSeed;", "uniform float uSeed; const float uTech=3.,uTechP=3.,uReveal=1.;"], ["uniform vec2 uRes; uniform float uMode;", "uniform vec2 uRes; const float uMode=0.;"]] },
+  "stuk-mrt": { "src": "stuk", "mrt": true },
+  "marmorino-mrt": { "src": "marmorino", "mrt": true },
+  "seta-mrt": { "src": "seta", "mrt": true },
+  "encanto-mrt": { "src": "encanto", "mrt": true },
+  "magictouch-mrt": { "src": "magictouch", "mrt": true }
+}

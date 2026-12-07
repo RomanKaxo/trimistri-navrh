@@ -1,0 +1,101 @@
+{
+ "trav-puvodni": {
+  "link": 18,
+  "firstDraw": 15228,
+  "total": 15246,
+  "len": 24374,
+  "err": 0,
+  "cpu": {
+   "avg": 33.7,
+   "max": 57.9
+  }
+ },
+ "trav-const-tech": {
+  "link": 16,
+  "firstDraw": 1869,
+  "total": 1885,
+  "len": 24397,
+  "err": 0,
+  "cpu": {
+   "avg": 41.6,
+   "max": 43.2
+  }
+ },
+ "trav-const-tech-mode1": {
+  "link": 18,
+  "firstDraw": 1942,
+  "total": 1960,
+  "len": 24404,
+  "err": 0,
+  "cpu": {
+   "avg": 41.1,
+   "max": 42.9
+  }
+ },
+ "trav-const-tech-mode0": {
+  "link": 15,
+  "firstDraw": 813,
+  "total": 829,
+  "len": 24403,
+  "err": 0,
+  "cpu": {
+   "avg": 44.3,
+   "max": 52
+  }
+ },
+ "stuk-mrt": {
+  "link": 11,
+  "firstDraw": 1406,
+  "total": 1417,
+  "len": 9507,
+  "err": 0,
+  "cpu": {
+   "avg": 59.5,
+   "max": 72.3
+  }
+ },
+ "marmorino-mrt": {
+  "link": 5,
+  "firstDraw": 1555,
+  "total": 1560,
+  "len": 8636,
+  "err": 0,
+  "cpu": {
+   "avg": 22.2,
+   "max": 29.2
+  }
+ },
+ "seta-mrt": {
+  "link": 4,
+  "firstDraw": 291,
+  "total": 294,
+  "len": 5828,
+  "err": 0,
+  "cpu": {
+   "avg": 23.4,
+   "max": 23.4
+  }
+ },
+ "encanto-mrt": {
+  "link": 6,
+  "firstDraw": 584,
+  "total": 590,
+  "len": 5980,
+  "err": 0,
+  "cpu": {
+   "avg": 77.3,
+   "max": 79
+  }
+ },
+ "magictouch-mrt": {
+  "link": 4,
+  "firstDraw": 310,
+  "total": 314,
+  "len": 5944,
+  "err": 0,
+  "cpu": {
+   "avg": 8.4,
+   "max": 8.4
+  }
+ }
+}
