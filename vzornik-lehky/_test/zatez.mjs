@@ -6,7 +6,7 @@ import { sh, startMon, vramByPid, chromePids, rssMB, launchZ, openZ, BURST, make
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const A = process.argv.slice(2); const [base, label, scen = 'klid'] = A;
 const opt = (k, d) => { const i = A.indexOf('--' + k); return i < 0 ? d : (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true); };
-const DPR = +opt('dpr', 1), W = +opt('w', 1440), H = +opt('h', 900), CPU = +opt('cpu', 1), N = +opt('n', 25), GAP = +opt('gap', 100), REP = +opt('rep', 3), LONG = +opt('long', 120), TIMERS = opt('timers', '1') !== '0';
+const DPR = +opt('dpr', 1), W = +opt('w', 1440), H = +opt('h', 900), CPU = +opt('cpu', 1), N = +opt('n', 25), GAP = +opt('gap', 100), REP = +opt('rep', 3), LONG = +opt('long', 120), STRES = +opt('stres', 300), TIMERS = opt('timers', '1') !== '0';
 const COLD = !!opt('cold', false);
 const b = await launchZ(COLD ? ['--disable-gpu-shader-disk-cache'] : [], COLD ? { __GL_SHADER_DISK_CACHE: '0', __GL_SHADER_DISK_CACHE_SKIP_CLEANUP: '1' } : {});
 const root = +(sh('pgrep', ['-P', String(process.pid)]).split('\n')[0] || 0);
@@ -91,6 +91,21 @@ try {
       const s = await state(p); R.dlouhy.push({ t: Math.round((T() - t00) / 1000), gpuMon: mon.sum(T() - 5000, T()), rafRun: s.rafRun, ctx: s.ctx, res: s.res, del: s.del, rssMB: proc(), vram: vram(), heap: await p.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null) });
       await sleep(10000);
     }
+  }
+
+  if (scen.includes('stres') && okRun()) {
+    /* zátěžový běh: série rychlých přepínání (12 kliknutí po 70 ms) každé 3 až 4 s po dobu --stres sekund, vzorek každých 10 s */
+    R.stres = { series: [], bursts: 0, maxHandler: 0 }; const t00 = T(); let last = t00, k = 0;
+    while (T() - t00 < STRES * 1000 && okRun()) {
+      const burst = await p.evaluate(BURST, [makePlan(12, 500 + k++), 70]); R.stres.bursts++; R.stres.maxHandler = Math.max(R.stres.maxHandler, ...burst.handlerMs);
+      await sleep(2500 + (k % 3) * 500);
+      if (T() - last >= 10000) {
+        last = T(); const s = await state(p);
+        R.stres.series.push({ t: Math.round((T() - t00) / 1000), gpuMon: mon.sum(T() - 10000, T()), cpu: mon.cpuSum(T() - 10000, T()), res: s.res, del: s.del, rssMB: proc(), vram: vram(), ctx: s.ctx, long: s.long, heap: await p.evaluate(() => performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null), errors: o.errors.length });
+      }
+    }
+    await settle(p, 900, 120000).catch(() => { });
+    R.stres.gpuLog = await p.evaluate(() => { const l = window.__vzornik.perf.gpuLog || []; return { n: l.length, avg: l.length ? +(l.reduce((a, c) => a + c, 0) / l.length).toFixed(1) : 0, max: Math.max(0, ...l) }; });
   }
   out.errors = o.errors; out.finalState = await state(p).catch(() => null);
   out.lite = await p.evaluate(() => ({ lite: window.__vzornik && window.__vzornik.state.lite, gpuLog: (window.__vzornik.perf.gpuLog || []).slice(0, 120) })).catch(() => null);

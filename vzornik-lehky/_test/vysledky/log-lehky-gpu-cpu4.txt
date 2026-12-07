@@ -1,0 +1,2 @@
+beh 1/2 zive: start 373 ms, akcí 21
+beh 1/2 opravena: start 372 ms, akcí 21

@@ -959,6 +959,8 @@ void main(){
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
       btn.textContent = label;
     } catch (e) { console.error('vzornik textura:', e.message || e); btn.textContent = 'Texturu se nepovedlo připravit'; }
+    /* třetí kontext s plátnem 2048x2048 a mapami po stažení hned zaniká, ať nedrží paměť grafiky do konce návštěvy */
+    if (texGL) { try { const x = texGL.gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { /* nic */ } texGL = null; texCv = null; }
     texBusy = false;
   }
   document.querySelectorAll('[data-vz-tex]').forEach(b => b.addEventListener('click', () => downloadTexture(b)));
