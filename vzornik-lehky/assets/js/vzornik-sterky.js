@@ -1109,15 +1109,21 @@ void main(){
        naráz; na studené mezipaměti ovladače to byly sekundy práce všech jader při pouhém pohybu myši. Do lupy se překládá až při výběru. */
     let preLast = -1e9;
     form.querySelectorAll('input[name="technika"]').forEach(i => {
-      let t = 0, armed = false;
-      const go = () => {
+      let t = 0, idle = 0, armed = false, gen = 0;
+      const go = token => {
         t = 0;
-        if (!armed || !room || lost || document.hidden || want || running || performance.now() - preLast < 1500) return;
+        if (token !== gen || !armed || !room || lost || document.hidden || want || running || performance.now() - preLast < 1500) return;
         preLast = performance.now();
-        const m = matState(Object.assign({}, read(), { tech: i.value })); room.prepare(m).catch(() => {});
+        const r = room, my = seq;
+        /* čekající předpřeklad se vynechá, když se položka opustí, vybere se něco jiného nebo se vzorník obnoví (vybraná položka ho potřebuje sama) */
+        const stale = () => token !== gen || !armed || lost || room !== r || my !== seq;
+        const m = matState(Object.assign({}, read(), { tech: i.value })); r.prepare(m, stale).catch(() => {});
       };
-      const pre = () => { clearTimeout(t); armed = true; t = setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1200 }) : go()), 350); };
-      const stop = () => { clearTimeout(t); t = 0; armed = false; };
+      const stop = () => { clearTimeout(t); t = 0; gen++; armed = false; if (idle && 'cancelIdleCallback' in window) cancelIdleCallback(idle); idle = 0; };
+      const pre = () => {
+        stop(); armed = true; const token = gen;
+        t = setTimeout(() => { t = 0; if ('requestIdleCallback' in window) idle = requestIdleCallback(() => { idle = 0; go(token); }, { timeout: 1200 }); else go(token); }, 350);
+      };
       i.addEventListener('focus', pre); i.addEventListener('blur', stop);
       const l = i.closest('label'); if (l) { l.addEventListener('pointerenter', pre); l.addEventListener('pointerleave', stop); }
     });
