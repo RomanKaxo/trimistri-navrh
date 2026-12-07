@@ -442,14 +442,22 @@ void main(){
     /* Práce grafiky pro plán vykreslování: jeden časovací dotaz (EXT_disjoint_timer_query) na celé pečení a světlo místnosti. Výsledek se jen zjišťuje
        při dalším plánování, nikdy se na něj nečeká (žádný readPixels ani finish); bez rozšíření plán jede podle času. */
     const tq = mode ? null : gl.getExtension('EXT_disjoint_timer_query');
-    let tqq = null, tqT = 0;
-    const gpuBegin = () => { if (!tq || tqq) return false; try { tqq = tq.createQueryEXT(); tq.beginQueryEXT(tq.TIME_ELAPSED_EXT, tqq); return true; } catch (e) { tqq = null; return false; } };
+    let tqq = null, tqT = 0, tqSlow = 0;
+    const gpuBegin = () => { if (!tq || tqq || tqSlow >= 2) return false; try { tqq = tq.createQueryEXT(); tq.beginQueryEXT(tq.TIME_ELAPSED_EXT, tqq); return true; } catch (e) { tqq = null; return false; } };
     const gpuEnd = on => { if (on) { try { tq.endQueryEXT(tq.TIME_ELAPSED_EXT); tqT = performance.now(); } catch (e) { tqq = null; } } };
     const gpuIdle = () => {
       if (!tqq) return true;
       try {
         if (gl.isContextLost()) { tqq = null; return true; }
-        if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) { if (performance.now() - tqT < GPU_WAIT_MAX) return false; tqq = null; return true; }
+        if (!tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_AVAILABLE_EXT)) {
+          if (performance.now() - tqT < GPU_WAIT_MAX) return false;
+          /* práce grafiky se nedokončila ani za GPU_WAIT_MAX: buď je grafika opravdu pomalá, nebo dotaz nikdy nedodá výsledek. V obou případech se dotaz uvolní,
+             zapne se lehký režim (menší mapy) a po druhém takovém případu se plán řídí jen časem, ať se nikdy nečeká donekonečna. */
+          try { tq.deleteQueryEXT(tqq); } catch (e) { /* nic */ }
+          tqq = null; tqSlow++;
+          if (!lite.on && !lite.off) setTimeout(enterLite, 0);
+          return true;
+        }
         const dis = gl.getParameter(tq.GPU_DISJOINT_EXT), ns = tq.getQueryObjectEXT(tqq, tq.QUERY_RESULT_EXT);
         tq.deleteQueryEXT(tqq); tqq = null;
         if (!dis) {
@@ -1009,7 +1017,7 @@ void main(){
     if (running && !want.first) { const w = runT0 + SUPERSEDE - now; if (w > 0) { tTime = setTimeout(() => { tTime = 0; schedule(); }, w); return; } }
     const wait = want.first ? 0 : busyUntil - now;
     if (wait > 4) tTime = setTimeout(() => { tTime = 0; schedule(); }, wait);
-    else if (!want.first && room && !room.gpuIdle() && now - want.t < GPU_WAIT_MAX) tRaf = requestAnimationFrame(() => { tRaf = 0; schedule(); }); /* grafika ještě dělá předchozí volbu */
+    else if (!want.first && room && !room.gpuIdle()) tTime = setTimeout(() => { tTime = 0; schedule(); }, 40); /* grafika ještě dělá předchozí volbu (po GPU_WAIT_MAX se dotaz uvolní sám) */
     else tRaf = requestAnimationFrame(() => { tRaf = 0; go(); });
   }
   async function go() {
