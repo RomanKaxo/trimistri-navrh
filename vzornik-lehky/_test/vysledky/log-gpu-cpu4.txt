@@ -1,0 +1,7 @@
+beh 1/3 zive: start 380 ms, akcí 30
+beh 1/3 opravena: start 376 ms, akcí 30
+beh 2/3 opravena: start 375 ms, akcí 30
+beh 2/3 zive: start 376 ms, akcí 30
+beh 3/3 zive: start 371 ms, akcí 30
+beh 3/3 opravena: start 388 ms, akcí 30
+OK merit-gpu-cpu4.json

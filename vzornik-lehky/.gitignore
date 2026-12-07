@@ -1,0 +1,3 @@
+# velké snímky ze srovnání (lokální důkazy), do repa jen ukázky b1-*
+_test/vysledky/snimky/*
+!_test/vysledky/snimky/b1-*.png

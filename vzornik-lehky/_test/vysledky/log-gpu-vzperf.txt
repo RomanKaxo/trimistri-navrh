@@ -1,0 +1,11 @@
+beh 1/5 zive: start 306 ms, akcí 30
+beh 1/5 opravena: start 282 ms, akcí 30
+beh 2/5 opravena: start 285 ms, akcí 30
+beh 2/5 zive: start 285 ms, akcí 30
+beh 3/5 zive: start 279 ms, akcí 30
+beh 3/5 opravena: start 283 ms, akcí 30
+beh 4/5 opravena: start 283 ms, akcí 30
+beh 4/5 zive: start 285 ms, akcí 30
+beh 5/5 zive: start 272 ms, akcí 30
+beh 5/5 opravena: start 272 ms, akcí 30
+OK merit-gpu-vzperf.json
