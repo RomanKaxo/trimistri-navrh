@@ -145,12 +145,12 @@ function filter() {
 function makeSwatches() {
   $('filter').value='';
   $('searchbar').hidden=true; /* Jakub 15. 12.: hledání kódu odstínu zákazníkovi nepomůže */
-  $('shades').replaceChildren(...selection.list.map(sh=>{
+  $('shades').replaceChildren(...selection.list.map((sh,i)=>{
     const b=document.createElement('button'), color=sh['data-color'];
     b.className='sw'; b.style.backgroundColor=color; b.dataset.id=sh.value;
     const rgb=parseInt(color.slice(1),16);
     if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
-    b.title=sh['data-name']; b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-label','Odstín '+(i+1));
     b.onclick=()=>set({shade:sh.value});
     return b;
   }));
@@ -192,10 +192,10 @@ function updateOptions() {
       const box=document.createElement('div'), head=document.createElement('div'), grid=document.createElement('div');
       box.className='cp'; grid.className='cp-grid'; head.className='cp-head';
       const cur=pairs.find(([k])=>k===state.o[id])||pairs[0];
-      head.append(title+': ',Object.assign(document.createElement('b'),{textContent:cur[1]}));
+      head.append(title);
       for(const [key,text] of pairs) {
         const b=document.createElement('button'), rgb=parseInt(key.slice(1),16);
-        b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.title=text; b.setAttribute('aria-label',title+' '+text);
+        b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.setAttribute('aria-label',title);
         b.setAttribute('aria-pressed',key===cur[0]); b.id=id+'-'+key.slice(1);
         if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
         b.onclick=()=>set({o:{...state.o,[id]:key}});
@@ -245,7 +245,7 @@ function updateUI(techChanged,optsChanged) {
   $('wet').textContent=['stuk','encanto','seta'].includes(state.tech) ?
     'Pouze ukázka vzhledu. Pro tuto místnost doporučujeme vybrat jinou techniku.' :
     'Vhodnost pro vlhké prostředí a ochranný nátěr ověříme podle podkladu.';
-  $('shname').textContent=selection.shade['data-name'];
+  $('shname').textContent=''; /* Honza 15. 12.: kódy odstínů zákazník nevidí, jdou jen do e-mailu */
   $('quality').value=state.mode;
   $('mode-label').textContent=state.mode==='auto' ? 'Automaticky' : $('quality').selectedOptions[0].textContent;
 }
@@ -270,12 +270,12 @@ $('contact').onsubmit=async e=>{
   btn.disabled=false;
 };
 function share(quote) {
-  const detail = [techniques[state.tech][0],selection.shade['data-name'],
+  const detail = [techniques[state.tech][0],
     ...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · ');
   const url=serialize();
   const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
   $('dialog-title').textContent=quote?'Nezávazná poptávka':'Sdílet výběr';
-  $('summary').textContent=detail;
+  $('summary').textContent=detail.split(' · ').filter(x=>!/^TM-/.test(x)).join(' · ');
   $('url').value=url.href;
   $('contact').hidden=!quote; $('formstatus').textContent=''; $('formstatus').className=''; opened=Date.now();
   $('link-wrap').hidden=$('copy').hidden=quote && local;
