@@ -66,7 +66,7 @@ function initControls() {
   strip.addEventListener('scroll', arrows, {passive:true});
   new ResizeObserver(() => { revealRoom(); arrows(); }).observe(strip);
   for(const [key,[label]] of Object.entries(techniques)) {
-    choice('tech',key,label,'swatches/'+key+'.webp?v=10',()=>set({tech:key}));
+    choice('tech',key,label,'swatches/'+key+'.webp?v=11',()=>set({tech:key}));
   }
   for(const [key,label] of Object.entries(lights)) {
     choice('light',key,label,null,()=>set({light:key}),key||'day');
@@ -74,7 +74,7 @@ function initControls() {
   $('filter').oninput=filter;
   // A palette can have 165 entries. Keep it a single tab stop.
   $('shades').onkeydown=e=>{
-    const grid=$('shades'), items=[...grid.querySelectorAll('button:not([hidden])')];
+    const grid=$('shades'), items=[...grid.querySelectorAll('button:not([hidden])')].filter(b=>b.offsetParent);
     const start=items.indexOf(e.target);
     if(start<0) return;
     const cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
@@ -85,6 +85,7 @@ function initControls() {
     const target=items[Math.max(0,Math.min(items.length-1,next))];
     e.target.tabIndex=-1; target.tabIndex=0; target.focus();
   };
+  $('more').onclick=()=>openShades($('shades').classList.contains('collapsed'));
   $('skip').onclick=()=>{
     const panel=$('panel'), title=document.querySelector('.shade-title');
     const target=$('searchbar').hidden ? $('shades').querySelector('.sw[aria-pressed=true]') : $('filter');
@@ -142,18 +143,32 @@ function filter() {
   $('empty').hidden=count>0;
   $('shades').scrollTop=0;
 }
+const SPECIAL=['tmhnsy7','tmrpwlh'];
+function openShades(open) {
+  $('shades').classList.toggle('collapsed',!open);
+  $('more').hidden=selection.list.length<=12;
+  $('more').setAttribute('aria-expanded',String(open));
+  $('more').textContent=open ? '− Méně odstínů' : '+ Všechny odstíny ('+selection.list.length+')';
+}
 function makeSwatches() {
   $('filter').value='';
   $('searchbar').hidden=true; /* Jakub 15. 12.: hledání kódu odstínu zákazníkovi nepomůže */
-  $('shades').replaceChildren(...selection.list.map((sh,i)=>{
+  /* Jakub 15. 12.: ORO 12 a GOLD 07 na vlastním řádku; Honza: zbytek se rozklikne pluskem */
+  const special=state.tech==='encanto' ? selection.list.filter(sh=>SPECIAL.includes(sh.value)).sort((x,y)=>SPECIAL.indexOf(x.value)-SPECIAL.indexOf(y.value)) : [];
+  const rest=selection.list.filter(sh=>!special.includes(sh));
+  const label=text=>Object.assign(document.createElement('span'),{className:'sw-label',textContent:text});
+  const swatch=(sh,i)=>{
     const b=document.createElement('button'), color=sh['data-color'];
-    b.className='sw'; b.style.backgroundColor=color; b.dataset.id=sh.value;
+    b.type='button'; b.className=special.includes(sh)?'sw spec':'sw'; b.style.backgroundColor=color; b.dataset.id=sh.value;
     const rgb=parseInt(color.slice(1),16);
     if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
     b.setAttribute('aria-label','Odstín '+(i+1));
     b.onclick=()=>set({shade:sh.value});
     return b;
-  }));
+  };
+  $('shades').replaceChildren(...(special.length ? [label('Speciální odstíny'),...special.map(swatch),label('Další odstíny')] : []),
+    ...rest.map((sh,i)=>swatch(sh,i+special.length)));
+  openShades(false);
   filter();
 }
 /* Jakub 15. 12.: u metalické úpravy a kovů malý otazníček s vysvětlením */
@@ -192,14 +207,14 @@ function helpButton(id) {
   return b;
 }
 function updateOptions() {
-  for (const el of [document.querySelector('.shade-title'),$('shades')]) el.hidden=!!selection.marble; /* Jakub 15. 12.: u vlastních barev mramoru je spodní odstín zbytečný */
+  for (const el of [document.querySelector('.shade-title'),$('shades'),$('more')]) el.hidden=!!selection.marble || (el.id==='more' && selection.list.length<=12); /* Jakub 15. 12.: u vlastních barev mramoru je spodní odstín zbytečný */
   const focus=document.activeElement?.id;
   $('opts').replaceChildren(...selection.inputs.flatMap(({id,title,pairs})=>{
     if (pairs.every(([k])=>/^#[0-9a-f]{6}$/i.test(k))) { /* Jakub 15. 12.: u barev vždy vzorek barvy, ne jen kód */
       const box=document.createElement('div'), head=document.createElement('div'), grid=document.createElement('div');
       box.className='cp'; grid.className='cp-grid'; head.className='cp-head';
       const cur=pairs.find(([k])=>k===state.o[id])||pairs[0];
-      head.append(title);
+      head.append(title+': ',Object.assign(document.createElement('b'),{textContent:cur[1]}));
       for(const [key,text] of pairs) {
         const b=document.createElement('button'), rgb=parseInt(key.slice(1),16);
         b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.setAttribute('aria-label',title);
@@ -259,7 +274,7 @@ function updateUI(techChanged,optsChanged) {
   $('wet').textContent=['stuk','encanto','seta'].includes(state.tech) ?
     'Pouze ukázka vzhledu. Pro tuto místnost doporučujeme vybrat jinou techniku.' :
     'Vhodnost pro vlhké prostředí a ochranný nátěr ověříme podle podkladu.';
-  $('shname').textContent=''; /* Honza 15. 12.: kódy odstínů zákazník nevidí, jdou jen do e-mailu */
+  $('shname').textContent=selection.shade['data-name']; /* Jakub 15. 12.: zákazník vidí kód TM, aby si ho mohl poznačit */
   $('quality').value=state.mode;
   $('mode-label').textContent=state.mode==='auto' ? 'Automaticky' : $('quality').selectedOptions[0].textContent;
 }
@@ -272,9 +287,9 @@ $('contact').onsubmit=async e=>{
   btn.disabled=true; st.className=''; st.textContent='Odesílám…';
   try {
     const fd=new FormData(f), url=serialize();
-    fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.shade['data-name']);
-    fd.set('detail',[...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · '));
-    fd.set('sheen',({silver:'stříbrný',gold:'zlatý'})[selection.shade['data-sheen']]||String(selection.shade['data-sheen']||'')); fd.set('link',url.href); fd.set('opened',String(opened));
+    fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.marble?'':selection.shade['data-name']);
+    fd.set('detail',[...selection.inputs.map(v=>v.title+': '+v.label),rooms[state.room],lights[state.light]].join(' · '));
+    fd.set('sheen',state.tech==='magictouch' ? ({gold:'zlatý',pearl:'perleťový',matt:'matný'})[selection.shade['data-sheen']]||'' : ''); fd.set('link',url.href); fd.set('opened',String(opened));
     const shot=await view?.snapshot?.().catch(()=>null); if (shot) fd.set('photo',shot,'mistnost.jpg');
     const r=await fetch('poptavka.php',{method:'POST',body:fd});
     const j=await r.json().catch(()=>({}));
@@ -289,7 +304,7 @@ function share(quote) {
   const url=serialize();
   const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
   $('dialog-title').textContent=quote?'Nezávazná poptávka':'Sdílet výběr';
-  $('summary').textContent=detail.split(' · ').filter(x=>!/^TM-/.test(x)).join(' · ');
+  $('summary').textContent=[techniques[state.tech][0],...(selection.marble?[]:[selection.shade['data-name']]),...selection.inputs.map(v=>v.title+': '+v.label),rooms[state.room],lights[state.light]].join(' · ');
   $('url').value=url.href;
   $('contact').hidden=!quote; $('formstatus').textContent=''; $('formstatus').className=''; opened=Date.now();
   $('link-wrap').hidden=$('copy').hidden=quote && local;
@@ -390,7 +405,7 @@ function set(changes) {
   return requestPaint();
 }
 try {
-  const result=await fetch('./data/odstiny.json?v=20261216');
+  const result=await fetch('./data/odstiny.json?v=20261223');
   if(!result.ok) throw Error('odstiny.json');
   normalize=catalog(await result.json());
   initControls();
