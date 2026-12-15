@@ -1,13 +1,13 @@
 export const rooms = { obyvak:'Obývák', loznice:'Ložnice', kuchyn:'Kuchyň', krb:'Krb', koupelna:'Koupelna', detsky:'Dětský pokoj', predsin:'Předsíň' };
 export const lights = { '':'Den', vecer:'Večer', noc:'Noc' };
 export const techniques = {
-  beton:['Betonová stěrka','Jemná kresba pohledového betonu s přirozenými přechody mezi světlými a tmavými plochami.'],
-  stuk:['Benátský štuk','Hladký vápenný štuk s jemnými tahy hladítka. Výsledný lesk závisí na leštění.'],
-  marmorino:['Marmorino','Vápenná stěrka s mramorovým zrnem. Metalickou úpravou můžete zvýraznit její strukturu.'],
-  travertino:['Travertino','Póry a jemné žilky připomínají přírodní kámen. Vyzkoušejte různé směry kartáčování.'],
-  seta:['Ottocento','Sametový povrch střídá lesklá a matná místa podle úhlu dopadajícího světla.'],
-  encanto:['Encanto','Dekorativní barva s jemnými kovovými odlesky, které vyniknou v bočním světle.'],
-  magictouch:['Magictouch','Sametová stěrka s nepravidelnými tahy hladítka a jemným třpytem.']
+  beton:['Betonová stěrka','Stěrka s jemnou kresbou pohledového betonu pro moderní stěny.'],
+  stuk:['Benátský štuk','Hladký vápenný povrch s jemným leskem pro elegantní stěny.'],
+  marmorino:['Marmorino','Vápenná stěrka s mramorovým zrnem pro hladké i strukturované stěny.'],
+  travertino:['Travertino','Stěrka s póry a žilkami jako přírodní kámen pro stěny s kamenným vzhledem.'],
+  seta:['Ottocento','Sametový povrch s lesklými a matnými místy podle světla pro luxusní dojem.'],
+  encanto:['Encanto','Dekorativní barva s kovovými odlesky pro stěny, které hrají ve světle.'],
+  magictouch:['Magictouch','Sametová stěrka s jemným třpytem pro měkký a živý vzhled stěny.']
 };
 const metal = [
   ['#c8963a','Zlatá'],['#d8c39a','Šampaňská'],['#c4c6c9','Stříbrná'],['#ece6da','Perleťová'],
