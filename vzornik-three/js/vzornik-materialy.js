@@ -366,6 +366,26 @@ vec2 swirl(vec2 p,float cs,float sd){
  }
  return vec2(v,a);
 }
+/* Antico Velluto Verticale: dlouhé svislé pásy hladítka podle předlohy výrobce. Jedna hrana pásu je rovná a ostrá (hrana hladítka),
+   druhá potrhaná, uvnitř jemné svislé rýhy. Vrací (tón -1..1, krytí, hrana). */
+vec3 pruhy(vec2 p,vec2 cs,float sd){
+ vec2 g=floor(p/cs);float t=0.,a=0.,h=0.;
+ for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+  vec2 c=g+vec2(float(i),float(j));vec2 r=hash2(c+sd),r2=hash2(c+sd+7.7),r3=hash2(c+sd+17.3);
+  vec2 d=p-(c+vec2(.1+.8*r.x,.1+.8*r.y))*cs;
+  d.x+=d.y*(r2.x-.5)*.12+(noise(vec2(d.y*2.2,r.x*40.))-.5)*.02;
+  float side=r3.x<.5?-1.:1.,hw=cs.x*(.16+.36*r2.y),hl=cs.y*(.42+.4*r3.y);
+  float x=d.x*side,trh=(noise(vec2(d.y*9.+r.x*50.,x*16.))*.55+noise(vec2(d.y*31.,x*44.+r.y*30.))*.45-.5);
+  float ostra=1.-smoothstep(-.003-uFp,.003+uFp,x-hw);
+  float potrh=smoothstep(-.012,.014,x+hw+trh*min(hw,.05)*1.5);
+  float konec=1.-smoothstep(.75,1.,abs(d.y)/hl+trh*.35+(noise(vec2(x*55.,r.y*20.))-.5)*.3);
+  float m=ostra*potrh*konec;if(m<.003)continue;
+  float ryh=noise(vec2(x*75.,d.y*2.5+r.x*9.))*.6+noise(vec2(x*170.,d.y*5.))*.4-.5;
+  float tn=(r3.y+r.y<.75?-.5:1.)*(.3+.6*r.y)+ryh*.6;
+  t=mix(t,tn,m);a=mix(a,1.,m);h=max(h*(1.-m),m*(1.-smoothstep(0.,.016,abs(x-hw+.006))));
+ }
+ return vec3(t,a,h);
+}
 /* efekt Seta: krátké tahy štětcem v různých směrech, jemné stopy štětin */
 vec2 brush(vec2 p,float cs,float sd){
  vec2 g=floor(p/cs);float v=0.,a=0.;
@@ -402,6 +422,10 @@ void surf(vec2 p,out S s){
   float sw=k1.x+.7*k2.x,cl=fbmA(p+uSeed,2.6);
   float cm=fbmA(p+uSeed+4.,6.);col*=1.+.34*sw+.97*cl+.44*cm;col=mix(col,vec3(lum(col))*1.18+.03,clamp(sw*.45,0.,.22));
   G=clamp(G+sw*.35,0.,1.);}
+ if(vr>.5){vec3 k1=pruhy(p+uSeed,vec2(.27,1.9),3.),k2=pruhy(p+uSeed+4.3,vec2(.16,1.2),29.);
+  float sv=k1.x*.75+k2.x*.4;
+  col*=1.+.27*sv+.09*(k1.z+.5*k2.z);col=mix(col,vec3(lum(col))*1.12+.02,clamp(sv*.3,0.,.22));
+  G=clamp(G+sv*.42,0.,1.);}
  float compensation=1.;
  s.m=mix(.08,.5,G);
  s.r=mix(.80,.38,G)+tail*.08;
