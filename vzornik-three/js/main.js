@@ -66,7 +66,7 @@ function initControls() {
   strip.addEventListener('scroll', arrows, {passive:true});
   new ResizeObserver(() => { revealRoom(); arrows(); }).observe(strip);
   for(const [key,[label]] of Object.entries(techniques)) {
-    choice('tech',key,label,'swatches/'+key+'.webp?v=9',()=>set({tech:key}));
+    choice('tech',key,label,'swatches/'+key+'.webp?v=10',()=>set({tech:key}));
   }
   for(const [key,label] of Object.entries(lights)) {
     choice('light',key,label,null,()=>set({light:key}),key||'day');
@@ -144,7 +144,7 @@ function filter() {
 }
 function makeSwatches() {
   $('filter').value='';
-  $('searchbar').hidden=selection.list.length<=18;
+  $('searchbar').hidden=true; /* Jakub 15. 12.: hledání kódu odstínu zákazníkovi nepomůže */
   $('shades').replaceChildren(...selection.list.map(sh=>{
     const b=document.createElement('button'), color=sh['data-color'];
     b.className='sw'; b.style.backgroundColor=color; b.dataset.id=sh.value;
@@ -163,11 +163,26 @@ const HELP={
   efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
   mramor2:'Barva žilek, které mramorový efekt protínají.'
 };
-function helpButton(id,note) {
+let bubble=null, bubbleFor=null;
+function closeBubble() { bubble?.remove(); bubble=null; bubbleFor?.setAttribute('aria-expanded','false'); bubbleFor=null; }
+document.addEventListener('click',e=>{ if(bubble && !bubble.contains(e.target) && e.target!==bubbleFor) closeBubble(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeBubble(); });
+function helpButton(id) {
   const b=document.createElement('button');
-  b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení: '+HELP[id]); b.title=HELP[id];
-  b.setAttribute('aria-expanded','false');
-  b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); const open=note.hidden; note.hidden=!open; b.setAttribute('aria-expanded',open); };
+  b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení'); b.setAttribute('aria-expanded','false');
+  b.onclick=e=>{
+    e.preventDefault(); e.stopPropagation();
+    const same=bubbleFor===b; closeBubble(); if(same) return;
+    bubble=document.createElement('div'); bubble.className='help-bubble'; bubble.setAttribute('role','tooltip'); bubble.textContent=HELP[id];
+    document.body.append(bubble); bubbleFor=b; b.setAttribute('aria-expanded','true');
+    const r=b.getBoundingClientRect(), w=Math.min(300,innerWidth-24);
+    bubble.style.width=w+'px';
+    bubble.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';
+    const h=bubble.offsetHeight, below=r.bottom+10+h<innerHeight-12;
+    bubble.style.top=(below?r.bottom+10:r.top-10-h)+'px';
+    bubble.style.setProperty('--ax',(r.left+r.width/2-parseFloat(bubble.style.left))+'px');
+    bubble.dataset.pos=below?'below':'above';
+  };
   return b;
 }
 function updateOptions() {
@@ -186,17 +201,16 @@ function updateOptions() {
         b.onclick=()=>set({o:{...state.o,[id]:key}});
         grid.append(b);
       }
-      if (HELP[id]) { const note=document.createElement('p'); note.className='help-note'; note.hidden=true; note.textContent=HELP[id]; head.append(helpButton(id,note)); box.append(head,note,grid); return [box]; }
+      if (HELP[id]) head.append(helpButton(id));
       box.append(head,grid); return [box];
     }
     const label=document.createElement('label'), el=document.createElement('select');
-    let extra=null;
-    if (HELP[id]) { const note=document.createElement('p'); note.className='help-note'; note.hidden=true; note.textContent=HELP[id]; label.append(title,helpButton(id,note),el); extra=note; } else label.append(title,el);
+    label.append(title,el); if (HELP[id]) { label.classList.add('has-help'); label.append(helpButton(id)); }
     el.id=id;
     for(const [key,text] of pairs) el.add(new Option(text,key));
     el.value=state.o[id];
     el.onchange=()=>set({o:{...state.o,[id]:el.value}});
-    return extra ? [label,extra] : [label];
+    return [label];
   }));
   if (focus && $('opts').contains($(focus))) $(focus).focus({preventScroll:true});
 }
@@ -236,6 +250,25 @@ function updateUI(techChanged,optsChanged) {
   $('mode-label').textContent=state.mode==='auto' ? 'Automaticky' : $('quality').selectedOptions[0].textContent;
 }
 
+let opened=0;
+$('contact').onsubmit=async e=>{
+  e.preventDefault();
+  const f=e.target, st=$('formstatus'), btn=$('send');
+  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim())) { st.className='err'; st.textContent='Vyplňte prosím jméno a telefon.'; return; }
+  btn.disabled=true; st.className=''; st.textContent='Odesílám…';
+  try {
+    const fd=new FormData(f), url=serialize();
+    fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.shade['data-name']);
+    fd.set('detail',[...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · '));
+    fd.set('link',url.href); fd.set('opened',String(opened));
+    const shot=await view?.snapshot?.().catch(()=>null); if (shot) fd.set('photo',shot,'mistnost.jpg');
+    const r=await fetch('poptavka.php',{method:'POST',body:fd});
+    const j=await r.json().catch(()=>({}));
+    if (!r.ok || !j.ok) throw Error(j.error||'chyba');
+    st.className='ok'; st.textContent='Děkujeme, poptávka je odeslaná. Brzy se vám ozveme.'; f.reset();
+  } catch(err) { st.className='err'; st.textContent='Odeslání se nepovedlo. Zavolejte nám prosím na +420 774 927 182.'; }
+  btn.disabled=false;
+};
 function share(quote) {
   const detail = [techniques[state.tech][0],selection.shade['data-name'],
     ...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · ');
@@ -244,15 +277,9 @@ function share(quote) {
   $('dialog-title').textContent=quote?'Nezávazná poptávka':'Sdílet výběr';
   $('summary').textContent=detail;
   $('url').value=url.href;
-  $('contact').hidden=!quote;
+  $('contact').hidden=!quote; $('formstatus').textContent=''; $('formstatus').className=''; opened=Date.now();
   $('link-wrap').hidden=$('copy').hidden=quote && local;
   $('copied').textContent=local && !quote?'Místní odkaz funguje jen na tomto počítači.':'';
-  const email=new URL('mailto:info@trimistri.cz');
-  const body=['Dobrý den,','','mám zájem o nacenění této stěrky ze showroomu.',detail];
-  if (!local) body.push(url.href);
-  body.push('','Plocha v m²','Obec','','Děkuji.');
-  email.search='subject='+encodeURIComponent('Poptávka stěrky – '+selection.shade['data-name'])+'&body='+encodeURIComponent(body.join('\n'));
-  $('email').href=email.href;
   $('dialog').showModal();
 }
 
@@ -349,7 +376,7 @@ function set(changes) {
   return requestPaint();
 }
 try {
-  const result=await fetch('./data/odstiny.json');
+  const result=await fetch('./data/odstiny.json?v=20261216');
   if(!result.ok) throw Error('odstiny.json');
   normalize=catalog(await result.json());
   initControls();

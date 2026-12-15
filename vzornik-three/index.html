@@ -66,11 +66,18 @@
     <p id="summary"></p>
     <label id="link-wrap">Odkaz na výběr<input id="url" readonly></label>
     <button id="copy" class="action"><span data-icon="copy"></span>Kopírovat odkaz</button>
-    <div id="contact">
-      <p>Výběr přidáme do rozepsaného e-mailu. Doplňte prosím plochu v m² a obec.</p>
-      <a id="email" class="primary">Připravit e-mail <span data-icon="arrow"></span></a>
+    <form id="contact" novalidate>
+      <p>Vyplňte kontakt a my se vám ozveme. Vybraná stěrka a snímek místnosti se přiloží automaticky.</p>
+      <label>Jméno a příjmení<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+      <label>E-mail (nepovinný)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+      <label>Obec realizace<input name="city" autocomplete="address-level2" maxlength="120"></label>
+      <label>Poznámka, např. plocha v m² (nepovinné)<input name="message" maxlength="1000"></label>
+      <input name="hp_field_x92" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="primary" id="send" type="submit">Odeslat poptávku <span data-icon="arrow"></span></button>
+      <p id="formstatus" role="status"></p>
       <div class="contacts"><a href="tel:+420774927182">+420 774 927 182</a><a href="mailto:info@trimistri.cz">info@trimistri.cz</a></div>
-    </div>
+    </form>
     <p id="copied" role="status"></p>
   </dialog>
   <noscript>Pro výběr povrchu zapněte JavaScript nebo nám zavolejte na +420 774 927 182.</noscript>

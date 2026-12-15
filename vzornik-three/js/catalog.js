@@ -43,7 +43,7 @@ export function catalog(data) {
       if (values.provedenim === '7') { /* Honza 15. 12.: mramorový efekt, barvy základu, ostrovů a žilek volí zákazník */
         const pal = def => [...data.sw.marmorino].sort((a,b)=>(b['data-color']===def)-(a['data-color']===def)).map(x=>[x['data-color'],x['data-name']]);
         add('mramor0','Barva základu',pal('#5f6161'));
-        add('mramor1','Barva ostrovů',pal('#7e6b63'));
+        add('mramor1','Barva ostrovů',pal('#5f6161'));
         add('mramor2','Barva žilek',metal);
       }
       if (values.provedenim === '6') {

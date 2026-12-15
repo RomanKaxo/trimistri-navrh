@@ -261,5 +261,6 @@ export function viewer(canvas, failed) {
     if (!renderer.getContext().isContextLost()) renderer.resetState();
     renderer.dispose();
   }
-  return {update, move, invalidate, dispose, get scene(){return current;}};
+  function snapshot() { current.render(); return new Promise(done=>canvas.toBlob(done,'image/jpeg',.82)); }
+  return {update, move, invalidate, dispose, snapshot, get scene(){return current;}};
 }
