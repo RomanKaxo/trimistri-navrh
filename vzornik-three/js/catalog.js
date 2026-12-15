@@ -14,6 +14,8 @@ const metal = [
   ['#b8704c','Měděná'],['#94764e','Bronzová'],['#6e4a32','Antická hnědá'],['#6f9484','Měděnka'],
   ['#6c7075','Grafitová'],['#3d3a38','Černá']
 ];
+/* Jakub 15. 12.: výchozí odstíny technik (Encanto ORO 12, růžové Ottocento, šedý beton, štuk v lesku) */
+const defaults = { encanto:'tmhnsy7', seta:'tmjtyms', beton:'tm25rah', stuk:'tm6val9' };
 export function catalog(data) {
   /* Shabby: druhý odstín musí být vidět, proto výchozí volíme výrazně světlejší (u světlých tmavší) z téže karty. */
   const rgb = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16));
@@ -31,7 +33,7 @@ export function catalog(data) {
       values[id] = choice[0];
       inputs.push({id,title,pairs,label:choice[1]});
     }
-    if (tech === 'stuk') add('stukpovrch','Povrch'); /* Honza: jen dvě provedení, mat a lesk; kresba Venezia */
+    if (tech === 'stuk') add('stukpovrch','Povrch',[...data.ex.stukpovrch].sort((x,y)=>(y.value==='2')-(x.value==='2')).map(x=>[x.value,x['data-name'].replace(/^(efekt|povrch) /i,'')])); /* Honza: jen dvě provedení, mat a lesk; kresba Venezia */
     if (tech === 'seta') add('setaefekt','Efekt');
     if (tech === 'travertino') add('provedeni','Provedení', [
       ['2','Hrubší'],['4','Jemnější'],['3','Hladké'],['1','Kartáčované svisle'],['0','Kartáčované vodorovně']
@@ -64,7 +66,7 @@ export function catalog(data) {
     if (!Object.hasOwn(lights,s.light)) s.light = '';
     if (!['auto','lite','fine'].includes(s.mode)) s.mode='auto';
     const list = data.sw[s.tech];
-    const shade = list.find(sh=>sh.value === s.shade) || list[0];
+    const shade = list.find(sh=>sh.value === s.shade) || list.find(sh=>sh.value === defaults[s.tech]) || list[0];
     s.shade=shade.value;
     const {inputs,values} = options(s.tech,s.o||{},shade);
     s.o=values;
