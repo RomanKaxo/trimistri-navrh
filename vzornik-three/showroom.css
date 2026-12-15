@@ -182,3 +182,5 @@ body.large .stage{height:100%}body.large .room-strip,body.large aside,body.large
 #traits li{display:flex;align-items:center;gap:6px}
 #traits svg{width:17px;height:17px;flex:none;color:var(--gold)}
 #wet{margin:-8px 0 17px;font-size:12.5px;line-height:1.45;color:var(--sub)}
+.bottom .advice{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--sub);text-align:center}.bottom .advice a{color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){.bottom .advice{font-size:11px;margin-top:5px}}
