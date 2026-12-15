@@ -531,7 +531,8 @@ void main() {`)
   if (uPh.x > 0.) { vec2 ps = (phS.rg - .5) * 2. * uPh.y; normal = normalize(normal + tbn[0] * ps.x + tbn[1] * ps.y); }
   #endif`);
   };
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), wallMat); wall.position.set(0, H / 2, 0); wall.receiveShadow = true; scene.add(wall);
+  /* Honza + Jakub 15. 12.: v krbu je stěrka jen na samotném krbu, stěna zůstává hladká bílá */
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(W, H), R === ROOMS.krb ? new THREE.MeshStandardMaterial({ color: 0xe9e6e0, roughness: 0.95 }) : wallMat); wall.position.set(0, H / 2, 0); wall.receiveShadow = true; scene.add(wall);
   box(white, W + 2 * t, H, t, 0, H / 2, -t / 2 - 0.002);
 
   const [{ floor: floorTex, art: artT, rug: rugT, items, interior, visibility, reflections }, passes] = await Promise.all([assets, ao]);
