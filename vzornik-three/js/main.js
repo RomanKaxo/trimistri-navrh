@@ -171,9 +171,8 @@ addEventListener('keydown',e=>{ if(e.key==='Escape') closeBubble(); });
 function helpButton(id) {
   const b=document.createElement('button');
   b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení'); b.setAttribute('aria-expanded','false');
-  b.onclick=e=>{
-    e.preventDefault(); e.stopPropagation();
-    const same=bubbleFor===b; closeBubble(); if(same) return;
+  const show=()=>{
+    closeBubble();
     bubble=document.createElement('div'); bubble.className='help-bubble'; bubble.setAttribute('role','tooltip'); bubble.textContent=HELP[id];
     document.body.append(bubble); bubbleFor=b; b.setAttribute('aria-expanded','true');
     const r=b.getBoundingClientRect(), w=Math.min(300,innerWidth-24);
@@ -184,6 +183,10 @@ function helpButton(id) {
     bubble.style.setProperty('--ax',(r.left+r.width/2-parseFloat(bubble.style.left))+'px');
     bubble.dataset.pos=below?'below':'above';
   };
+  /* Jakub 15. 12.: myší se bublina ukáže při najetí a sama zmizí po odjetí; dotykem se přepíná klikem */
+  b.onpointerenter=e=>{ if (e.pointerType==='mouse') show(); };
+  b.onpointerleave=e=>{ if (e.pointerType==='mouse') closeBubble(); };
+  b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); if (bubbleFor===b && e.detail!==0 && matchMedia('(hover:none)').matches===false) return; if (bubbleFor===b) closeBubble(); else show(); };
   return b;
 }
 function updateOptions() {
