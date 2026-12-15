@@ -163,6 +163,7 @@ const HELP={
   efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
   mramor2:'Barva žilek, které mramorový efekt protínají.'
 };
+const openPickers=new Set();
 let bubble=null, bubbleFor=null;
 function closeBubble() { bubble?.remove(); bubble=null; bubbleFor?.setAttribute('aria-expanded','false'); bubbleFor=null; }
 document.addEventListener('click',e=>{ if(bubble && !bubble.contains(e.target) && e.target!==bubbleFor) closeBubble(); });
@@ -198,9 +199,16 @@ function updateOptions() {
         b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.setAttribute('aria-label',title);
         b.setAttribute('aria-pressed',key===cur[0]); b.id=id+'-'+key.slice(1);
         if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
-        b.onclick=()=>set({o:{...state.o,[id]:key}});
+        b.onclick=()=>{ openPickers.delete(id); set({o:{...state.o,[id]:key}}); };
         grid.append(b);
       }
+      /* Jakub 15. 12.: dvě velké palety v panelu zachytávaly rolování, proto jsou sbalené za náhledem vybrané barvy */
+      const chip=document.createElement('button');
+      chip.type='button'; chip.className='cp-chip'; chip.style.backgroundColor=cur[0]; chip.setAttribute('aria-label',title+': změnit barvu');
+      chip.setAttribute('aria-expanded',String(openPickers.has(id)));
+      grid.hidden=!openPickers.has(id);
+      chip.onclick=()=>{ if (openPickers.has(id)) openPickers.delete(id); else openPickers.add(id); grid.hidden=!openPickers.has(id); chip.setAttribute('aria-expanded',String(!grid.hidden)); };
+      head.append(chip);
       if (HELP[id]) head.append(helpButton(id));
       box.append(head,grid); return [box];
     }
@@ -260,7 +268,7 @@ $('contact').onsubmit=async e=>{
     const fd=new FormData(f), url=serialize();
     fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.shade['data-name']);
     fd.set('detail',[...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · '));
-    fd.set('link',url.href); fd.set('opened',String(opened));
+    fd.set('sheen',({silver:'stříbrný',gold:'zlatý'})[selection.shade['data-sheen']]||String(selection.shade['data-sheen']||'')); fd.set('link',url.href); fd.set('opened',String(opened));
     const shot=await view?.snapshot?.().catch(()=>null); if (shot) fd.set('photo',shot,'mistnost.jpg');
     const r=await fetch('poptavka.php',{method:'POST',body:fd});
     const j=await r.json().catch(()=>({}));
