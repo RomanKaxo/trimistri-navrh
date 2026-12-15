@@ -159,6 +159,21 @@ function makeSwatches() {
 function updateOptions() {
   const focus=document.activeElement?.id;
   $('opts').replaceChildren(...selection.inputs.map(({id,title,pairs})=>{
+    if (pairs.every(([k])=>/^#[0-9a-f]{6}$/i.test(k))) { /* Jakub 15. 12.: u barev vždy vzorek barvy, ne jen kód */
+      const box=document.createElement('div'), head=document.createElement('div'), grid=document.createElement('div');
+      box.className='cp'; grid.className='cp-grid'; head.className='cp-head';
+      const cur=pairs.find(([k])=>k===state.o[id])||pairs[0];
+      head.append(title+': ',Object.assign(document.createElement('b'),{textContent:cur[1]}));
+      for(const [key,text] of pairs) {
+        const b=document.createElement('button'), rgb=parseInt(key.slice(1),16);
+        b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.title=text; b.setAttribute('aria-label',title+' '+text);
+        b.setAttribute('aria-pressed',key===cur[0]); b.id=id+'-'+key.slice(1);
+        if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
+        b.onclick=()=>set({o:{...state.o,[id]:key}});
+        grid.append(b);
+      }
+      box.append(head,grid); return box;
+    }
     const label=document.createElement('label'), el=document.createElement('select');
     label.append(title,el); el.id=id;
     for(const [key,text] of pairs) el.add(new Option(text,key));
