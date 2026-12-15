@@ -29,6 +29,8 @@
         <canvas id="c" tabindex="0" aria-label="3D místnost. Šipkami otáčíte, plus a minus mění přiblížení."></canvas>
         <div class="light" id="light" role="group" aria-label="Osvětlení"></div>
         <button id="full" class="float" title="Zvětšit náhled" aria-label="Zvětšit náhled" aria-pressed="false" data-icon="expand"></button>
+        <button id="compare" class="float" aria-pressed="false" disabled>Porovnat</button>
+        <div id="cmp" hidden><img alt="První varianta"><i></i><b>Varianta A</b><b>Varianta B</b><input type="range" min="0" max="100" value="50" aria-label="Porovnání dvou variant"></div>
         <div id="tools">
           <button title="Oddálit" aria-label="Oddálit" data-icon="minus" id="minus"></button>
           <button title="Přiblížit" aria-label="Přiblížit" data-icon="plus" id="plus"></button>

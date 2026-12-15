@@ -116,6 +116,22 @@ function initControls() {
   $('c').addEventListener('webglcontextrestored',()=>{
     lost=false; limited=false; requestPaint();
   });
+  $('compare').onclick=async()=>{
+    if (!$('cmp').hidden) return stopCompare();
+    const shot=await view?.snapshot?.().catch(()=>null);
+    if (!shot) return;
+    closeBubble();
+    const img=$('cmp').querySelector('img');
+    img.src=URL.createObjectURL(shot); await img.decode().catch(()=>{});
+    const range=$('cmp').querySelector('input');
+    range.value=50; range.oninput();
+    $('cmp').hidden=false; $('stage').classList.add('comparing'); img.dataset.h=$('stage').clientHeight;
+    $('compare').setAttribute('aria-pressed','true'); $('compare').textContent='Ukončit porovnání';
+  };
+  $('cmp').querySelector('input').oninput=function(){ $('cmp').style.setProperty('--x',this.value+'%'); };
+  /* jen když se náhled opravdu změnil; lišta prohlížeče v mobilu jinak porovnání zbytečně zavírá */
+  addEventListener('resize',()=>{ const i=$('cmp').querySelector('img'), r=$('stage'); if (!$('cmp').hidden && (i.clientWidth!==r.clientWidth || i.dataset.h!=r.clientHeight)) stopCompare(); });
+  $('full').addEventListener('click',stopCompare);
   $('quote').onclick=()=>share(true);
   $('share').onclick=()=>share(false);
   $('close').onclick=()=>$('dialog').close();
@@ -127,7 +143,7 @@ function initControls() {
       $('url').select(); $('copied').textContent='Zkopírujte označený odkaz.';
     }
   };
-  $('share').disabled=$('quote').disabled=false;
+  $('share').disabled=$('quote').disabled=$('compare').disabled=false;
 }
 
 const fold = text=>text.toLowerCase().replace(/[-\s]/g,'');
@@ -166,7 +182,8 @@ function makeSwatches() {
     b.onclick=()=>set({shade:sh.value});
     return b;
   };
-  $('shades').replaceChildren(...(special.length ? [label('Speciální odstíny'),...special.map(swatch),label('Další odstíny')] : []),
+  function specialLabel() { const s=label('Speciální odstíny'); s.append(helpButton('special')); return s; }
+  $('shades').replaceChildren(...(special.length ? [specialLabel(),...special.map(swatch),label('Další odstíny')] : []),
     ...rest.map((sh,i)=>swatch(sh,i+special.length)));
   openShades(false);
   filter();
@@ -178,7 +195,8 @@ const HELP={
   efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
   mramor0:'Hlavní barva stěny, na které mramor vznikne.',
   mramor1:'Barva velkých ostrůvků a mraků, které se na základu objeví.',
-  mramor2:'Barva žilek, které mramorový efekt protínají.'
+  mramor2:'Barva žilek, které mramorový efekt protínají.',
+  special:'Tyhle odstíny se lesknou a mění barvu podle toho, z jakého úhlu se díváte.'
 };
 const openPickers=new Set();
 let bubble=null, bubbleFor=null;
@@ -385,7 +403,15 @@ function requestPaint() {
 }
 /* Honza 15. 12.: v koupelně jen techniky vhodné do vlhka (bez štuku, Encanta a Ottocenta). */
 const notForBath=['stuk','encanto','seta'];
+/* Jakub 15. 12.: porovnání dvou variant. Vlevo snímek první, vpravo živá místnost s novým výběrem. */
+function stopCompare() {
+  if ($('cmp').hidden) return;
+  $('cmp').hidden=true; $('stage').classList.remove('comparing');
+  URL.revokeObjectURL($('cmp').querySelector('img').src);
+  $('compare').setAttribute('aria-pressed','false'); $('compare').textContent='Porovnat';
+}
 function set(changes) {
+  if (changes.room!==undefined && changes.room!==state.room) stopCompare();
   /* Jakub + Honza 15. 12.: po kliknutí na Krb se rovnou ukáže Encanto */
   if (changes.room==='krb' && state.room!=='krb' && changes.tech===undefined) changes={...changes,tech:'encanto'};
   if ((changes.room??state.room)==='koupelna' && notForBath.includes(changes.tech??state.tech)) changes={...changes,tech:'beton'};
