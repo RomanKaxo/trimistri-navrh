@@ -299,6 +299,8 @@ function requestPaint() {
 /* Honza 15. 12.: v koupelně jen techniky vhodné do vlhka (bez štuku, Encanta a Ottocenta). */
 const notForBath=['stuk','encanto','seta'];
 function set(changes) {
+  /* Jakub + Honza 15. 12.: po kliknutí na Krb se rovnou ukáže Encanto */
+  if (changes.room==='krb' && state.room!=='krb' && changes.tech===undefined) changes={...changes,tech:'encanto'};
   if ((changes.room??state.room)==='koupelna' && notForBath.includes(changes.tech??state.tech)) changes={...changes,tech:'beton'};
   const techChanged=changes.tech!==undefined && changes.tech!==state.tech;
   if (techChanged) {
