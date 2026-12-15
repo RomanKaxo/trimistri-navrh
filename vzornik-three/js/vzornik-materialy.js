@@ -102,10 +102,11 @@ void surf(vec2 p,out S s){
    float wv=.0013,we=max(wv,uFp*.9);
    sc=max(sc,(1.-smoothstep(0.,we,abs(y)))*min(1.,wv/we*1.5)*seg);}
  }else{ /* Milano: drobné různorodé plošky obtiskem plochy hladítka */
-  vec3 v1=voro(wp*21.+uSeed*9.),v2=voro(rot(.6)*wp*33.+7.);
+  vec3 v1=voro(wp*17.+uSeed*9.),v2=voro(rot(.6)*wp*33.+7.);
   float k2=step(.45,v2.z);
   t1=v1.z-.5;t2=(v2.z-.5)*k2;
   ln=(1.-smoothstep(0.,.09,v1.y-v1.x))*(1.-k2)+(1.-smoothstep(0.,.09,v2.y-v2.x))*k2;
+  ln*=smoothstep(.25,.55,noise(wp*9.+uSeed));
   float a=mix(v1.z,v2.z,k2)*6.283;d1=vec2(cos(a),sin(a));d2=d1;tk=.22;x1=vec4(sin(a*7.),cos(a*5.),0.,0.);x2=x1;
  }
  float cl=fbmA(wp+uSeed,2.1),md=fbmA(wp+5.,5.6),fi=fbmA(wp,14.);
@@ -242,7 +243,7 @@ void surf(vec2 p,out S s){
  if(uB.x>.5){ /* kovová úprava: kov v prohlubních a na okrajích zhutněných ploch, skvrny 3–15 cm */
   float pa=smoothstep(.46,.60,fbm(wp*7.5+11.)*.7+fbm(wp*19.+5.)*.3);
   float fl=smoothstep(.45,.62,noise(p*46.+5.))*.6+smoothstep(.5,.7,noise(p*210.+9.))*.4*vis(.004);
-  float ms=(dep*.8+halo*.6+pa*(.45+.55*fl))*(.35+.65*pa);
+  float ms=(dep*.8+halo*.6+pa*(.30+.37*fl)*(.45+.55*max(zone,halo)))*(.35+.65*pa);
   float fk=noise(p*300.+2.)*.6+noise(p*90.+8.)*.4;
   float mk=clamp(mix(ms,smoothstep(0.,.10,ms-.36+(fk-.5)*.55),vis(.0033)),0.,1.)*uB.y;
   s.m=mk;r=mix(r,.36+.16*noise(p*70.),mk);s.co=max(s.co,uB.z*.8);h-=pa*.03;}
@@ -333,7 +334,7 @@ void otLayer(vec2 p,float cs,vec2 sz,float sd,float vr,float soft,float rg,float
   float nA=noise(vec2(q.x*7.+r.x*30.,q.y*38.*fy+r.y*40.))*.6+noise(vec2(q.x*16.+r.y*30.,q.y*90.*fy+r.x*40.))*.4;
   float prof=pow(max(1.-u*u,0.),.3);
   float ed=abs(v)/max(prof,.03);
-  float tail=smoothstep(-.1,-1.,u);
+  float tail=1.-smoothstep(-1.,-.1,u);
   float mn=noise(q*9.+c*7.7)*.6+noise(q*21.+c*3.1)*.4;
   float val=1.-ed+(nA-.5)*rg*(1.+tail*1.3)+(mn-.5)*.75*rg-tail*.35*rg;
   float wd=mix(.5,.12,soft);wd=max(wd,1.6*uFp/hs.y);
@@ -386,11 +387,12 @@ void surf(vec2 p,out S s){
  otLayer(w,.5,vec2(.36,.2),5.+uSeed,vr,.1,.8,.75,.03,.6,a1,a2,Aa);
  otLayer(w+2.3,.26,vec2(.18,.09),23.,vr,.3,.9,.28,.02,.8,b1,b2,Ab);
  otLayer(w+5.1,.13,vec2(.11,.03),47.,vr,.5,1.,.15,.01,.8,c1,c2,Ac);
- /* skládání zdola nahoru: základ (střední lesk), velké tahy, střední (krytí .6), drobné (krytí .45) */
+ /* skládání zdola nahoru: základ (střední lesk), velké tahy, střední (krytí .6), drobné (krytí .32) */
  vec4 R1=a1+(1.-Aa)*vec4(.6,0.,0.,0.),R2=a2;
- float kb=.6*Ab,kc=.45*Ac;
+ const float topWeight=.32;
+ float kb=.6*Ab,kc=topWeight*Ac;
  R1=b1*.6+(1.-kb)*R1;R2=b2*.6+(1.-kb)*R2;
- R1=c1*.45+(1.-kc)*R1;R2=c2*.45+(1.-kc)*R2;
+ R1=c1*topWeight+(1.-kc)*R1;R2=c2*topWeight+(1.-kc)*R2;
  float G=clamp(R1.x,0.,1.),T=R1.y,tail=R1.w;
  float ang=.5*atan(R2.y,R2.x+1e-5),coh=min(1.,length(R2.xy));
  /* tah mírně mění tón (jen pár procent), ale hlavně lesk */
@@ -400,20 +402,23 @@ void surf(vec2 p,out S s){
   float sw=k1.x+.7*k2.x,cl=fbmA(p+uSeed,2.6);
   float cm=fbmA(p+uSeed+4.,6.);col*=1.+.34*sw+.97*cl+.44*cm;col=mix(col,vec3(lum(col))*1.18+.03,clamp(sw*.45,0.,.22));
   G=clamp(G+sw*.35,0.,1.);}
- float kov=mix(.08,.5,G);
- s.c=clamp(col/(1.-kov),0.,1.);
- s.m=kov;
- s.r=mix(.78,.42,G)+tail*.08;
+ float compensation=1.;
+ s.m=mix(.08,.5,G);
+ s.r=mix(.80,.38,G)+tail*.08;
  s.an=vec2(-sin(ang),cos(ang))*coh*(.12+.3*G);
  /* sametové střídání matu a lesku */
- if(vr<.5){float gl=smoothstep(.3,.75,G+.35*fbmA(p+uSeed+9.,3.));s.r=mix(.82,.27,gl);s.m=mix(.06,.55,gl);s.c=clamp(col/(1.-.6*s.m),0.,1.);}
+ if(vr<.5){float gl=smoothstep(.3,.75,G+.35*fbmA(p+uSeed+9.,3.));s.r=mix(.82,.27,gl);s.m=mix(.06,.55,gl);compensation=.6;}
  if(uA.x>1.5){vec2 k1=brush(w,.2,11.+uSeed),k2=brush(w+.07,.13,57.+uSeed);
   float t=k1.x*.7+k2.x*.5,cl=fbmA(p+uSeed,2.4);
   vec3 c7=b*(1.+.3*t+.45*cl);float gl=clamp(.5+t*.8+cl*.5,0.,1.);
   c7=mix(c7,vec3(lum(c7))*1.2+.03,.3*gl);
-  s.m=mix(.08,.5,gl);s.r=mix(.72,.3,gl);s.c=clamp(c7/(1.-.6*s.m),0.,1.);s.tl=R2.zw*.3;s.h=.03*t;s.an=vec2(0.);return;}
- s.tl=R2.zw;
- s.h=R1.z;}`;
+  s.m=mix(.08,.5,gl);s.r=mix(.72,.3,gl);col=c7;s.tl=R2.zw*.3;s.h=.03*t;s.an=vec2(0.);}
+ else{s.tl=R2.zw;s.h=R1.z;}
+ /* Kompenzace kovu nesmí přepálit nejsvětlejší kanál krémového odstínu. */
+ float peak=max(col.r,max(col.g,col.b));
+ float room=max(0.,1.-peak)/compensation;
+ s.m=mix(s.m,min(s.m,room),.55);
+ s.c=clamp(col/max(peak,1.-compensation*s.m),0.,1.);}`;
 
   /* Encanto: měkké oblaky perleti. uA.z = 0 zlato, 1 stříbro, 2 zlato na fialovém podkladu. */
   T.encanto = `

@@ -23,7 +23,7 @@ export function matState(sel) {
     if (fin[0]) metal(met);
   }
   else if (t === 'stuk') {
-    m.A = [+o.stukefekt || 0, +o.stukpovrch || 0, 0, 0]; m.hr = 0.08; m.ns = 0.08; m.coatR = [0.3, 0.24, 0.11, 0.18][m.A[1]];
+    m.A = [+o.stukefekt || 0, +o.stukpovrch || 0, 0, 0]; m.hr = 0.08; m.ns = 0.08; m.coatR = [0.3, 0.24, 0.09, 0.18][m.A[1]];
     if (m.A[1] === 3) metal(mixc(lc, [0.85, 0.85, 0.82], 0.6));
   } else if (t === 'marmorino') {
     m.A = [+(sel.prov ?? o.provedenim) || 0, sel.mix ? 1 : 0, 0, 0]; m.B = [fin[0], fin[1], fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
@@ -44,7 +44,7 @@ export function matState(sel) {
   } else if (t === 'magictouch') {
     const s = { gold: 1, matt: 2, pearl: 3 }[sel.sheen] || 0;
     m.A = [0, 0, s, 0]; m.hr = 0.8; m.ns = 0.5;
-    if (s === 1) metal(mixc(lc, lin([0.97, 0.82, 0.48]), 0.5)); else if (s === 3) metal(mixc(lc, [0.82, 0.82, 0.8], 0.45));
+    if (s === 1) metal(mixc(lc, lin([0.97, 0.82, 0.48]), 0.35)); else if (s === 3) metal(mixc(lc, [0.82, 0.82, 0.8], 0.45));
   } else throw new Error('Technika ' + t + ' zatím není v Three.js verzi');
   return m;
 }

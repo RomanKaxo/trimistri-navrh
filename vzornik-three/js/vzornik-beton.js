@@ -35,7 +35,7 @@ void surf(vec2 p,out S s){
  vec2 uv=uA*fw.x+uB*fw.y+uC*fw.z;
  float zb=noise(wp*1.3+uSeed*9.)*.7+noise(wp*3.1+6.)*.3;
  float rag=(noise(p*42.)-.5)*.1+(noise(p*105.)-.5)*.04*vis(.0095);
- float isl=max(smoothstep(.0,.014,zl*.8+zb*.2+rag-.672),smoothstep(.0,.014,zs*.74+zb*.26+rag-.715));
+ float isl=max(smoothstep(.0,.03,zl*.8+zb*.2+rag-.672),smoothstep(.0,.03,zs*.74+zb*.26+rag-.715));
  float cr=noise(p*190.)*.5+noise(p*105.+3.)*.5;
  float pit=smoothstep(.72,.8,noise(p*140.+7.))*isl;
  float sk=dot(vec3(noise(vec2(uA.x*2.2,uA.y*15.)+4.),noise(vec2(uB.x*2.2,uB.y*15.)+8.),noise(vec2(uC.x*2.2,uC.y*15.)+2.)),fw)-.5;
@@ -46,12 +46,12 @@ void surf(vec2 p,out S s){
  vec3 c=tint(b,v);
  float itn=mix(.9,1.2,1.-smoothstep(.12,.6,lb));
  c*=mix(1.,itn*(1.+(cr-.5)*.4)*(1.-pit*.18),isl)-pr*.14;
- c+=isl*(1.-smoothstep(.1,.5,lb))*(.045+(cr-.5)*.05);
+ c+=isl*(1.-smoothstep(.1,.5,lb))*(.025+(cr-.5)*.05);
  float pol=smoothstep(.45,.75,fbmA(wp+9.,3.2)+.5);
  c*=1.+pol*(1.-e2)*.02;
  s.c=c;
  s.r=clamp(.88-pol*(1.-e2)*.22-tone*.06+isl*.1,.5,1.);
- s.h=(tone*.14+fi*.07+sk*.05+ln*.05+isl*(.34+(cr-.5)*.4-pit*.1)+smoothstep(.7,1.,e1)*.05-pr*.16);
+ s.h=(tone*.14+fi*.07+sk*.05+ln*.05+isl*(.25+(cr-.5)*.4-pit*.1)+smoothstep(.7,1.,e1)*.05-pr*.16);
  s.cav=clamp(pr*.7+isl*pit*.6,0.,1.);
 }
 `;
@@ -70,7 +70,10 @@ void surf(vec2 p,out S s){
  float gN=noise(vec2(pp.x*1.6+fbm(pp*vec2(.6,2.))*2.,q.y*lf+fbm(pp*vec2(.4,9.))*3.));
  float gD=smoothstep(.52,.82,gN)*(.55+.45*noise(vec2(pp.x*2.2,q.y*7.)));
  float gL=(1.-smoothstep(.22,.42,gN))*.5;
- pore*=mix(mix(1.9,1.,br),.12,sm);gD*=br;gL*=br;
+ pore*=mix(mix(1.9,1.,br),.12,sm);
+ /* Zahlazení přeruší světlou i tmavou stranu rýh ve stejném místě. */
+ float brush=br*mix(.25,1.,smoothstep(.43,.70,noise(vec2(pp.x*3.6,q.y*8.)+uSeed)));
+ gD*=brush;gL*=brush;
  col*=1.-pore*.22;col*=1.-gD*.34+gL*.16;
  h=(lay-.5)*mix(.2,.04,sm)-pore*mix(.24,.1,br)-gD*.45+gL*.25;gl=mix(.1,.35,sm);
  if(uA.w>.5){ /* strukturu dodá fotka skutečného vzorku (detailní mapa); tady jen klidné tónování plochy */
@@ -95,7 +98,9 @@ void surf(vec2 p,out S s){
  /* Patina v pórech a ve vrstvách. Odlesk se řídí osvětlením a úhlem kamery. */
  if(uB.x>.5){
   float cloud=fbm(p*1.6+uSeed*2.),fleck=fbm(p*6.5+cloud*2.);
-  float mask=clamp(smoothstep(.42,.72,cloud*.65+fleck*.45)+smoothstep(.02,.16,-h),0.,1.);
+  float patina=smoothstep(.42,.72,cloud*.65+fleck*.45);
+  float depth=smoothstep(.02,.16,-h);
+  float mask=clamp(br>.5 ? .24*patina+brush*depth : patina*mix(1.,.35,sm)+depth,0.,1.);
   s.c*=1.+(cloud-.5)*.35;
   s.m=mask*uB.y;
   s.r=mix(s.r,.32+.14*noise(p*70.),s.m);

@@ -228,7 +228,7 @@ async function render() {
   const sel={...state, lite, level:level(), probe:probing && state.mode==='auto',
     adapt:state.mode==='auto' && !forced ? adapt : null, obsolete:()=>pending || lost,
     ao:!lite && (state.mode==='fine' || query.get('ao')==='1'),
-    color:selection.color, color2:selection.color2,sheen:selection.sheen,hi:selection.shade['data-hi'],lo:selection.shade['data-lo']};
+    color:selection.color, color2:selection.color2,...(selection.marble?{prov:4,mix:true,mixCol:selection.marble}:{}),sheen:selection.sheen,hi:selection.shade['data-hi'],lo:selection.shade['data-lo']};
   const started=performance.now();
   if (!view && !limited && !lost) {
     // Don't transfer Three.js or GLBs to a browser without a WebGL 2 context.
@@ -281,7 +281,10 @@ function requestPaint() {
   if (!work) work=Promise.resolve().then(flush);
   return work;
 }
+/* Honza 15. 12.: v koupelně jen techniky vhodné do vlhka (bez štuku, Encanta a Ottocenta). */
+const notForBath=['stuk','encanto','seta'];
 function set(changes) {
+  if ((changes.room??state.room)==='koupelna' && notForBath.includes(changes.tech??state.tech)) changes={...changes,tech:'beton'};
   const techChanged=changes.tech!==undefined && changes.tech!==state.tech;
   if (techChanged) {
     memo.set(state.tech,{o:state.o,shade:state.shade});
@@ -289,6 +292,7 @@ function set(changes) {
   }
   Object.assign(state,changes);
   selection=normalize(state);
+  for(const b of $('tech').children) b.hidden=state.room==='koupelna' && notForBath.includes(b.dataset.id);
   state.res=resolution();
   updateUI(techChanged || !$('shades').children.length,!!changes.o);
   const link=serialize();
