@@ -7,7 +7,7 @@ export const techniques = {
   travertino:['Travertino','Stěrka s póry a žilkami jako přírodní kámen pro stěny s kamenným vzhledem.',['Kámen s póry', 'Obývák, krb, schodiště', 'Do koupelny s ochranným nátěrem']],
   seta:['Ottocento','Sametový povrch s lesklými a matnými místy podle světla pro luxusní dojem.',['Sametový lesk', 'Ložnice, jídelna', '']],
   encanto:['Encanto','Dekorativní barva s kovovými odlesky pro stěny, které hrají ve světle.',['Kovové odlesky', 'Obývák, ložnice', '']],
-  magictouch:['Magictouch','Sametová stěrka s jemným třpytem pro měkký a živý vzhled stěny.',['Kov, perleť nebo mat', 'Výrazná stěna, kuchyň', 'Do koupelny s ochranným nátěrem']]
+  magictouch:['Magictouch','Sametová stěrka s jemným třpytem pro měkký a živý vzhled stěny.',['Kov nebo perleť', 'Výrazná stěna, kuchyň', 'Do koupelny s ochranným nátěrem']]
 };
 const metal = [
   ['#c8963a','Zlatá'],['#d8c39a','Šampaňská'],['#c4c6c9','Stříbrná'],['#ece6da','Perleťová'],

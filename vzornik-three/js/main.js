@@ -405,7 +405,7 @@ function set(changes) {
   return requestPaint();
 }
 try {
-  const result=await fetch('./data/odstiny.json?v=20261223');
+  const result=await fetch('./data/odstiny.json?v=20261225');
   if(!result.ok) throw Error('odstiny.json');
   normalize=catalog(await result.json());
   initControls();
