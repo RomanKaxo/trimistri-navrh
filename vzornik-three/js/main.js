@@ -161,6 +161,8 @@ const HELP={
   uprava:'Metalická úprava přidá stěrce kovový lesk, který zvýrazní její strukturu. Hodí se na efektní stěnu.',
   kov:'Barva kovového lesku. Podle ní stěna v bočním světle „hraje“.',
   efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
+  mramor0:'Hlavní barva stěny, na které mramor vznikne.',
+  mramor1:'Barva velkých ostrůvků a mraků, které se na základu objeví.',
   mramor2:'Barva žilek, které mramorový efekt protínají.'
 };
 const openPickers=new Set();
@@ -190,6 +192,7 @@ function helpButton(id) {
   return b;
 }
 function updateOptions() {
+  for (const el of [document.querySelector('.shade-title'),$('shades')]) el.hidden=!!selection.marble; /* Jakub 15. 12.: u vlastních barev mramoru je spodní odstín zbytečný */
   const focus=document.activeElement?.id;
   $('opts').replaceChildren(...selection.inputs.flatMap(({id,title,pairs})=>{
     if (pairs.every(([k])=>/^#[0-9a-f]{6}$/i.test(k))) { /* Jakub 15. 12.: u barev vždy vzorek barvy, ne jen kód */
