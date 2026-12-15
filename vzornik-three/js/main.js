@@ -202,9 +202,18 @@ function updateUI(techChanged,optsChanged) {
     }
   }
   const wet=['koupelna','kuchyn'].includes(state.room);
-  $('desc').textContent=wet ?
-    (['stuk','encanto','seta'].includes(state.tech) ? 'Pouze ukázka vzhledu. Pro tuto místnost doporučujeme vybrat jinou techniku.' : 'Vhodnost pro vlhké prostředí a ochranný nátěr ověříme podle podkladu.') :
-    techniques[state.tech][1];
+  const [,about,traits=[]]=techniques[state.tech];
+  $('desc').textContent=about;
+  $('traits').replaceChildren(...['vzhled','kam','voda'].flatMap((name,i)=>{
+    if (!traits[i]) return [];
+    const item=document.createElement('li');
+    item.append(icon(name),traits[i]);
+    return [item];
+  }));
+  $('wet').hidden=!wet;
+  $('wet').textContent=['stuk','encanto','seta'].includes(state.tech) ?
+    'Pouze ukázka vzhledu. Pro tuto místnost doporučujeme vybrat jinou techniku.' :
+    'Vhodnost pro vlhké prostředí a ochranný nátěr ověříme podle podkladu.';
   $('shname').textContent=selection.shade['data-name'];
   $('quality').value=state.mode;
   $('mode-label').textContent=state.mode==='auto' ? 'Automaticky' : $('quality').selectedOptions[0].textContent;

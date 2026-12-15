@@ -176,3 +176,9 @@ body.large .stage{height:100%}body.large .room-strip,body.large aside,body.large
 
 .note.advice{margin-top:8px;font-weight:550}.note.advice a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .note.advice a{white-space:nowrap}
+
+#desc{margin-bottom:9px}
+#traits{list-style:none;margin:0 0 17px;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+#traits li{display:flex;align-items:center;gap:6px}
+#traits svg{width:17px;height:17px;flex:none;color:var(--gold)}
+#wet{margin:-8px 0 17px;font-size:12.5px;line-height:1.45;color:var(--sub)}

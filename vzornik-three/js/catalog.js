@@ -1,13 +1,13 @@
 export const rooms = { obyvak:'Obývák', loznice:'Ložnice', kuchyn:'Kuchyň', krb:'Krb', koupelna:'Koupelna', detsky:'Dětský pokoj', predsin:'Předsíň' };
 export const lights = { '':'Den', vecer:'Večer', noc:'Noc' };
 export const techniques = {
-  beton:['Betonová stěrka','Stěrka s jemnou kresbou pohledového betonu pro moderní stěny.'],
-  stuk:['Benátský štuk','Hladký vápenný povrch s jemným leskem pro elegantní stěny.'],
-  marmorino:['Marmorino','Vápenná stěrka s mramorovým zrnem pro hladké i strukturované stěny.'],
-  travertino:['Travertino','Stěrka s póry a žilkami jako přírodní kámen pro stěny s kamenným vzhledem.'],
-  seta:['Ottocento','Sametový povrch s lesklými a matnými místy podle světla pro luxusní dojem.'],
-  encanto:['Encanto','Dekorativní barva s kovovými odlesky pro stěny, které hrají ve světle.'],
-  magictouch:['Magictouch','Sametová stěrka s jemným třpytem pro měkký a živý vzhled stěny.']
+  beton:['Betonová stěrka','Stěrka s jemnou kresbou pohledového betonu pro moderní stěny.',['Vzhled betonu', 'Obývák, kuchyň, chodba', 'Do koupelny po posouzení']],
+  stuk:['Benátský štuk','Hladký vápenný povrch s jemným leskem pro elegantní stěny.',['Leštěný povrch', 'Obývák, jídelna, hala', '']],
+  marmorino:['Marmorino','Vápenná stěrka s mramorovým zrnem pro hladké i strukturované stěny.',['Vzhled mramoru', 'Obývák, ložnice, kuchyň', 'Do koupelny s ochranným nátěrem']],
+  travertino:['Travertino','Stěrka s póry a žilkami jako přírodní kámen pro stěny s kamenným vzhledem.',['Kámen s póry', 'Obývák, krb, schodiště', 'Do koupelny s ochranným nátěrem']],
+  seta:['Ottocento','Sametový povrch s lesklými a matnými místy podle světla pro luxusní dojem.',['Sametový lesk', 'Ložnice, jídelna', '']],
+  encanto:['Encanto','Dekorativní barva s kovovými odlesky pro stěny, které hrají ve světle.',['Kovové odlesky', 'Obývák, ložnice', '']],
+  magictouch:['Magictouch','Sametová stěrka s jemným třpytem pro měkký a živý vzhled stěny.',['Kov, perleť nebo mat', 'Výrazná stěna, kuchyň', 'Do koupelny s ochranným nátěrem']]
 };
 const metal = [
   ['#c8963a','Zlatá'],['#d8c39a','Šampaňská'],['#c4c6c9','Stříbrná'],['#ece6da','Perleťová'],
