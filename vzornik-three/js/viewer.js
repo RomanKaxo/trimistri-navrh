@@ -170,6 +170,7 @@ export function viewer(canvas, failed) {
     if (pending.length) await Promise.all(pending);
     if (cancelled()) return;
     const m = matState(sel);
+    current.wallMat.userData.flip.value = sel.tech !== 'encanto' ? 0 : sel.sheen === 'dab' ? 1 : String(sel.color).toLowerCase() === '#c3d8dd' ? 2 : 0;
     // jemné zrno marmorina (1-3 mm) je pod rozlišením pečené mapy; dokreslí ho detailová textura, jen u této techniky silněji
     // (Lucido je leštěné, Fine jemné; zrno dostane jen zbytek provedení)
     Object.assign(current.wallMat.userData.detail, { amp: sel.tech === 'marmorino' ? [0.0013, 0.0011, 0.0011, 0.0013, 0.0009, 0.00035, 0.0013][m.A[0]] ?? 0.0013 : 0.00032, rough: 0.22 });

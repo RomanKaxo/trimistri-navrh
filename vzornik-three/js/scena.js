@@ -483,7 +483,18 @@ export async function createScene(canvas, opts = {}) {
   wallMat.userData.detail = { amp: 0.00032, rough: 0.22 };
   /* fotka skutečného vzorku: k = (síla kresby, síla reliéfu, drsnost plotny, drsnost kráterů), tile = počet dlaždic přes stěnu */
   wallMat.userData.photo = { tex: null, rough: null, k: new THREE.Vector4(0, 0, .6, .95), k2: new THREE.Vector2(1, 0), k3: new THREE.Vector4(0, .5, 1, 0), tile: new THREE.Vector2(1, 1) };
+  /* Honza 15. 12.: speciální odstíny Encanta mění barvu podle toho, zda se díváte zleva, nebo zprava (0 ne, 1 ORO 12, 2 GOLD 07) */
+  wallMat.userData.flip = { value: 0 };
   wallMat.onBeforeCompile = sh => {
+    sh.uniforms.uFlip = wallMat.userData.flip;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  if (uFlip > 0.) {
+    /* zepředu zůstává schválená barva, posun přibývá až natočením do stran */
+    float side = smoothstep(-.32, .32, dot(normalize(vViewPosition), normalize(mat3(viewMatrix) * vec3(1., 0., 0.)))) * 2. - 1.;
+    vec3 tl = uFlip < 1.5 ? vec3(.82, .68, 1.5) : vec3(.55, 1.12, 1.3);
+    vec3 tr = uFlip < 1.5 ? vec3(1.45, .98, .5) : vec3(1.36, 1.04, .5);
+    diffuseColor.rgb = mix(diffuseColor.rgb, dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)) * (side < 0. ? tl : tr), .78 * abs(side));
+  }`).replace('void main() {', 'uniform float uFlip;\nvoid main() {');
     sh.uniforms.uDetail = { value: detail }; sh.uniforms.uDS = { value: new THREE.Vector2(W / 0.3, H / 0.3) };
     const ph = wallMat.userData.photo;
     sh.uniforms.uPhoto = { get value() { return ph.tex; } }; sh.uniforms.uPhotoR = { get value() { return ph.rough; } }; sh.uniforms.uPh = { value: ph.k }; sh.uniforms.uPh2 = { value: ph.k2 }; sh.uniforms.uPh3 = { value: ph.k3 }; sh.uniforms.uPhTile = { value: ph.tile };
