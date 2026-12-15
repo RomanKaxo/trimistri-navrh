@@ -301,19 +301,26 @@ let opened=0;
 $('contact').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target, st=$('formstatus'), btn=$('send');
-  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim())) { st.className='err'; st.textContent='Vyplňte prosím jméno a telefon.'; return; }
+  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim()) || f.elements.message.value.trim().length<2) { st.className='err'; st.textContent='Vyplňte prosím jméno, telefon a poznámku.'; return; }
   btn.disabled=true; st.className=''; st.textContent='Odesílám…';
   try {
     const fd=new FormData(f), url=serialize();
     fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.marble?'':selection.shade['data-name']);
     fd.set('detail',[...selection.inputs.map(v=>v.title+': '+v.label),rooms[state.room],lights[state.light]].join(' · '));
     fd.set('sheen',state.tech==='magictouch' ? ({gold:'zlatý',pearl:'perleťový',matt:'matný'})[selection.shade['data-sheen']]||'' : ''); fd.set('link',url.href); fd.set('opened',String(opened));
-    const shot=await view?.snapshot?.().catch(()=>null); if (shot) fd.set('photo',shot,'mistnost.jpg');
-    const r=await fetch('poptavka.php',{method:'POST',body:fd});
-    const j=await r.json().catch(()=>({}));
-    if (!r.ok || !j.ok) throw Error(j.error||'chyba');
+    let shot=null;
+    try { shot=await view.snapshot(); } catch { /* bez snímku */ }
+    const post=async photo=>{
+      if (photo) fd.set('photo',photo,'mistnost.jpg'); else fd.delete('photo');
+      const r=await fetch('poptavka.php',{method:'POST',body:fd}).catch(()=>null);
+      return {status:r?.status ?? 'síť', j:await r?.json().catch(()=>null)};
+    };
+    let {status,j}=await post(shot);
+    /* Jakub 16. 12.: z mobilu to neprošlo. Poptávka je důležitější než snímek, proto druhý pokus bez něj. */
+    if (shot && (!j || j.error==='mail' || j.error==='too-large')) ({status,j}=await post(null));
+    if (!j?.ok) throw Error(j?.error || status);
     st.className='ok'; st.textContent='Děkujeme, poptávka je odeslaná. Brzy se vám ozveme.'; f.reset();
-  } catch(err) { st.className='err'; st.textContent='Odeslání se nepovedlo. Zavolejte nám prosím na +420 774 927 182.'; }
+  } catch(err) { st.className='err'; st.textContent='Odeslání se nepovedlo (chyba: '+err.message+'). Zavolejte nám prosím na +420 774 927 182.'; }
   btn.disabled=false;
 };
 function share(quote) {
