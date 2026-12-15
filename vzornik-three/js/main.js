@@ -156,9 +156,23 @@ function makeSwatches() {
   }));
   filter();
 }
+/* Jakub 15. 12.: u metalické úpravy a kovů malý otazníček s vysvětlením */
+const HELP={
+  uprava:'Metalická úprava přidá stěrce kovový lesk, který zvýrazní její strukturu. Hodí se na efektní stěnu.',
+  kov:'Barva kovového lesku. Podle ní stěna v bočním světle „hraje“.',
+  efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
+  mramor2:'Barva žilek, které mramorový efekt protínají.'
+};
+function helpButton(id,note) {
+  const b=document.createElement('button');
+  b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení: '+HELP[id]); b.title=HELP[id];
+  b.setAttribute('aria-expanded','false');
+  b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); const open=note.hidden; note.hidden=!open; b.setAttribute('aria-expanded',open); };
+  return b;
+}
 function updateOptions() {
   const focus=document.activeElement?.id;
-  $('opts').replaceChildren(...selection.inputs.map(({id,title,pairs})=>{
+  $('opts').replaceChildren(...selection.inputs.flatMap(({id,title,pairs})=>{
     if (pairs.every(([k])=>/^#[0-9a-f]{6}$/i.test(k))) { /* Jakub 15. 12.: u barev vždy vzorek barvy, ne jen kód */
       const box=document.createElement('div'), head=document.createElement('div'), grid=document.createElement('div');
       box.className='cp'; grid.className='cp-grid'; head.className='cp-head';
@@ -172,14 +186,17 @@ function updateOptions() {
         b.onclick=()=>set({o:{...state.o,[id]:key}});
         grid.append(b);
       }
-      box.append(head,grid); return box;
+      if (HELP[id]) { const note=document.createElement('p'); note.className='help-note'; note.hidden=true; note.textContent=HELP[id]; head.append(helpButton(id,note)); box.append(head,note,grid); return [box]; }
+      box.append(head,grid); return [box];
     }
     const label=document.createElement('label'), el=document.createElement('select');
-    label.append(title,el); el.id=id;
+    let extra=null;
+    if (HELP[id]) { const note=document.createElement('p'); note.className='help-note'; note.hidden=true; note.textContent=HELP[id]; label.append(title,helpButton(id,note),el); extra=note; } else label.append(title,el);
+    el.id=id;
     for(const [key,text] of pairs) el.add(new Option(text,key));
     el.value=state.o[id];
     el.onchange=()=>set({o:{...state.o,[id]:el.value}});
-    return label;
+    return extra ? [label,extra] : [label];
   }));
   if (focus && $('opts').contains($(focus))) $(focus).focus({preventScroll:true});
 }

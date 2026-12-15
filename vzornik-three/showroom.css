@@ -184,3 +184,6 @@ body.large .stage{height:100%}body.large .room-strip,body.large aside,body.large
 #wet{margin:-8px 0 17px;font-size:12.5px;line-height:1.45;color:var(--sub)}
 .bottom .advice{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--sub);text-align:center}.bottom .advice a{color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:700px){.bottom .advice{font-size:11px;margin-top:5px}}
+.help{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:6px;border-radius:50%;border:1px solid var(--edge);background:#fff;color:var(--sub);font-size:11px;font-weight:650;line-height:1;vertical-align:1px}
+.help:hover,.help[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
+.help-note{margin:2px 0 4px;padding:8px 10px;border-radius:7px;background:var(--soft);color:var(--sub);font-size:12px;font-weight:400;line-height:1.4}
