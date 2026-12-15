@@ -9,8 +9,6 @@ export const techniques = {
   encanto:['Encanto','Dekorativní barva s jemnými kovovými odlesky, které vyniknou v bočním světle.'],
   magictouch:['Magictouch','Sametová stěrka s nepravidelnými tahy hladítka a jemným třpytem.']
 };
-const marbleBase = [['#e9e7e1','Bílá'],['#d4d3cf','Světle šedá'],['#a9a9a6','Šedá'],['#e3d3bd','Béžová'],['#4a4b4d','Antracit']];
-const marbleIsle = [['#17406b','Tmavě modrá'],['#2c6e8c','Petrolejová'],['#6f9484','Měděnka'],['#3d5a45','Lahvově zelená'],['#6b2f3a','Vínová'],['#2a2b2d','Černá'],['#a2665b','Terakota'],['#8b8d8f','Tmavě šedá']];
 const metal = [
   ['#c8963a','Zlatá'],['#d8c39a','Šampaňská'],['#c4c6c9','Stříbrná'],['#ece6da','Perleťová'],
   ['#b8704c','Měděná'],['#94764e','Bronzová'],['#6e4a32','Antická hnědá'],['#6f9484','Měděnka'],
@@ -41,8 +39,9 @@ export function catalog(data) {
     if (tech === 'marmorino') {
       add('provedenim','Provedení');
       if (values.provedenim === '7') { /* Honza 15. 12.: mramorový efekt, barvy základu, ostrovů a žilek volí zákazník */
-        add('mramor0','Barva základu',marbleBase);
-        add('mramor1','Barva ostrovů',marbleIsle);
+        const pal = def => [...data.sw.marmorino].sort((a,b)=>(b['data-color']===def)-(a['data-color']===def)).map(x=>[x['data-color'],x['data-name']]);
+        add('mramor0','Barva základu',pal('#f4f3ee'));
+        add('mramor1','Barva ostrovů',pal('#6c97a3'));
         add('mramor2','Barva žilek',metal);
       }
       if (values.provedenim === '6') {
