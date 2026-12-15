@@ -301,7 +301,7 @@ let opened=0;
 $('contact').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target, st=$('formstatus'), btn=$('send');
-  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim()) || f.elements.message.value.trim().length<2) { st.className='err'; st.textContent='Vyplňte prosím jméno, telefon a poznámku.'; return; }
+  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value.trim()) || f.elements.city.value.trim().length<2 || f.elements.message.value.trim().length<2) { st.className='err'; st.textContent='Vyplňte prosím jméno, telefon, e-mail, obec a poznámku.'; return; }
   btn.disabled=true; st.className=''; st.textContent='Odesílám…';
   try {
     const fd=new FormData(f), url=serialize();
