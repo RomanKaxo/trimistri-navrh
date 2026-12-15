@@ -444,14 +444,17 @@ void surf(vec2 p,out S s){
   s.tl=(hash2(floor(p/uFp)+uSeed)-.5)*(.012+.048*pearl);
   return;
  }
- /* GOLD 07: převládá zlatý kov, v něm modré ostrůvky. */
+ /* GOLD 07 podle Honzovy předlohy (15. 12.): měkké šampaňské zlato, tečkované přechody do šedomodré a tmavě olivové stíny. */
  if(uA.z>2.5){
-  float isl=smoothstep(.02,-.22,cloud+.09*grain);
-  vec3 gold=lin(vec3(.82,.62,.28))*(.85+.3*pearl+.2*grain);
-  vec3 blue=mix(base,lin(vec3(.36,.60,.72)),.7)*(1.+.08*grain);
-  float m07=mix(.45,.1,isl);
-  s.c=min(mix(gold,blue,isl)/(1.-.55*m07),vec3(1.));
-  s.m=m07;s.r=mix(.42,.66,isl)+.06*grain;
+  float sp=fbmA(rot(.9)*w+1.7,34.)+.6*fbmA(w+4.2,80.);
+  float dark=smoothstep(-.05,.5,fbmA(w+11.7,2.2)+.18*sp);
+  float blue=smoothstep(-.04,.3,fbmA(rot(.8)*w+7.3,3.6)+.5*fbmA(w+2.9,11.)+.34*sp);
+  vec3 gold=lin(vec3(.81,.72,.50))*(.86+.26*pearl+.14*grain);
+  vec3 c7=mix(gold,lin(vec3(.27,.31,.22))*(1.+.2*grain),.82*dark);
+  c7=mix(c7,mix(base,lin(vec3(.48,.68,.66)),.72)*(1.-.25*dark+.1*grain),.88*blue);
+  float m07=mix(.46,.14,blue)*(1.-.35*dark);
+  s.c=min(c7/(1.-.55*m07),vec3(1.));
+  s.m=m07;s.r=mix(.4,.62,blue)+.08*grain;
   s.h=.025*cloud+.042*grain;
   s.tl=(hash2(floor(p/uFp)+uSeed)-.5)*(.012+.048*pearl);
   return;
