@@ -59,7 +59,7 @@ h2{font-size:20px;letter-spacing:-.65px;font-weight:630;line-height:1.28}
 #desc{margin:0 0 17px}
 #opts{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 #opts label{display:grid;gap:5px;min-width:0;font-size:12px;font-weight:550}
-#opts label:only-child,#opts label:last-child:nth-child(odd){grid-column:1/-1}
+#opts label:only-child,#opts label:last-of-type:nth-of-type(odd){grid-column:1/-1}
 #opts select,#searchbar,dialog input{width:100%;background:#fff;border:1px solid var(--edge);border-radius:7px;min-width:0;min-height:40px;padding:8px 10px;font-size:13px;font-weight:400}
 .shade-title{justify-content:space-between;border-top:1px solid var(--edge);padding-top:21px;margin:6px 0 16px}
 #opts:not(:empty)+.shade-title{margin-top:22px}
@@ -182,9 +182,10 @@ body.large .stage{height:100%}body.large .room-strip,body.large aside,body.large
 #traits li{display:flex;align-items:center;gap:6px}
 #traits svg{width:17px;height:17px;flex:none;color:var(--gold)}
 #wet{margin:-8px 0 17px;font-size:12.5px;line-height:1.45;color:var(--sub)}
-.bottom .advice{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--sub);text-align:center}.bottom .advice a{color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+.bottom .advice{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--sub);text-align:center}.bottom .advice a{color:var(--ink);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:12px 6px;margin:-12px -6px}
 @media(max-width:700px){.bottom .advice{font-size:11px;margin-top:5px}}
 .help{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1px solid var(--edge);background:#fff;color:var(--sub);font-size:10px;font-weight:650;line-height:1;vertical-align:1px;cursor:pointer}
+.help{position:relative}.help::after{content:"";position:absolute;inset:-14px -8px -5px -14px}.cp-chip::before{content:"";position:absolute;inset:-10px -16px -10px -10px}
 label.has-help{position:relative}label.has-help>.help{position:absolute;right:0;top:0;margin:0}
 .help:hover,.help[aria-expanded=true]{border-color:var(--ink);color:var(--ink)}
 .help-bubble{position:fixed;z-index:50;padding:12px 14px;border-radius:10px;background:#191a17;color:#fff;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25)}

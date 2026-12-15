@@ -8,7 +8,7 @@
   <title>Showroom dekorativních stěrek | Tři Mistři</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ae8137' stroke-width='7' d='M5 31V11M16 31V2M27 31V7'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="showroom.css">
-  <link rel="preload" as="fetch" href="data/odstiny.json" crossorigin>
+  <link rel="preload" as="fetch" href="data/odstiny.json?v=20261225" crossorigin>
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/examples/"}}</script>
   <script type="module" src="js/main.js"></script>
 </head>
@@ -30,7 +30,7 @@
         <div class="light" id="light" role="group" aria-label="Osvětlení"></div>
         <button id="full" class="float" title="Zvětšit náhled" aria-label="Zvětšit náhled" aria-pressed="false" data-icon="expand"></button>
         <button id="compare" class="float" aria-pressed="false" disabled>Porovnat</button>
-        <div id="cmp" hidden><img alt="První varianta"><i></i><b>Varianta A</b><b>Varianta B</b><input type="range" min="0" max="100" value="50" aria-label="Porovnání dvou variant"></div>
+        <div id="cmp" hidden><img alt="Varianta A, původní výběr"><i></i><b>Varianta A</b><b>Varianta B</b><input type="range" min="0" max="100" value="50" aria-label="Porovnání dvou variant"></div>
         <div id="tools">
           <button title="Oddálit" aria-label="Oddálit" data-icon="minus" id="minus"></button>
           <button title="Přiblížit" aria-label="Přiblížit" data-icon="plus" id="plus"></button>
@@ -57,7 +57,7 @@
         <div id="searchbar" hidden><span data-icon="search"></span><input id="filter" type="search" aria-label="Hledat kód odstínu" placeholder="Hledat kód odstínu" autocomplete="off"></div>
         <div id="shades" role="group" aria-label="Odstíny"></div>
         <button type="button" id="more" hidden></button>
-        <p id="empty" hidden>Takový odstín tu není. Zkus jinou část kódu.</p>
+        <p id="empty" hidden>Takový odstín tu není. Zkuste jinou část kódu.</p>
         <p class="note">Barvy na displeji jsou orientační. Přesný odstín vybereme podle fyzického vzorku.</p>
       </div>
       <div class="bottom"><button class="primary" id="quote" disabled>Poptat tuto stěrku <span data-icon="arrow"></span></button><p class="advice">Potřebujete poradit nebo vybrat stěrku? Zavolejte nám na <a href="tel:+420774927182">+420 774 927 182</a>.</p></div>
@@ -70,7 +70,7 @@
     <label id="link-wrap">Odkaz na výběr<input id="url" readonly></label>
     <button id="copy" class="action"><span data-icon="copy"></span>Kopírovat odkaz</button>
     <form id="contact" novalidate>
-      <p>Vyplňte kontakt a my se vám ozveme. Vybraná stěrka a snímek místnosti se přiloží automaticky.</p>
+      <p>Vyplňte kontakt a my se vám ozveme. Všechna pole jsou povinná. Vybraná stěrka a snímek místnosti se přiloží automaticky.</p>
       <label>Jméno a příjmení<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
       <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="254"></label>

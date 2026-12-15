@@ -238,6 +238,8 @@ export function viewer(canvas, failed) {
       previous = 0; samples = []; monitoring = true;
     }
     invalidate();
+    /* 15. 12.: první snímek po pečení občas zůstal s černou stěnou, dokud zákazník nepohnul pohledem */
+    for (const ms of [150,600,1500]) setTimeout(invalidate,ms);
   }
   function move(action) {
     if (!current) return;
@@ -262,6 +264,7 @@ export function viewer(canvas, failed) {
     if (!renderer.getContext().isContextLost()) renderer.resetState();
     renderer.dispose();
   }
-  function snapshot() { current.render(); return new Promise(done=>canvas.toBlob(done,'image/jpeg',.82)); }
+  /* finish: bez dokončení GPU bylo porovnání i snímek v poptávce s černou stěnou */
+  function snapshot() { current.render(); renderer.getContext().finish(); return new Promise(done=>canvas.toBlob(blob=>{ invalidate(); done(blob); },'image/jpeg',.82)); }
   return {update, move, invalidate, dispose, snapshot, get scene(){return current;}};
 }

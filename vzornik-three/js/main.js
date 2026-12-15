@@ -173,18 +173,18 @@ function makeSwatches() {
   const special=state.tech==='encanto' ? selection.list.filter(sh=>SPECIAL.includes(sh.value)).sort((x,y)=>SPECIAL.indexOf(x.value)-SPECIAL.indexOf(y.value)) : [];
   const rest=selection.list.filter(sh=>!special.includes(sh));
   const label=text=>Object.assign(document.createElement('span'),{className:'sw-label',textContent:text});
-  const swatch=(sh,i)=>{
+  const swatch=sh=>{
     const b=document.createElement('button'), color=sh['data-color'];
     b.type='button'; b.className=special.includes(sh)?'sw spec':'sw'; b.style.backgroundColor=color; b.dataset.id=sh.value;
     const rgb=parseInt(color.slice(1),16);
     if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
-    b.setAttribute('aria-label','Odstín '+(i+1));
+    b.setAttribute('aria-label','Odstín '+sh['data-name']);
     b.onclick=()=>set({shade:sh.value});
     return b;
   };
-  function specialLabel() { const s=label('Speciální odstíny'); s.append(helpButton('special')); return s; }
-  $('shades').replaceChildren(...(special.length ? [specialLabel(),...special.map(swatch),label('Další odstíny')] : []),
-    ...rest.map((sh,i)=>swatch(sh,i+special.length)));
+  function specialLabel() { const s=label('Speciální odstíny'); s.append(helpButton('special','Speciální odstíny')); return s; }
+  $('shades').replaceChildren(...(special.length ? [specialLabel(),...special.map(x=>swatch(x)),label('Další odstíny')] : []),
+    ...rest.map(x=>swatch(x)));
   openShades(false);
   filter();
 }
@@ -192,20 +192,20 @@ function makeSwatches() {
 const HELP={
   uprava:'Metalická úprava přidá stěrce kovový lesk, který zvýrazní její strukturu. Hodí se na efektní stěnu.',
   kov:'Barva kovového lesku. Podle ní stěna v bočním světle „hraje“.',
-  efekt:'Jak silný a jaký kovový lesk bude: metalický, jemný, nebo lesklý.',
+  efekt:'Jak výrazný bude kovový lesk: metalický, jemný kov, nebo lesklý.',
   mramor0:'Hlavní barva stěny, na které mramor vznikne.',
-  mramor1:'Barva velkých ostrůvků a mraků, které se na základu objeví.',
+  mramor1:'Barva velkých ostrovů a mraků, které se na základu objeví.',
   mramor2:'Barva žilek, které mramorový efekt protínají.',
-  special:'Tyhle odstíny se lesknou a mění barvu podle toho, z jakého úhlu se díváte.'
+  special:'Tyto odstíny se lesknou a mění barvu podle toho, z jakého úhlu se díváte.'
 };
 const openPickers=new Set();
 let bubble=null, bubbleFor=null;
 function closeBubble() { bubble?.remove(); bubble=null; bubbleFor?.setAttribute('aria-expanded','false'); bubbleFor=null; }
 document.addEventListener('click',e=>{ if(bubble && !bubble.contains(e.target) && e.target!==bubbleFor) closeBubble(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeBubble(); });
-function helpButton(id) {
+function helpButton(id,title) {
   const b=document.createElement('button');
-  b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení'); b.setAttribute('aria-expanded','false');
+  b.type='button'; b.className='help'; b.textContent='?'; b.setAttribute('aria-label','Vysvětlení: '+title); b.setAttribute('aria-expanded','false');
   const show=()=>{
     closeBubble();
     bubble=document.createElement('div'); bubble.className='help-bubble'; bubble.setAttribute('role','tooltip'); bubble.textContent=HELP[id];
@@ -213,7 +213,7 @@ function helpButton(id) {
     const r=b.getBoundingClientRect(), w=Math.min(300,innerWidth-24);
     bubble.style.width=w+'px';
     bubble.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';
-    const h=bubble.offsetHeight, below=r.bottom+10+h<innerHeight-12;
+    const h=bubble.offsetHeight, below=r.bottom+10+h<innerHeight-12 && !(id==='special' && r.top-10-h>12); /* nezakrývat odstíny, které vysvětluje */
     bubble.style.top=(below?r.bottom+10:r.top-10-h)+'px';
     bubble.style.setProperty('--ax',(r.left+r.width/2-parseFloat(bubble.style.left))+'px');
     bubble.dataset.pos=below?'below':'above';
@@ -225,6 +225,7 @@ function helpButton(id) {
   return b;
 }
 function updateOptions() {
+  $('skip').hidden=!!selection.marble;
   for (const el of [document.querySelector('.shade-title'),$('shades'),$('more')]) el.hidden=!!selection.marble || (el.id==='more' && selection.list.length<=12); /* Jakub 15. 12.: u vlastních barev mramoru je spodní odstín zbytečný */
   const focus=document.activeElement?.id;
   $('opts').replaceChildren(...selection.inputs.flatMap(({id,title,pairs})=>{
@@ -235,7 +236,7 @@ function updateOptions() {
       head.append(title+': ',Object.assign(document.createElement('b'),{textContent:cur[1]}));
       for(const [key,text] of pairs) {
         const b=document.createElement('button'), rgb=parseInt(key.slice(1),16);
-        b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.setAttribute('aria-label',title);
+        b.className='cs'; b.type='button'; b.style.backgroundColor=key; b.setAttribute('aria-label',title+': '+text);
         b.setAttribute('aria-pressed',key===cur[0]); b.id=id+'-'+key.slice(1);
         if ((rgb>>16)*.3 + ((rgb>>8)&255)*.59 + (rgb&255)*.11>142) b.style.setProperty('--check','#191a17');
         b.onclick=()=>{ openPickers.delete(id); set({o:{...state.o,[id]:key}}); };
@@ -246,13 +247,13 @@ function updateOptions() {
       chip.type='button'; chip.className='cp-chip'; chip.style.backgroundColor=cur[0]; chip.setAttribute('aria-label',title+': změnit barvu');
       chip.setAttribute('aria-expanded',String(openPickers.has(id)));
       grid.hidden=!openPickers.has(id);
-      chip.onclick=()=>{ if (openPickers.has(id)) openPickers.delete(id); else openPickers.add(id); grid.hidden=!openPickers.has(id); chip.setAttribute('aria-expanded',String(!grid.hidden)); };
+      chip.onclick=()=>{ if (openPickers.has(id)) openPickers.delete(id); else openPickers.add(id); grid.hidden=!openPickers.has(id); chip.setAttribute('aria-expanded',String(!grid.hidden)); if (!grid.hidden) grid.scrollIntoView({block:'nearest',behavior:'smooth'}); };
       head.append(chip);
-      if (HELP[id]) head.append(helpButton(id));
+      if (HELP[id]) head.append(helpButton(id,title));
       box.append(head,grid); return [box];
     }
     const label=document.createElement('label'), el=document.createElement('select');
-    label.append(title,el); if (HELP[id]) { label.classList.add('has-help'); label.append(helpButton(id)); }
+    label.append(title,el); if (HELP[id]) { label.classList.add('has-help'); label.append(helpButton(id,title)); }
     el.id=id;
     for(const [key,text] of pairs) el.add(new Option(text,key));
     el.value=state.o[id];
@@ -298,16 +299,19 @@ function updateUI(techChanged,optsChanged) {
 }
 
 let opened=0;
+const FAIL={'too-fast':'Odesíláte příliš rychle. Počkejte prosím půl minuty a zkuste to znovu.',limit:'Z vašeho připojení přišlo příliš mnoho poptávek. Zkuste to prosím později, nebo zavolejte na +420 774 927 182.',invalid:'Zkontrolujte prosím jméno, telefon a e-mail.','síť':'Nepodařilo se spojit se serverem. Zkontrolujte připojení, nebo zavolejte na +420 774 927 182.'};
 $('contact').onsubmit=async e=>{
   e.preventDefault();
   const f=e.target, st=$('formstatus'), btn=$('send');
-  if (f.elements.name.value.trim().length<2 || !/^[0-9+\s()\/.\-]{6,30}$/.test(f.elements.phone.value.trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value.trim()) || f.elements.city.value.trim().length<2 || f.elements.message.value.trim().length<2) { st.className='err'; st.textContent='Vyplňte prosím jméno, telefon, e-mail, obec a poznámku.'; return; }
+  const v=f.elements, val=n=>v[n].value.trim();
+  const bad=[[val('name').length>1,'jméno'],[/^[0-9+\s()\/.\-]{6,30}$/.test(val('phone')),'telefon (jen číslice)'],[/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')),'e-mail'],[val('city').length>1,'obec'],[val('message').length>1,'poznámku']].filter(x=>!x[0]).map(x=>x[1]);
+  if (bad.length) { st.className='err'; st.textContent='Doplňte nebo opravte prosím: '+bad.join(', ')+'.'; return; }
   btn.disabled=true; st.className=''; st.textContent='Odesílám…';
   try {
     const fd=new FormData(f), url=serialize();
     fd.set('tech',techniques[state.tech][0]); fd.set('shade',selection.marble?'':selection.shade['data-name']);
-    fd.set('detail',[...selection.inputs.map(v=>v.title+': '+v.label),rooms[state.room],lights[state.light]].join(' · '));
-    fd.set('sheen',state.tech==='magictouch' ? ({gold:'zlatý',pearl:'perleťový',matt:'matný'})[selection.shade['data-sheen']]||'' : ''); fd.set('link',url.href); fd.set('opened',String(opened));
+    fd.set('detail',[...selection.inputs.map(v=>v.title+': '+v.label),'Místnost: '+rooms[state.room],'Osvětlení: '+lights[state.light]].join(' · '));
+    fd.set('sheen',state.tech==='magictouch' ? ({gold:'zlatý',pearl:'perleťový','':'kovový'})[selection.shade['data-sheen']||'']||'' : ''); fd.set('link',url.href); fd.set('opened',String(opened));
     let shot=null;
     try { shot=await view.snapshot(); } catch { /* bez snímku */ }
     const post=async photo=>{
@@ -320,16 +324,14 @@ $('contact').onsubmit=async e=>{
     if (shot && (!j || j.error==='mail' || j.error==='too-large')) ({status,j}=await post(null));
     if (!j?.ok) throw Error(j?.error || status);
     st.className='ok'; st.textContent='Děkujeme, poptávka je odeslaná. Brzy se vám ozveme.'; f.reset();
-  } catch(err) { st.className='err'; st.textContent='Odeslání se nepovedlo (chyba: '+err.message+'). Zavolejte nám prosím na +420 774 927 182.'; }
+  } catch(err) { st.className='err'; st.textContent=(FAIL[err.message]||'Odeslání se nepovedlo. Zavolejte nám prosím na +420 774 927 182.')+' (kód chyby: '+err.message+')'; }
   btn.disabled=false;
 };
 function share(quote) {
-  const detail = [techniques[state.tech][0],
-    ...selection.inputs.map(v=>v.label),rooms[state.room],lights[state.light]].join(' · ');
   const url=serialize();
   const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
   $('dialog-title').textContent=quote?'Nezávazná poptávka':'Sdílet výběr';
-  $('summary').textContent=[techniques[state.tech][0],...(selection.marble?[]:[selection.shade['data-name']]),...selection.inputs.map(v=>v.title+': '+v.label),rooms[state.room],lights[state.light]].join(' · ');
+  $('summary').textContent=[techniques[state.tech][0],...(selection.marble?[]:[selection.shade['data-name']]),...selection.inputs.map(v=>v.title+': '+v.label),'Místnost: '+rooms[state.room],'Osvětlení: '+lights[state.light]].join(' · ');
   $('url').value=url.href;
   $('contact').hidden=!quote; $('formstatus').textContent=''; $('formstatus').className=''; opened=Date.now();
   $('link-wrap').hidden=$('copy').hidden=quote && local;
@@ -385,7 +387,7 @@ async function render() {
   $('c').hidden=off;
   $('tools').hidden=off;
   $('guidance').classList.toggle('flat',off);
-  $('guidance').textContent=off?'3D showroom se v tomto prohlížeči nepodařilo spustit. Zkuste stránku načíst znovu nebo ji otevřít v jiném prohlížeči.'+(lost?' (grafický kontext byl ztracen)':reason?' ('+reason+')':''):'Tažením otáčíte pohled';
+  $('guidance').textContent=off?'3D showroom se v tomto prohlížeči nepodařilo spustit. Zkuste stránku načíst znovu nebo ji otevřít v jiném prohlížeči.'+' Poradíme vám i po telefonu: +420 774 927 182.':'Tažením otáčíte pohled';
   $('mode-label').textContent=$('quality').selectedOptions[0].textContent;
   lastMs=Math.round(performance.now()-started);
 }

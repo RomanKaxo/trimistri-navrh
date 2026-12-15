@@ -33,7 +33,7 @@ export function catalog(data) {
       values[id] = choice[0];
       inputs.push({id,title,pairs,label:choice[1]});
     }
-    if (tech === 'stuk') add('stukpovrch','Povrch',[...data.ex.stukpovrch].sort((x,y)=>(y.value==='2')-(x.value==='2')).map(x=>[x.value,x['data-name'].replace(/^(efekt|povrch) /i,'')])); /* Honza: jen dvě provedení, mat a lesk; kresba Venezia */
+    if (tech === 'stuk') add('stukpovrch','Povrch',[...data.ex.stukpovrch].sort((x,y)=>(y.value==='2')-(x.value==='2')).map(x=>[x.value,{0:'Matný',2:'Lesklý s voskem'}[x.value]||x['data-name']])); /* Honza: jen dvě provedení, mat a lesk; kresba Venezia */
     if (tech === 'seta') add('setaefekt','Efekt');
     if (tech === 'travertino') add('provedeni','Provedení', [
       ['2','Hrubší'],['4','Jemnější'],['3','Hladké'],['1','Kartáčované svisle'],['0','Kartáčované vodorovně']
