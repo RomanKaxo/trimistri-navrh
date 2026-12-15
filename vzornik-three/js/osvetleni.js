@@ -16,11 +16,13 @@ const lighting = ShaderChunk.lights_fragment_begin
     // Finite source radius limits glare on nearby plaster, the diffuser and mirror.
     directLight.color *= tmD2 / (tmD2 + 0.19) * tmSpread * mix(0.065, 1.0, tmVis.b);`)
   // The atlas already includes soft shadows of the lamp on the room shell.
-  .replace('directLight.visible && receiveShadow ) ? getPointShadow', 'directLight.visible && receiveShadow && !tmBaked ) ? getPointShadow');
+  // Vypnout preprocesorem, ne konstantou: jinak zůstane pointShadowMap aktivní a stěna
+  // má večer a v noci 17 samplerů. Windows (ANGLE/D3D11) a Metal jich dovolí 16, program
+  // se tam neslinkuje a místo stěrky je vidět holá zeď za ní.
+  .replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getPointShadow\([^;]*;/, '#if TM_SURFACE == 0\n$&\n#endif');
 
 const visibility = `
   vec3 tmVis = vec3(1.);
-  const bool tmBaked = TM_SURFACE > 0;
   float tmX = clamp(vRoomPos.x/5.4 + 0.5, 0.001, 0.999);
   float tmY = clamp(vRoomPos.y/2.75, 0.002, 0.998);
   float tmZ = clamp(vRoomPos.z/4.05, 0.002, 0.998);

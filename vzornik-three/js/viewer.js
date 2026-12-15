@@ -71,6 +71,20 @@ export function viewer(canvas, failed) {
     if (slow >= 8) selection.adapt(selection.level === 'full' ? 'medium' : 'lite');
   }
   let current, key, light, wall, frame = 0, dead = false, drawing = false;
+  // Pojistka: když se neslinkuje program stěrky (např. limit 16 samplerů), Three.js plochu
+  // nevykreslí a bylo by vidět holou zeď za ní. Kontrolu dělá Three.js sám při prvním použití
+  // programu, tady jen převezmeme hlášení. Voláme až po dokončení snímku.
+  renderer.debug.onShaderError = (gl, program) => {
+    const log = (gl.getProgramInfoLog(program) || 'program se neslinkoval').trim().slice(0, 300);
+    console.error('Shader se nesestavil: ' + log);
+    setTimeout(() => {
+      if (dead || !current) return;
+      // jen materiál stěny a shadery, které pečou její mapy; drobná dekorace showroom neshodí
+      const mats = [current.wallMat, baker.conv, preview.conv, ...baker.programs.values(), ...preview.programs.values()];
+      for (const mat of mats) for (const p of renderer.properties.get(mat).programs?.values() || []) if (p.program === program)
+        return failed(Object.assign(new Error('Shader stěrky: ' + log), {shader:true}));
+    });
+  };
   function invalidate() {
     if (!frame && !dead && current && !document.hidden) frame = requestAnimationFrame(paint);
   }

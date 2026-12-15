@@ -50,7 +50,7 @@ function revealRoom() {
 }
 function initControls() {
   for(const [key,label] of Object.entries(rooms)) {
-    choice('rooms',key,label,'thumbs/'+key+'.webp'+(key==='krb'?'?v=8':''),()=>set({room:key}));
+    choice('rooms',key,label,'thumbs/'+key+'.webp?v=9',()=>set({room:key}));
   }
   const strip = $('rooms'), prev = $('prev-rooms'), next = $('next-rooms');
   const arrows = () => {
@@ -66,7 +66,7 @@ function initControls() {
   strip.addEventListener('scroll', arrows, {passive:true});
   new ResizeObserver(() => { revealRoom(); arrows(); }).observe(strip);
   for(const [key,[label]] of Object.entries(techniques)) {
-    choice('tech',key,label,'swatches/'+key+'.webp',()=>set({tech:key}));
+    choice('tech',key,label,'swatches/'+key+'.webp?v=9',()=>set({tech:key}));
   }
   for(const [key,label] of Object.entries(lights)) {
     choice('light',key,label,null,()=>set({light:key}),key||'day');
@@ -258,7 +258,12 @@ async function render() {
       if (!view) {
         const {viewer}=await import('./viewer.js');
         if (lost || pending) return;
-        view=viewer($('c'), error=>{fallback(error);requestPaint();});
+        view=viewer($('c'), error=>{
+          fallback(error);
+          // Shader stěrky se nesestavil: jednou zkusíme úspornou scénu (méně map), jinak platí hláška níže. Holou zeď neukazujeme.
+          if (error?.shader && level()!=='lite') { limited=false; state.mode='lite'; $('quality').value='lite'; }
+          requestPaint();
+        });
       }
       await view.update(sel);
     } catch(error) {

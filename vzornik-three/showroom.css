@@ -100,7 +100,7 @@ body.large .stage{height:100%}body.large .room-strip,body.large aside,body.large
   #tech img{width:30px;height:30px}
   nav{padding:7px 9px;gap:4px}
   nav button{display:grid;justify-items:center;text-align:center;gap:3px;padding:3px;font-size:11px;border-radius:6px}
-  nav img{height:25px;max-width:none;width:100%;border-radius:3px}
+  nav img{height:25px;object-position:50% 74%;max-width:none;width:100%;border-radius:3px}
   .bottom{padding:10px 16px max(10px,env(safe-area-inset-bottom))}.primary{height:44px}
   #shades{max-height:none;overflow:visible}
   .sw{aspect-ratio:1}h2{font-size:18px}
