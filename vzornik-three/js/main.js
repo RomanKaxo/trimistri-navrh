@@ -228,7 +228,7 @@ async function render() {
   const sel={...state, lite, level:level(), probe:probing && state.mode==='auto',
     adapt:state.mode==='auto' && !forced ? adapt : null, obsolete:()=>pending || lost,
     ao:!lite && (state.mode==='fine' || query.get('ao')==='1'),
-    color:selection.color, color2:selection.color2,...(selection.marble?{prov:4,mix:true,mixCol:selection.marble}:{}),sheen:selection.sheen,hi:selection.shade['data-hi'],lo:selection.shade['data-lo']};
+    color:selection.color, color2:selection.color2,...(selection.marble?{prov:4,mix:2,mixCol:selection.marble}:{}),sheen:selection.sheen,hi:selection.shade['data-hi'],lo:selection.shade['data-lo']};
   const started=performance.now();
   if (!view && !limited && !lost) {
     // Don't transfer Three.js or GLBs to a browser without a WebGL 2 context.

@@ -233,7 +233,7 @@ void surf(vec2 p,out S s){
   vec2 w=p+(vec2(fbm(p*1.7),fbm(p*1.7+19.))-.5)*.55;
   float u=w.x*.89-w.y*.45,a=w.x*.45+w.y*.89;
   float c2=fbm(vec2(u*3.2,a*1.1)+uSeed),wi=fbm(vec2(u*9.,a*2.2)+4.);
-  vec3 mc=mix(lin(uM0),lin(uM1),smoothstep(.45,.75,c2*.6+wi*.4));
+  vec3 mc=mix(lin(uM0),lin(uM1),smoothstep(.45-.09*step(1.5,uA.y),.75-.09*step(1.5,uA.y),c2*.6+wi*.4));
   mc*=1.+fbmA(p,6.)*.3;
   float band=abs(fract(u*.62+.13+(fbm(vec2(u*2.,a*.9))-.5)*.22)-.5);
   float vein=1.-smoothstep(.015,.11,band+fbmA(p,14.)*.13);

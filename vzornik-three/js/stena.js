@@ -26,7 +26,7 @@ export function matState(sel) {
     m.A = [+o.stukefekt || 0, +o.stukpovrch || 0, 0, 0]; m.hr = 0.08; m.ns = 0.08; m.coatR = [0.3, 0.24, 0.09, 0.18][m.A[1]];
     if (m.A[1] === 3) metal(mixc(lc, [0.85, 0.85, 0.82], 0.6));
   } else if (t === 'marmorino') {
-    m.A = [+(sel.prov ?? o.provedenim) || 0, sel.mix ? 1 : 0, 0, 0]; m.B = [fin[0], fin[1], fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
+    m.A = [+(sel.prov ?? o.provedenim) || 0, sel.mix ? +sel.mix : 0, 0, 0]; m.B = [fin[0], fin[1], fin[2], 0]; m.hr = 3; m.ns = 0.25; m.coatR = 0.22;
     if (fin[0]) metal(met);
   } else if (t === 'seta') {
     /* kov a lesk dopočítá povrchový shader po pixelech (albedo vydělené 1 - kov), proto metOn zůstává 0 */
