@@ -224,9 +224,10 @@ label.has-help{position:relative}label.has-help>.help{position:absolute;right:0;
 #progress>i{display:block;height:6px;margin-top:10px;border-radius:6px;background:#eee9dc;overflow:hidden}
 #progress>i>i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s linear}
 
-#kt{position:absolute;left:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:4px;padding:4px;background:#fff;border-radius:10px;box-shadow:var(--raised);font-size:13px}
-#kt b{padding:0 6px 0 8px}
-#kt button{padding:9px 12px;border-radius:7px}
-#kt button[aria-pressed=true]{background:var(--ink);color:#fff}
+#kt{margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--edge)}
+#kt h2{margin-bottom:10px}
+#kt>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#kt button{padding:10px 8px;border:1px solid var(--edge);border-radius:8px;background:#fff;font-size:11px;line-height:15px;color:var(--sub)}
+#kt button b{display:block;font-size:14px;line-height:20px;color:var(--ink)}
+#kt button[aria-pressed=true]{border-color:var(--gold);background:#fbf4e4;box-shadow:0 0 0 1px var(--gold)}
 body.kt-on #guidance,.bottom .primary{display:none}
-@media(max-width:900px){#kt{left:8px;top:58px;bottom:auto;font-size:12px}#kt button{padding:7px 9px}}
