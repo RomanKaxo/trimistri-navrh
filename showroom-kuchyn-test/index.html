@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Vyzkoušejte dekorativní stěrky v 3D interiérech. Vyberte místnost, techniku, odstín a osvětlení a pošlete poptávku Třem Mistrům.">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>Showroom dekorativních stěrek | Tři Mistři</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ae8137' stroke-width='7' d='M5 31V11M16 31V2M27 31V7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="showroom.css?v=20261228">
+  <link rel="preload" as="fetch" href="data/odstiny.json" crossorigin>
+    <script>if(!location.search)history.replaceState(null,"","?m=kuchyn&t=beton")</script>
+  <script src="js/nacitani.js?v=1" defer></script>
+    <script type="module" src="js/main.js?v=20261240"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://trimistri.cz/" aria-label="Tři Mistři – úvod"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tři Mistři<span>.</span></a>
+    <h1>Showroom stěrek – test</h1>
+    <label class="mode action" title="Kvalita náhledu"><span data-icon="settings"></span><span id="mode-label">Automaticky</span><span data-icon="down"></span>
+      <select aria-label="Kvalita náhledu" id="quality">
+        <option value="auto">Automaticky</option><option value="lite">Úsporné 3D</option><option value="fine">Detailní 3D</option>
+      </select>
+    </label>
+    <button class="action" id="share" disabled aria-label="Sdílet výběr"><span data-icon="share"></span><span>Sdílet výběr</span></button>
+  </header>
+  <main>
+    <section class="view" aria-label="Náhled interiéru">
+      <div class="stage" id="stage">
+        <canvas id="c" tabindex="0" aria-label="3D místnost. Šipkami otáčíte, plus a minus mění přiblížení."></canvas>
+        <div class="light" id="light" role="group" aria-label="Osvětlení"></div>
+        <button id="full" class="float" title="Zvětšit náhled" aria-label="Zvětšit náhled" aria-pressed="false" data-icon="expand"></button>
+        <button id="compare" class="float" aria-pressed="false" disabled>Porovnat</button>
+        <div id="cmp" hidden><img alt="První varianta"><i></i><b>Varianta A</b><b>Varianta B</b><input type="range" min="0" max="100" value="50" aria-label="Porovnání dvou variant"></div>
+        <div id="tools">
+          <button title="Oddálit" aria-label="Oddálit" data-icon="minus" id="minus"></button>
+          <button title="Přiblížit" aria-label="Přiblížit" data-icon="plus" id="plus"></button>
+          <button title="Výchozí pohled" aria-label="Výchozí pohled" data-icon="reset" id="home"></button>
+        </div>
+        <span id="guidance">Tažením otáčíte pohled</span>
+        <span id="busy" role="status">Načítám místnost…</span>
+      </div>
+      <div class="room-strip">
+        <button id="prev-rooms" aria-controls="rooms" aria-label="Předchozí místnosti" data-icon="down" disabled></button>
+        <nav id="rooms" aria-label="Místnost"></nav>
+        <button id="next-rooms" aria-controls="rooms" aria-label="Další místnosti" data-icon="down"></button>
+      </div>
+    </section>
+    <aside aria-label="Výběr povrchu">
+      <div id="panel">
+        <div class="tech-title"><h2>Technika</h2><button id="skip">Vybrat odstín <span data-icon="down"></span></button></div>
+        <div id="tech" role="group" aria-label="Technika"></div>
+        <p id="desc"></p>
+        <ul id="traits" aria-label="Vlastnosti stěrky"></ul>
+        <p id="wet" hidden></p>
+        <div id="opts"></div>
+        <div class="shade-title"><h2>Odstín</h2><output id="shname"></output></div>
+        <div id="searchbar" hidden><span data-icon="search"></span><input id="filter" type="search" aria-label="Hledat kód odstínu" placeholder="Hledat kód odstínu" autocomplete="off"></div>
+        <div id="shades" role="group" aria-label="Odstíny"></div>
+        <button type="button" id="more" hidden></button>
+        <p id="empty" hidden>Takový odstín tu není. Zkus jinou část kódu.</p>
+        <p class="note">Barvy na displeji jsou orientační. Přesný odstín vybereme podle fyzického vzorku.</p>
+      </div>
+      <div class="bottom"><button class="primary" id="quote" disabled>Poptat tuto stěrku <span data-icon="arrow"></span></button><p class="advice"><b>Zkušební verze kuchyně.</b> Potřebujete poradit nebo vybrat stěrku? Zavolejte nám na <a href="tel:+420774927182">+420 774 927 182</a>.</p></div>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button id="close" aria-label="Zavřít" data-icon="close"></button>
+    <h2 id="dialog-title">Vaše stěrka</h2>
+    <p id="summary"></p>
+    <label id="link-wrap">Odkaz na výběr<input id="url" readonly></label>
+    <button id="copy" class="action"><span data-icon="copy"></span>Kopírovat odkaz</button>
+    <form id="contact" novalidate>
+      <p>Vyplňte kontakt a my se vám ozveme. Vybraná stěrka a snímek místnosti se přiloží automaticky.</p>
+      <label>Jméno a příjmení<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" required maxlength="30"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+      <label>Obec realizace<input name="city" required autocomplete="address-level2" maxlength="120"></label>
+      <label>Poznámka, např. plocha v m²<input name="message" required maxlength="1000"></label>
+      <input name="hp_field_x92" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="primary" id="send" type="submit">Odeslat poptávku <span data-icon="arrow"></span></button>
+      <p id="formstatus" role="status"></p>
+      <div class="contacts"><a href="tel:+420774927182">+420 774 927 182</a><a href="mailto:info@trimistri.cz">info@trimistri.cz</a></div>
+    </form>
+    <p id="copied" role="status"></p>
+  </dialog>
+  <noscript>Pro výběr povrchu zapněte JavaScript nebo nám zavolejte na +420 774 927 182.</noscript>
+  <script src="js/kuchyn-test.js" defer></script>
+</body>
+</html>
