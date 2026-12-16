@@ -17,6 +17,8 @@
     c.wall.receiveShadow = mode === 'linka' ? false : k.shadow;
     show();
     c.render();
+    // první snímek se občas nakreslí dřív, než je stěrka připravená, a pás za linkou zůstane černý
+    [400, 1500, 4000].forEach(ms => setTimeout(() => done === c && window.__v3?.S === c && c.render(), ms));
   };
   ui.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -56,6 +58,18 @@
       const flat = bb.max.y <= 0.05 && bb.max.x - bb.min.x < 2.5;
       if (cz > 1.05 && cx > -1.4 && cx < 1.6 && bb.max.y < 2.4 && (bb.max.y > 0.05 || flat)) o.visible = false;
     });
+    // stín ostrůvku a židlí je zapečený v mapě světla: podlaha od 1 m dál bere hodnotu z čistého místa před linkou
+    let floor;
+    S.traverse(o => { if (!floor && o.isMesh && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width > 5 && o.position.y < .05) floor = o; });
+    if (floor) {
+      const fm = floor.material, before = fm.onBeforeCompile, key = fm.customProgramCacheKey();
+      fm.onBeforeCompile = function (sh, r) {
+        before.call(this, sh, r);
+        sh.fragmentShader = sh.fragmentShader.replace('vec2(tmX, tmZ * (432./944.))', 'vec2(tmX, min(tmZ, .24) * (432./944.))');
+      };
+      fm.customProgramCacheKey = () => key + '/kuchyn';
+      fm.needsUpdate = true;
+    }
     const mat = (col, r = 0.55, m = 0) => { const x = side.material.clone(); x.color.set(col); x.roughness = r; x.metalness = m; return x; };
     const front = mat('#cfc6b8', .45), gap = mat('#4a453f', .6), counter = mat('#232120', .3), glass = mat('#0d0d0d', .1, .5), steel = mat('#8d8c89', .3, .8), black = mat('#141414', .4);
     const box = (w, h, d, x, y, z, m) => { const b = new W.constructor(new side.geometry.constructor(w, h, d), m); b.receiveShadow = b.castShadow = false; b.position.set(x, y, z); S.add(b); return b; };
