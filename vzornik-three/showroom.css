@@ -217,3 +217,10 @@ label.has-help{position:relative}label.has-help>.help{position:absolute;right:0;
 .stage.comparing .light,.stage.comparing #full{z-index:4}
 @media(max-width:780px){#compare.float{right:54px;top:10px;height:38px;padding:0 10px;font-size:12px}#cmp b{bottom:10px;font-size:11px}#cmp b:first-of-type{left:10px}#cmp b:last-of-type{right:10px}}
 @media(max-width:480px){#compare.float{top:auto;bottom:10px;right:50%;transform:translateX(50%)}.stage.comparing #compare{white-space:nowrap}}
+
+#busy.quiet{visibility:hidden}
+#progress{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(300px,86%);padding:16px 20px;border-radius:12px;background:#fff;box-shadow:var(--raised);text-align:center;pointer-events:none}
+#progress b{display:block;font-size:30px;font-weight:700;line-height:36px;font-variant-numeric:tabular-nums}
+#progress span{display:block;font-size:12px;color:var(--sub);min-height:18px}
+#progress>i{display:block;height:6px;margin-top:10px;border-radius:6px;background:#eee9dc;overflow:hidden}
+#progress>i>i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s linear}
